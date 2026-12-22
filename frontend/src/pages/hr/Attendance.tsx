@@ -52,7 +52,7 @@ export function Attendance() {
         }
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid shrink-0 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat icon={CalendarCheck} tone="green" label="Present" value={counts.present} sub={fmtDate(date)} />
         <Stat icon={MapPin} tone="blue" label="On site duty" value={counts.site} sub="Marked in from site" />
         <Stat icon={CalendarDays} tone="amber" label="On leave" value={counts.leave} sub={`${counts.wfh} working from home`} />
@@ -87,7 +87,7 @@ export function Attendance() {
         </Card>
       )}
 
-      <Card title={`Team attendance — ${fmtDate(date)}`} flush>
+      <Card title={`Team attendance — ${fmtDate(date)}`} flush scroll className="min-h-0 flex-1 overflow-hidden">
         {!day.data ? <Loading /> : day.data.items.length === 0 ? <Empty icon={CalendarCheck} title="No employees found" /> : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-sm">

@@ -159,7 +159,7 @@ export function OrderDetail() {
         }
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-3">
+      <div className="mb-4 grid shrink-0 gap-3 sm:grid-cols-3">
         <Stat icon={IndianRupee} tone="green" label="Order value" value={money(order.total, order.currency)} sub={order.inspection_agency !== 'none' ? `${order.inspection_agency} inspection` : 'No agency inspection'} />
         <Stat icon={HandCoins} tone={order.balance > 0.5 ? 'amber' : 'green'} label="Received" value={money(order.amount_received, order.currency)} sub={order.balance > 0.5 ? `${money(order.balance, order.currency)} outstanding` : 'Fully paid'} />
         <Stat icon={Truck} label="Delivery due" value={order.delivery_due ? fmtDate(order.delivery_due) : '—'} sub={order.delivery_due ? relDays(daysFrom(meta.today, order.delivery_due)) : 'Not promised'} tone={order.delivery_due && daysFrom(meta.today, order.delivery_due) < 0 && beforeDispatch ? 'red' : 'brand'} />
@@ -182,7 +182,7 @@ export function OrderDetail() {
         <div className="mb-4 rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-900">Allocate a QC-passed production lot to {unallocated} item(s) before dispatch — the system checks this for you.</div>
       )}
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid min-h-0 flex-1 gap-4 overflow-y-auto pr-1 xl:grid-cols-3">
         <div className="space-y-4 xl:col-span-2">
           <Card title="Items & lot allocation" flush>
             {items.length === 0 ? <Empty icon={Truck} title="No items on this order" /> : (

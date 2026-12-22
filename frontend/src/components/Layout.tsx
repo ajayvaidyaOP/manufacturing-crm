@@ -385,7 +385,7 @@ export function Layout({ children }: { children?: ReactNode }) {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-dvh">
+    <div className="fit-shell flex h-dvh overflow-hidden">
       <aside className="no-print fixed inset-y-0 left-0 z-20 w-60 max-lg:hidden">
         <Sidebar />
       </aside>
@@ -398,8 +398,8 @@ export function Layout({ children }: { children?: ReactNode }) {
           </div>
         </div>
       )}
-      <div className="lg:pl-60">
-        <header className="no-print sticky top-0 z-10 flex h-16 items-center gap-2 border-b border-slate-200 bg-white px-3 text-slate-700 shadow-xs sm:gap-3 sm:px-5">
+      <div className="flex h-full min-w-0 flex-1 flex-col lg:pl-60">
+        <header className="no-print sticky top-0 z-10 flex h-16 shrink-0 items-center gap-2 border-b border-slate-200 bg-white px-3 text-slate-700 shadow-xs sm:gap-3 sm:px-5">
           <IconButton icon={Menu} label="Menu" className="shrink-0 lg:hidden" onClick={() => setMenu(true)} />
           <div className="min-w-0 flex-1">
             <GlobalSearch />
@@ -408,7 +408,7 @@ export function Layout({ children }: { children?: ReactNode }) {
           <Notifications />
           <UserMenu />
         </header>
-        <main className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">{children ?? <Outlet />}</main>
+        <main className="fit-main mx-auto flex w-full max-w-[1440px] min-h-0 flex-1 flex-col overflow-y-auto px-4 py-4 sm:px-6 lg:px-8">{children ?? <Outlet />}</main>
       </div>
     </div>
   );

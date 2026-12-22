@@ -43,7 +43,7 @@ export function Dashboard() {
         subtitle={`${new Date(`${today}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · FY ${fy}`}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid shrink-0 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.won && <Stat icon={IndianRupee} tone="green" label={`Sales booked FY ${fy} (ex-GST)`} value={compactInr(kpis.won.value)} sub={`${kpis.won.orders} order(s)`} to="/orders" />}
         {kpis.pipeline && <Stat icon={SquareKanban} label="Open pipeline" value={compactInr(kpis.pipeline.value)} sub={`${kpis.pipeline.count} deals · weighted ${compactInr(kpis.pipeline.weighted)}`} to="/pipeline" />}
         {kpis.receivables !== undefined && <Stat icon={HandCoins} tone="amber" label="Receivables outstanding" value={compactInr(kpis.receivables)} sub={`${kpis.openOrders} order(s) in execution`} to="/orders?tab=due" />}
@@ -58,10 +58,10 @@ export function Dashboard() {
         {kpis.certsExpiring !== undefined && <Stat icon={BadgeCheck} tone="red" label="Certificates expiring / expired" value={kpis.certsExpiring} sub="Within 60 days" to="/hr/certifications?tab=expiring" />}
       </div>
 
-      <div className="mt-5 grid gap-5 xl:grid-cols-3">
+      <div className="mt-4 grid shrink-0 gap-4 xl:grid-cols-3">
         {charts.monthlySales && (
           <Card title="Sales trend" subtitle="Order value booked per month, ex-GST" className="xl:col-span-2">
-            <MonthlySalesChart data={charts.monthlySales} />
+            <MonthlySalesChart data={charts.monthlySales} height={200} />
           </Card>
         )}
         {charts.pipeline && (
@@ -71,8 +71,8 @@ export function Dashboard() {
         )}
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
-        <Card title="My follow-ups" subtitle="Due today or overdue" flush actions={<Link to="/activities" className="text-xs font-medium text-brand-600 hover:underline">All</Link>}>
+      <div className="mt-4 grid min-h-0 flex-1 gap-4 lg:grid-cols-2 xl:grid-cols-3 lg:[grid-auto-rows:minmax(0,1fr)]">
+        <Card title="My follow-ups" subtitle="Due today or overdue" flush scroll actions={<Link to="/activities" className="text-xs font-medium text-brand-600 hover:underline">All</Link>}>
           {lists.followUps.length === 0 ? (
             <Empty icon={AlarmClock} title="You're all caught up" />
           ) : (
@@ -91,7 +91,7 @@ export function Dashboard() {
         </Card>
 
         {lists.tenders && (
-          <Card title="Tenders closing soon" flush>
+          <Card title="Tenders closing soon" flush scroll>
             {lists.tenders.length === 0 ? (
               <Empty icon={Gavel} title="No open tenders" />
             ) : (
@@ -119,7 +119,7 @@ export function Dashboard() {
         )}
 
         {lists.myJobs && lists.myJobs.length > 0 && (
-          <Card title="My field jobs" flush>
+          <Card title="My field jobs" flush scroll>
             <ul className="divide-y divide-slate-200/60">
               {lists.myJobs.map((j: Row) => (
                 <li key={j.id}>
@@ -138,7 +138,7 @@ export function Dashboard() {
           </Card>
         )}
 
-        <Card title="Team today" subtitle={`${lists.team.present} of ${lists.team.headcount} marked present`} actions={<Badge tone="brand">HR</Badge>}>
+        <Card title="Team today" subtitle={`${lists.team.present} of ${lists.team.headcount} marked present`} actions={<Badge tone="brand">HR</Badge>} scroll>
           <Progress value={(lists.team.present / Math.max(lists.team.headcount, 1)) * 100} tone="green" />
           <p className="mt-4 mb-1.5 text-xs font-semibold text-slate-500 uppercase">On leave ({lists.team.onLeave.length})</p>
           {lists.team.onLeave.length === 0 && <p className="text-sm text-slate-500">Nobody</p>}
@@ -167,7 +167,7 @@ export function Dashboard() {
         </Card>
 
         {myPerformance && myPerformance.target > 0 && (
-          <Card title="My target" subtitle={`FY ${fy}`} actions={<Trophy className="size-4 text-amber-500" />}>
+          <Card title="My target" subtitle={`FY ${fy}`} actions={<Trophy className="size-4 text-amber-500" />} scroll>
             <p className="font-display text-[32px] leading-none font-extrabold tracking-tight text-slate-900 tabular-nums">{compactInr(myPerformance.achieved)}</p>
             <p className="text-sm text-slate-500">of {compactInr(myPerformance.target)} target</p>
             <Progress className="mt-3" value={myPerformance.percent ?? 0} tone={(myPerformance.percent ?? 0) >= meta.policy.incentiveThresholdPercent ? 'green' : 'brand'} />
@@ -181,7 +181,7 @@ export function Dashboard() {
         )}
 
         {lists.leaderboard && (
-          <Card title="Sales leaderboard" subtitle="Targets from HR, achievement from orders" actions={<Link to="/hr/incentives" className="text-xs font-medium text-brand-600 hover:underline">Details</Link>}>
+          <Card title="Sales leaderboard" subtitle="Targets from HR, achievement from orders" actions={<Link to="/hr/incentives" className="text-xs font-medium text-brand-600 hover:underline">Details</Link>} scroll>
             <ul className="space-y-3">
               {lists.leaderboard.map((p: Row, i: number) => (
                 <li key={p.employee_id} className="flex items-center gap-3">
@@ -204,17 +204,17 @@ export function Dashboard() {
         )}
 
         {charts.categories && (
-          <Card title="Sales by product line" subtitle={`FY ${fy}`}>
+          <Card title="Sales by product line" subtitle={`FY ${fy}`} scroll>
             <Donut data={charts.categories.map((c: Row) => ({ label: c.category, value: c.value }))} />
           </Card>
         )}
         {charts.segments && (
-          <Card title="Sales by customer segment" subtitle={`FY ${fy}`}>
+          <Card title="Sales by customer segment" subtitle={`FY ${fy}`} scroll>
             <RankBars data={charts.segments.map((s: Row) => ({ label: s.segment, value: s.value }))} colour="#2f47c6" />
           </Card>
         )}
         {charts.leadSources && (
-          <Card title="Where enquiries come from">
+          <Card title="Where enquiries come from" scroll>
             <RankBars data={charts.leadSources.map((s: Row) => ({ label: s.source, value: s.count }))} format={(v) => String(v)} colour="#4863df" />
           </Card>
         )}

@@ -117,7 +117,7 @@ export function Settings() {
     <>
       <PageHeader title="Settings" subtitle="Company profile for quotations, business rules, logins and the audit trail." actions={<Button icon={LogOut} onClick={() => endAllSessions.mutate()}>Sign out everywhere</Button>} />
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid shrink-0 gap-4 xl:grid-cols-2">
         <Card title="Company profile" subtitle="Printed on quotation PDFs">
           {canEditSettings ? (
             <CompanyForm key={JSON.stringify(company)} company={company} onSaved={() => settings.refetch()} />
@@ -141,8 +141,8 @@ export function Settings() {
       </div>
 
       {can('users', 'r') && (
-        <div className="mt-4">
-          <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+        <div className="mt-4 flex min-h-0 flex-1 flex-col">
+          <div className="mb-3 flex shrink-0 flex-wrap items-end justify-between gap-3">
             <div>
               <h2 className="text-xl font-semibold text-brand-950">Team logins</h2>
               <span className="rule-accent" />

@@ -103,13 +103,13 @@ export function ResourceList<T extends Row = Row>({
   const toggleSort = (key: string) => url.set({ sort: key, dir: sort === key && dir !== 'desc' ? 'desc' : 'asc', page: null });
 
   return (
-    <div className="card overflow-hidden">
+    <div className="card flex min-h-0 flex-1 flex-col overflow-hidden">
       {tabs && (
-        <div className="px-3 pt-2.5">
+        <div className="shrink-0 px-3 pt-2.5">
           <Tabs tabs={tabs} value={tab!.id} onChange={(id) => url.set({ tab: id === tabs[0].id ? null : id, page: null })} />
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200/70 bg-slate-50/60 p-3.5">
+      <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-slate-200/70 bg-slate-50/60 px-3.5 py-3">
         <label className="relative min-w-52 flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-500" />
           <input className="input pl-9" type="search" placeholder={searchPlaceholder} value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -136,16 +136,18 @@ export function ResourceList<T extends Row = Row>({
       </div>
 
       {list.isError ? (
-        <div className="p-4">
+        <div className="min-h-0 flex-1 overflow-y-auto p-4">
           <ErrorNote error={list.error} />
         </div>
       ) : !list.data ? (
-        <Loading />
+        <div className="flex min-h-0 flex-1 items-center justify-center">
+          <Loading />
+        </div>
       ) : list.data.items.length === 0 ? (
-        <Empty icon={Inbox} title={url.get('q') ? `No matches for “${url.get('q')}”` : empty} hint={emptyHint} />
+        <div className="flex min-h-0 flex-1 items-center justify-center"><Empty icon={Inbox} title={url.get('q') ? `No matches for “${url.get('q')}”` : empty} hint={emptyHint} /></div>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-full text-sm">
+        <div className="min-h-0 flex-1 overflow-auto">
+          <table className="w-full min-w-full border-separate border-spacing-0 text-sm">
             <thead className="bg-brand-50">
               <tr>
                 {columns.map((c) => (

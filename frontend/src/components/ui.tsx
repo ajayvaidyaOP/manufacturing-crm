@@ -119,7 +119,7 @@ export function Status({ value, label }: { value: string | null | undefined; lab
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-4 flex shrink-0 flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
         <h1 className="text-[26px] leading-tight font-extrabold tracking-tight text-slate-900">{title}</h1>
         <span className="rule-accent" />
@@ -130,11 +130,11 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
   );
 }
 
-export function Card({ title, subtitle, actions, children, className, flush }: { title?: ReactNode; subtitle?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; flush?: boolean }) {
+export function Card({ title, subtitle, actions, children, className, flush, scroll }: { title?: ReactNode; subtitle?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; flush?: boolean; scroll?: boolean }) {
   return (
-    <section className={cx('card min-w-0', className)}>
+    <section className={cx('card flex min-w-0 flex-col', className)}>
       {(title || actions) && (
-        <header className="flex items-center justify-between gap-3 border-b border-slate-200/70 px-5 py-4">
+        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200/70 px-5 py-3.5">
           <div className="min-w-0">
             <h3 className="truncate text-[15px] font-bold tracking-tight text-slate-900">{title}</h3>
             {subtitle && <p className="mt-0.5 truncate text-[13px] text-slate-500">{subtitle}</p>}
@@ -142,7 +142,7 @@ export function Card({ title, subtitle, actions, children, className, flush }: {
           {actions}
         </header>
       )}
-      <div className={flush ? '' : 'p-5'}>{children}</div>
+      <div className={cx(flush ? '' : 'p-5', 'min-h-0 flex-1', scroll && 'overflow-y-auto')}>{children}</div>
     </section>
   );
 }
@@ -277,7 +277,7 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: 
 export function Pagination({ page, pageSize, total, onPage }: { page: number; pageSize: number; total: number; onPage: (page: number) => void }) {
   const pages = Math.max(1, Math.ceil(total / pageSize));
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-slate-200/70 px-4 py-2.5 text-xs font-medium text-slate-500">
+    <div className="flex shrink-0 items-center justify-between gap-3 border-t border-slate-200/70 px-4 py-2.5 text-xs font-medium text-slate-500">
       <span>{total ? `${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, total)} of ${total}` : 'No records'}</span>
       {pages > 1 && (
         <span className="flex items-center gap-1">

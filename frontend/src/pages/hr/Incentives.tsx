@@ -59,14 +59,14 @@ export function Incentives() {
         }
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-4 grid shrink-0 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat icon={Trophy} tone="amber" label="Total incentive payable" value={compactInr(totals.incentive)} sub={`FY ${fy}`} />
         <Stat icon={IndianRupee} tone="green" label="Total achieved (ex-GST)" value={compactInr(totals.achieved)} sub={`Against ${compactInr(totals.target)} combined target`} />
         <Stat icon={Wallet} label="People above threshold" value={totals.eligible} sub={`Threshold ${threshold}% of target`} tone="violet" />
         <Stat icon={Download} label="Payroll sheet" value="CSV" sub="Targets, achievement, incentive, approved expenses" />
       </div>
 
-      <Card title={`Sales performance — FY ${fy}`} subtitle={can('incentives', 'r') ? 'Targets come from HR employee records; achievement from orders automatically.' : 'You are seeing your own statement.'} flush>
+      <Card title={`Sales performance — FY ${fy}`} scroll className="min-h-0 flex-1 overflow-hidden" subtitle={can('incentives', 'r') ? 'Targets come from HR employee records; achievement from orders automatically.' : 'You are seeing your own statement.'} flush>
         {!query.data ? <Loading /> : items.length === 0 ? <Empty icon={Trophy} title="No targets set for this year" hint="HR can set annual targets on each employee record (Team → edit)." /> : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[820px] text-sm">

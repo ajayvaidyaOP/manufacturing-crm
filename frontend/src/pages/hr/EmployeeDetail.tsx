@@ -61,14 +61,14 @@ export function EmployeeDetail() {
         {e.manager_name && <span className="text-sm text-slate-500">Reports to <Person name={e.manager_name} /></span>}
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid shrink-0 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat icon={Inbox} label="Open leads (owned)" value={w?.open_leads ?? 0} to="/leads?open=1" />
         <Stat icon={SquareKanban} tone="violet" label="Open deals" value={w?.open_deals ?? 0} sub={compactInr(w?.pipeline)} to="/pipeline" />
         <Stat icon={Wrench} tone="amber" label="Open field jobs" value={w?.open_jobs ?? 0} sub={w?.overdue ? `${w.overdue} overdue follow-up(s)` : 'No overdue follow-ups'} to="/service" />
         <Stat icon={Flame} tone="red" label="Welds done" value={w?.welds ?? 0} sub={w?.weld_defects ? `${w.weld_defects} defective` : 'No defective joints'} to={`/welds?welder_id=${e.id}`} />
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+      <div className="mt-4 grid min-h-0 flex-1 gap-4 overflow-y-auto pr-1 xl:grid-cols-3">
         <div className="space-y-4">
           <Card title="Profile">
             <DefList
