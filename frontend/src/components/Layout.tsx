@@ -126,7 +126,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       <div className="mx-3 mb-3 rounded-xl border border-white/10 bg-white/5 p-3.5">
         <p className="flex items-center gap-2 text-[11px] leading-relaxed text-slate-300">
           <span className="size-1.5 shrink-0 rounded-full bg-emerald-400" />
-          GST invoicing · Reports · Audit trail ready · UI v2
+          GST invoicing · Reports · Audit trail ready
         </p>
       </div>
     </div>
@@ -178,10 +178,10 @@ function GlobalSearch() {
 
   return (
     <div ref={ref} className="relative w-full max-w-md">
-      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
+      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-500" />
       <input
         ref={input}
-        className="input rounded-full border-white/15 bg-white/10 pl-10 text-white shadow-none placeholder:text-slate-400 focus:border-brand-300 focus:bg-white/15 focus:ring-brand-400/30"
+        className="input rounded-full border-slate-200 bg-slate-100 pl-10 focus:border-brand-400 focus:bg-white"
         placeholder="Search customers, tenders, orders…"
         value={q}
         onFocus={() => setOpen(true)}
@@ -195,7 +195,7 @@ function GlobalSearch() {
           if (e.key === 'Enter' && first) go(first.link);
         }}
       />
-      <kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border border-white/20 bg-white/10 px-1.5 text-[10px] text-slate-300 max-sm:hidden">Ctrl K</kbd>
+      <kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border border-slate-200 bg-white px-1.5 text-[10px] text-slate-500 max-sm:hidden">Ctrl K</kbd>
       {open && debounced.length >= 2 && data && (
         <div className="absolute top-full right-0 left-0 z-30 mt-1.5 max-h-[70vh] animate-in overflow-y-auto rounded-xl border border-slate-200 bg-white py-2 shadow-xl max-sm:fixed max-sm:top-14 max-sm:right-3 max-sm:left-3">
           {data.groups.length === 0 && <p className="px-4 py-3 text-sm text-slate-500">No results for “{debounced}”</p>}
@@ -226,7 +226,7 @@ function Notifications() {
 
   return (
     <div ref={ref} className="relative">
-      <button type="button" aria-label="Notifications" onClick={() => setOpen(!open)} className="relative grid size-10 place-items-center rounded-full border border-white/15 bg-white/10 text-white transition hover:bg-white/15">
+      <button type="button" aria-label="Notifications" onClick={() => setOpen(!open)} className="relative grid size-10 place-items-center rounded-full border border-slate-200/80 bg-white text-slate-600 shadow-xs transition hover:bg-slate-50 hover:text-slate-900">
         <Bell className="size-[18px]" />
         {urgent > 0 && (
           <span className="absolute top-0.5 right-0.5 grid min-w-4 place-items-center rounded-full bg-accent-500 px-1 text-[10px] leading-4 font-semibold text-white">{urgent}</span>
@@ -272,11 +272,11 @@ function CheckIn() {
   const checkOut = useAction(() => api('/attendance/check-out', { method: 'POST' }), { success: 'Checked out' });
   const [location, setLocation] = useState('');
   if (!data) return null;
-  if (data.on_leave) return <span className="rounded-full border border-amber-300/30 bg-amber-400/15 px-3 py-1.5 text-xs font-semibold text-amber-200 max-sm:hidden">On leave today</span>;
+  if (data.on_leave) return <span className="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700 max-sm:hidden">On leave today</span>;
   const record = data.today;
   if (record?.check_out) {
     return (
-      <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-slate-200 max-md:hidden">
+      <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600 max-md:hidden">
         {record.check_in} – {record.check_out}
       </span>
     );
@@ -344,13 +344,13 @@ function UserMenu() {
   const item = 'flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50';
   return (
     <div ref={ref} className="relative">
-      <button type="button" onClick={() => setOpen(!open)} className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 py-1 pr-1 pl-1 transition hover:bg-white/15 sm:pr-2.5">
+      <button type="button" onClick={() => setOpen(!open)} className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-white py-1 pr-1 pl-1 shadow-xs transition hover:bg-slate-50 sm:pr-2.5">
         <Avatar name={user.name} />
         <span className="text-left leading-tight max-lg:hidden">
-          <span className="block text-[13px] font-semibold text-white">{user.name}</span>
-          <span className="block text-[11px] text-slate-300">{user.roleName}</span>
+          <span className="block text-[13px] font-semibold text-slate-800">{user.name}</span>
+          <span className="block text-[11px] text-slate-500">{user.roleName}</span>
         </span>
-        <ChevronDown className="size-4 text-slate-300 max-sm:hidden" />
+        <ChevronDown className="size-4 text-slate-500 max-sm:hidden" />
       </button>
       {open && (
         <div className="absolute right-0 z-30 mt-2 w-60 animate-in overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl">
@@ -399,8 +399,8 @@ export function Layout({ children }: { children?: ReactNode }) {
         </div>
       )}
       <div className="lg:pl-60">
-        <header className="no-print sticky top-0 z-10 flex h-16 items-center gap-2 border-b border-white/10 bg-brand-950 px-3 text-white shadow-md sm:gap-3 sm:px-5">
-          <IconButton icon={Menu} label="Menu" className="shrink-0 text-white hover:bg-white/10 hover:text-white lg:hidden" onClick={() => setMenu(true)} />
+        <header className="no-print sticky top-0 z-10 flex h-16 items-center gap-2 border-b border-slate-200 bg-white px-3 text-slate-700 shadow-xs sm:gap-3 sm:px-5">
+          <IconButton icon={Menu} label="Menu" className="shrink-0 lg:hidden" onClick={() => setMenu(true)} />
           <div className="min-w-0 flex-1">
             <GlobalSearch />
           </div>
