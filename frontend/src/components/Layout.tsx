@@ -126,7 +126,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       <div className="mx-3 mb-3 rounded-xl border border-white/10 bg-white/5 p-3.5">
         <p className="flex items-center gap-2 text-[11px] leading-relaxed text-slate-300">
           <span className="size-1.5 shrink-0 rounded-full bg-emerald-400" />
-          GST invoicing · Reports · Audit trail ready
+          GST invoicing · Reports · Audit trail ready · UI v2
         </p>
       </div>
     </div>
