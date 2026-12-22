@@ -1,4 +1,4 @@
-// Starts the Java API (Gradle) and the Vite web app together: `npm run dev`.
+// Starts the Java backend (Gradle, backend/) and the React/Vite frontend (frontend/) together: `npm run dev`.
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,14 +50,14 @@ process.on('SIGTERM', () => shutdown(0));
 
 // DEMO_MODE defaults to on for local development so a fresh database is seeded
 // with sample data and one-click demo logins. Set DEMO_MODE=false for a clean run.
-start('api', gradle, ['run', '--console=plain'], path.join(root, 'server'), {
+start('api', gradle, ['run', '--console=plain'], path.join(root, 'backend'), {
   PORT: port,
   DEMO_MODE: process.env.DEMO_MODE ?? 'true',
 });
-start('web', npm, ['run', 'dev', '-w', 'web'], root, {
+start('frontend', npm, ['run', 'dev', '-w', 'frontend'], root, {
   WEB_PORT: webPort,
   API_URL: process.env.API_URL ?? `http://127.0.0.1:${port}`,
 });
 
 console.log(`API  http://127.0.0.1:${port}`);
-console.log(`Web  http://127.0.0.1:${webPort}  (proxies /api to the API)`);
+console.log(`Frontend http://127.0.0.1:${webPort}  (proxies /api to the backend)`);

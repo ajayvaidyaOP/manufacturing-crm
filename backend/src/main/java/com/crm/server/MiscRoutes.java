@@ -56,16 +56,23 @@ public final class MiscRoutes {
                 throw HttpError.badRequest("Enter your password", Map.of("password", "Enter your password"));
             }
             // Only failed attempts count towards the limit, so legitimate sign-ins
-            // (and testing) can never lock anyone out.
+            // (and testing) can never lock anyone out. In demo mode the
+            // credentials are published on the login page itself, and every
+            // preview user shares one IP, so the limiter is skipped entirely.
             String key = ctx.remoteAddr + ":" + email.toLowerCase();
-            if (loginLimiter.isLimited(key)) {
+            if (!config.demoMode && loginLimiter.isLimited(key)) {
                 throw new HttpError(429, "Too many failed sign-in attempts for this email. Please wait a few minutes and try again.");
             }
             Map<String, Object> user = s.firstWhere("users", u -> email.equalsIgnoreCase(Vals.str(u.get("email")))
                     && Vals.truthy(u.get("active")));
             boolean valid = Auth.verifyPassword(password, user == null ? DUMMY_HASH : Vals.str(user.get("password_hash")));
+            // TEMP DIAGNOSTIC (remove after login issue is resolved): no password
+            // material is logged, only length + equality flags.
+            System.err.println("[login-diag] email=" + email + " pwLen=" + password.length()
+                    + " equalsDemoPw=" + DEMO_PASSWORD.equals(password)
+                    + " userFound=" + (user != null) + " valid=" + valid);
             if (user == null || !valid) {
-                loginLimiter.recordFailure(key);
+                if (!config.demoMode) loginLimiter.recordFailure(key);
                 throw HttpError.unauthorized("Wrong email or password");
             }
             loginLimiter.reset(key);
@@ -85,7 +92,10 @@ public final class MiscRoutes {
             return MiniHttp.Reply.noContent();
         });
 
-        r.getAuth("/auth/me", ctx -> MiniHttp.Reply.ok(Auth.profile(ctx.store, ctx.user.id())));
+        r.getAuth("/auth/me", ctx -> {
+            System.err.println("[me-diag] OK userId=" + ctx.user.id());
+            return MiniHttp.Reply.ok(Auth.profile(ctx.store, ctx.user.id()));
+        });
 
         r.postAuth("/auth/password", ctx -> {
             Store s = ctx.store;

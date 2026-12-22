@@ -18,7 +18,7 @@ company, “Demo Industries Pvt Ltd”.
 | --- | --- |
 | Web app | React 19 + Vite + Tailwind CSS 4, TanStack Query, Recharts, dnd-kit |
 | Server | **Java 17**, zero third-party dependencies (JDK `HttpServer` only — router, JSON, CSV and the quotation PDF writer are all built in) |
-| Build | Gradle wrapper (`server/gradlew`) for the server; npm/Vite for the web app |
+| Build | Gradle wrapper (`backend/gradlew`) for the backend; npm/Vite for the frontend |
 | Database | A single JSON file (`data/crm.json`) with atomic writes — copy the file to back up |
 | Auth | PBKDF2 password hashing, bearer-token sessions, per-role module permissions, login rate limiting, full audit trail |
 
@@ -41,9 +41,9 @@ logins (password `demo1234` for every role):
 ## Production build
 
 ```bash
-npm run build:web                 # web/dist
-cd server && ./gradlew build      # server/build/libs/manufacturing-crm-1.0.0.jar
-DEMO_MODE=false ADMIN_PASSWORD=... java -jar server/build/libs/manufacturing-crm-1.0.0.jar
+npm run build:frontend          # frontend/dist
+cd backend && ./gradlew build     # backend/build/libs/manufacturing-crm-1.0.0.jar
+DEMO_MODE=false ADMIN_PASSWORD=... java -jar backend/build/libs/manufacturing-crm-1.0.0.jar
 ```
 
 The Java server serves the API **and** the built web app from one port (4000 by
@@ -64,14 +64,14 @@ All settings come from environment variables (see `.env.example`). Highlights:
 | `APP_TIMEZONE` | `Asia/Kolkata` | “Today”, attendance times, due-date logic |
 | `SESSION_HOURS` | `12` | Login session length |
 | `FRAME_ANCESTORS` | `'self'` | CSP `frame-ancestors` (allow embedding the enquiry form on your website) |
-| `WEB_DIST` | `web/dist` | Built web app location (when run from the repo) |
+| `WEB_DIST` | `frontend/dist` | Built frontend location (when run from the repo) |
 
 Company identity (name, tagline, address, GSTIN, bank details, quotation terms and the
 document-number prefix such as `CO/QT/2026-27/0001`) is managed in the app under
 **Settings → Company profile** — that is the white-labelling dial. Swap
-`web/public/brand/mark.svg`, `web/public/favicon.svg` and the PWA icons in
-`web/public/brand/` for your customer's logo, and adjust the brand colour tokens in
-`web/src/index.css` to re-skin the whole UI.
+`frontend/public/brand/mark.svg`, `frontend/public/favicon.svg` and the PWA icons in
+`frontend/public/brand/` for your customer's logo, and adjust the brand colour tokens in
+`frontend/src/index.css` to re-skin the whole UI.
 
 ## Roles & permissions
 
@@ -95,8 +95,8 @@ an in-house tool…) can sync with the CRM over `/api/integrations/*`:
 ## Project structure
 
 ```
-web/                 React + Vite frontend (src/pages, src/components, src/lib)
-server/
+frontend/            React + Vite frontend (src/pages, src/components, src/lib)
+backend/
   build.gradle       Gradle build (application plugin, zero dependencies)
   gradlew            Gradle wrapper
   src/main/java/com/crm/server/   Java server (router, store, routes, PDF/CSV writers)

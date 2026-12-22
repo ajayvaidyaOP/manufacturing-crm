@@ -33,10 +33,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(() => Boolean(getToken()));
 
   useEffect(() => {
-    if (!getToken()) return;
+    const bootToken = getToken();
+    if (!bootToken) return;
     api<Session>('/auth/me')
-      .then(setSession)
-      .catch((e) => { if (e instanceof ApiError && e.status === 401) setToken(null); })
+      .then((s) => { if (getToken() === bootToken) setSession(s); })
+      .catch((e) => { if (e instanceof ApiError && e.status === 401 && getToken() === bootToken) setToken(null); })
       .finally(() => setLoading(false));
   }, []);
 

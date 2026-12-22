@@ -47,11 +47,11 @@ public class Config {
         try { return Integer.parseInt(v.trim()); } catch (Exception e) { return def; }
     }
 
-    /** Walk up from the working directory looking for the repo root (contains web/). */
+    /** Walk up from the working directory looking for the repo root (contains frontend/). */
     public static Path repoRoot() {
         Path dir = Path.of("").toAbsolutePath();
         for (int i = 0; i < 5 && dir != null; i++) {
-            if (Files.isDirectory(dir.resolve("web"))) return dir;
+            if (Files.isDirectory(dir.resolve("frontend"))) return dir;
             dir = dir.getParent();
         }
         return Path.of("").toAbsolutePath();
@@ -70,6 +70,6 @@ public class Config {
             Path p = Path.of(webDist);
             return p.isAbsolute() ? p : Path.of("").toAbsolutePath().resolve(p).normalize();
         }
-        return repoRoot().resolve("web").resolve("dist");
+        return repoRoot().resolve("frontend").resolve("dist");
     }
 }

@@ -63,18 +63,23 @@ export function withParams(path: string, params?: Params) {
 }
 
 async function send(path: string, init: RequestInit) {
+  const tokenAtSend = token;
   let res: Response;
   try {
     res = await fetch(`/api${path}`, {
       ...init,
-      headers: { ...(token && !path.startsWith('/auth/login') ? { Authorization: `Bearer ${token}` } : {}), ...init.headers },
+      headers: { ...(tokenAtSend && !path.startsWith('/auth/login') ? { Authorization: `Bearer ${tokenAtSend}` } : {}), ...init.headers },
     });
   } catch {
     throw new ApiError(0, 'Cannot reach the server. Check your connection.');
   }
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    if (res.status === 401 && token && !path.startsWith('/auth/login')) {
+    // Only expire the session when the token this request used is still current.
+    // A request started before a fresh sign-in (e.g. /auth/me with a previous,
+    // invalidated token) may resolve 401 after login — it must not wipe the
+    // brand-new session.
+    if (res.status === 401 && tokenAtSend && token === tokenAtSend && !path.startsWith('/auth/login')) {
       setToken(null);
       window.dispatchEvent(new Event('auth:expired'));
     }
