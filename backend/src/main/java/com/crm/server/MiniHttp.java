@@ -186,9 +186,9 @@ public final class MiniHttp {
                 ctx.params = params;
                 if (route.auth()) {
                     String token = ctx.bearerToken();
-                    if (token == null) { System.err.println("[auth-diag] 401 no-token path=" + ctx.path); throw HttpError.unauthorized(); }
+                    if (token == null) throw HttpError.unauthorized();
                     Auth.AuthUser user = Auth.authenticate(ctx.store, token);
-                    if (user == null) { System.err.println("[auth-diag] 401 bad-token path=" + ctx.path); throw HttpError.unauthorized("Your session has expired. Please sign in again."); }
+                    if (user == null) throw HttpError.unauthorized("Your session has expired. Please sign in again.");
                     ctx.user = user;
                     if (route.module() != null && !Auth.can(user.role(), route.module(), route.action())) {
                         throw HttpError.forbidden();
