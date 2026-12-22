@@ -250,7 +250,7 @@ export const ErrorNote = ({ error }: { error: unknown }) => (
 
 export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: T; label: string; count?: number }[]; value: T; onChange: (id: T) => void }) {
   return (
-    <div className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-slate-200/60 p-1">
+    <div className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-brand-100/80 p-1">
       {tabs.map((tab) => {
         const active = value === tab.id;
         return (
