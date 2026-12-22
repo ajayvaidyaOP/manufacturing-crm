@@ -60,7 +60,19 @@ public final class MiniHttp {
 
         public String bearerToken() {
             String h = headers.get("authorization");
-            return h != null && h.startsWith("Bearer ") ? h.substring(7) : null;
+            if (h != null && h.startsWith("Bearer ")) return h.substring(7);
+            // Fallbacks for environments whose proxy strips Authorization headers
+            // (observed in cloud preview proxies): custom header, then cookie.
+            String x = headers.get("x-auth-token");
+            if (x != null && !x.isBlank()) return x.trim();
+            String cookie = headers.get("cookie");
+            if (cookie != null) {
+                for (String part : cookie.split(";")) {
+                    String kv = part.trim();
+                    if (kv.startsWith("crm_token=")) return kv.substring("crm_token=".length());
+                }
+            }
+            return null;
         }
 
         public long idParam(String name) {

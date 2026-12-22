@@ -79,12 +79,16 @@ public final class MiscRoutes {
             Map<String, Object> out = new LinkedHashMap<>();
             out.put("token", token);
             out.putAll(Auth.profile(s, userId));
-            return MiniHttp.Reply.ok(out);
+            MiniHttp.Reply reply = MiniHttp.Reply.ok(out);
+            reply.headers.put("Set-Cookie", "crm_token=" + token + "; Path=/; HttpOnly; SameSite=None; Secure; Max-Age=" + (config.sessionHours * 3600));
+            return reply;
         });
 
         r.postAuth("/auth/logout", ctx -> {
             Auth.destroySession(ctx.store, ctx.bearerToken());
-            return MiniHttp.Reply.noContent();
+            MiniHttp.Reply reply = MiniHttp.Reply.noContent();
+            reply.headers.put("Set-Cookie", "crm_token=; Path=/; HttpOnly; SameSite=None; Secure; Max-Age=0");
+            return reply;
         });
 
         r.getAuth("/auth/me", ctx -> MiniHttp.Reply.ok(Auth.profile(ctx.store, ctx.user.id())));
