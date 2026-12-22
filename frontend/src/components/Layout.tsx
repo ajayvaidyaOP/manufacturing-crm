@@ -89,15 +89,13 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     if (companyName) document.title = `${companyName} \u00b7 CRM`;
   }, [companyName]);
   return (
-    <div className="relative flex h-full flex-col overflow-hidden bg-linear-to-b from-brand-950 via-[#0d1836] to-brand-950 text-slate-200">
-      <div className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full bg-brand-500/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-28 -left-20 size-52 rounded-full bg-accent-500/10 blur-3xl" />
-      <div className="relative flex h-[72px] shrink-0 items-center px-5">
+    <div className="relative flex h-full flex-col bg-linear-to-b from-brand-950 to-[#0e1a3d] text-slate-200">
+      <div className="flex h-[72px] shrink-0 items-center px-5">
         <Link to="/" onClick={onNavigate}>
           <Brand dark name={companyName} />
         </Link>
       </div>
-      <nav className="flex-1 space-y-4 overflow-y-auto px-2.5 pb-4">
+      <nav className="flex-1 space-y-5 overflow-y-auto px-2.5 pb-4">
         {NAV.map((section, i) => {
           const items = section.items.filter((item) => !item.module || can(item.module));
           if (!items.length) return null;
@@ -125,7 +123,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           );
         })}
       </nav>
-      <div className="relative mx-3 mb-3 rounded-xl border border-white/10 bg-white/5 p-3.5">
+      <div className="mx-3 mb-3 rounded-xl border border-white/10 bg-white/5 p-3.5">
         <p className="flex items-center gap-2 text-[11px] leading-relaxed text-slate-300">
           <span className="size-1.5 shrink-0 rounded-full bg-emerald-400" />
           GST invoicing · Reports · Audit trail ready
