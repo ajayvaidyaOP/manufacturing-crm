@@ -223,6 +223,27 @@ public final class Auth {
         }
 
         public synchronized boolean tryAcquire(String key) {
+            long[] entry = entryFor(key);
+            return ++entry[0] <= max;
+        }
+
+        /** True when this key has used up its allowance in the current window. */
+        public synchronized boolean isLimited(String key) {
+            long[] entry = hits.get(key);
+            return entry != null && entry[1] >= System.currentTimeMillis() && entry[0] >= max;
+        }
+
+        /** Counts one failed attempt (successful sign-ins never count against the limit). */
+        public synchronized void recordFailure(String key) {
+            entryFor(key)[0]++;
+        }
+
+        /** Clears the counter (called after a successful sign-in). */
+        public synchronized void reset(String key) {
+            hits.remove(key);
+        }
+
+        private long[] entryFor(String key) {
             long now = System.currentTimeMillis();
             long[] entry = hits.get(key);
             if (entry == null || entry[1] < now) {
@@ -230,7 +251,7 @@ public final class Auth {
                 entry = new long[]{0, now + windowMs};
                 hits.put(key, entry);
             }
-            return ++entry[0] <= max;
+            return entry;
         }
     }
 }

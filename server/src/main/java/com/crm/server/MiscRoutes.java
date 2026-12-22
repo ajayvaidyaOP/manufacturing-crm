@@ -39,7 +39,7 @@ public final class MiscRoutes {
     }
 
     public static void register(MiniHttp.Router r, Config config) {
-        Auth.RateLimiter loginLimiter = new Auth.RateLimiter(10, 15 * 60_000L);
+        Auth.RateLimiter loginLimiter = new Auth.RateLimiter(20, 15 * 60_000L);
         Auth.RateLimiter enquiryLimiter = new Auth.RateLimiter(8, 10 * 60_000L);
 
         /* ---------------- auth ---------------- */
@@ -47,10 +47,6 @@ public final class MiscRoutes {
             Store s = ctx.store;
             String emailRaw = Vals.str(ctx.body().get("email"));
             String email = emailRaw == null ? "" : emailRaw.trim();
-            String key = ctx.remoteAddr + ":" + email.toLowerCase();
-            if (!loginLimiter.tryAcquire(key)) {
-                throw new HttpError(429, "Too many sign-in attempts. Please wait a few minutes and try again.");
-            }
             if (email.length() < 3) {
                 throw HttpError.badRequest("Enter your email", Map.of("email", "Enter your email"));
             }
@@ -58,10 +54,20 @@ public final class MiscRoutes {
             if (password == null || password.isEmpty()) {
                 throw HttpError.badRequest("Enter your password", Map.of("password", "Enter your password"));
             }
+            // Only failed attempts count towards the limit, so legitimate sign-ins
+            // (and testing) can never lock anyone out.
+            String key = ctx.remoteAddr + ":" + email.toLowerCase();
+            if (loginLimiter.isLimited(key)) {
+                throw new HttpError(429, "Too many failed sign-in attempts for this email. Please wait a few minutes and try again.");
+            }
             Map<String, Object> user = s.firstWhere("users", u -> email.equalsIgnoreCase(Vals.str(u.get("email")))
                     && Vals.truthy(u.get("active")));
             boolean valid = Auth.verifyPassword(password, user == null ? DUMMY_HASH : Vals.str(user.get("password_hash")));
-            if (user == null || !valid) throw HttpError.unauthorized("Wrong email or password");
+            if (user == null || !valid) {
+                loginLimiter.recordFailure(key);
+                throw HttpError.unauthorized("Wrong email or password");
+            }
+            loginLimiter.reset(key);
             long userId = Vals.lng(user.get("id"), -1);
             String token = Auth.createSession(s, userId, config.sessionHours);
             Map<String, Object> patch = new LinkedHashMap<>();
