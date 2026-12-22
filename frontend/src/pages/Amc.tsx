@@ -109,7 +109,7 @@ function AmcDrawer({ id, onClose }: { id: number | null; onClose: () => void }) 
               ]}
             />
             {contract.notes && <p className="rounded-lg bg-slate-50 px-3 py-2 text-sm whitespace-pre-wrap text-slate-700">{contract.notes}</p>}
-            <hr className="border-slate-100" />
+            <hr className="border-slate-200/70" />
             <ActivityPanel type="amc" id={contract.id} />
             <History entity="amc" id={contract.id} />
           </div>
@@ -153,7 +153,7 @@ export function Amc() {
             cell: (r) => (<div className="max-w-72"><p className="truncate font-medium text-slate-900">{r.title}</p><p className="truncate text-xs text-slate-500">{r.contract_no} · {r.account_name}</p></div>),
           },
           { header: 'Equipment', hide: 'lg', cell: (r) => <span className="max-w-48 truncate">{r.product_name || '—'}{r.units ? ` × ${num(r.units)}` : ''}</span> },
-          { header: 'Ends', sort: 'end', hide: 'md', cell: (r) => <span className="whitespace-nowrap">{fmtDate(r.end_date)}<span className="block text-xs text-slate-400">{relDays(r.days_to_expiry)}</span></span> },
+          { header: 'Ends', sort: 'end', hide: 'md', cell: (r) => <span className="whitespace-nowrap">{fmtDate(r.end_date)}<span className="block text-xs text-slate-500">{relDays(r.days_to_expiry)}</span></span> },
           { header: 'Value', sort: 'value', hide: 'xl', cell: (r) => r.value ? compactInr(r.value) : '—' },
           { header: 'Next visit', sort: 'visit', hide: 'lg', cell: (r) => r.next_visit_date ? <span className={daysFrom(meta.today, r.next_visit_date) < 0 ? 'font-semibold text-accent-600' : ''}>{fmtDate(r.next_visit_date)}</span> : '—' },
           { header: 'Visits', hide: 'xl', cell: (r) => num(r.visits) },

@@ -49,7 +49,7 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
           size === 'sm' ? 'sm:max-w-md' : size === 'lg' ? 'sm:max-w-3xl' : 'sm:max-w-xl',
         )}
       >
-        <header className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-3.5">
+        <header className="flex items-start justify-between gap-3 border-b border-slate-200/70 px-5 py-3.5">
           <div className="min-w-0">
             <h2 className="font-display text-lg font-extrabold tracking-tight text-slate-900">{title}</h2>
             {subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}
@@ -57,7 +57,7 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
           <IconButton icon={X} label="Close" onClick={onClose} />
         </header>
         <div className="overflow-y-auto px-5 py-4">{children}</div>
-        {footer && <footer className="flex flex-wrap justify-end gap-2 border-t border-slate-100 px-5 py-3">{footer}</footer>}
+        {footer && <footer className="flex flex-wrap justify-end gap-2 border-t border-slate-200/70 px-5 py-3">{footer}</footer>}
       </div>
     </div>,
     document.body,

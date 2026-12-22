@@ -76,7 +76,7 @@ export function Dashboard() {
           {lists.followUps.length === 0 ? (
             <Empty icon={AlarmClock} title="You're all caught up" />
           ) : (
-            <ul className="divide-y divide-slate-100 px-4">
+            <ul className="divide-y divide-slate-200/60 px-4">
               {lists.followUps.map((a: Row) => (
                 <ActivityItem
                   key={a.id}
@@ -95,7 +95,7 @@ export function Dashboard() {
             {lists.tenders.length === 0 ? (
               <Empty icon={Gavel} title="No open tenders" />
             ) : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-slate-200/60">
                 {lists.tenders.map((t: Row) => (
                   <li key={t.id}>
                     <Link to={`/tenders?open=${t.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-brand-50/60">
@@ -120,7 +120,7 @@ export function Dashboard() {
 
         {lists.myJobs && lists.myJobs.length > 0 && (
           <Card title="My field jobs" flush>
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-slate-200/60">
               {lists.myJobs.map((j: Row) => (
                 <li key={j.id}>
                   <Link to={`/service?open=${j.id}`} className="block px-4 py-3 transition-colors hover:bg-brand-50/60">
@@ -141,7 +141,7 @@ export function Dashboard() {
         <Card title="Team today" subtitle={`${lists.team.present} of ${lists.team.headcount} marked present`} actions={<Badge tone="brand">HR</Badge>}>
           <Progress value={(lists.team.present / Math.max(lists.team.headcount, 1)) * 100} tone="green" />
           <p className="mt-4 mb-1.5 text-xs font-semibold text-slate-500 uppercase">On leave ({lists.team.onLeave.length})</p>
-          {lists.team.onLeave.length === 0 && <p className="text-sm text-slate-400">Nobody</p>}
+          {lists.team.onLeave.length === 0 && <p className="text-sm text-slate-500">Nobody</p>}
           <ul className="space-y-1.5">
             {lists.team.onLeave.map((p: Row) => (
               <li key={p.id} className="flex items-center gap-2 text-sm">
@@ -153,7 +153,7 @@ export function Dashboard() {
             ))}
           </ul>
           <p className="mt-4 mb-1.5 text-xs font-semibold text-slate-500 uppercase">On site ({lists.team.onSite.length})</p>
-          {lists.team.onSite.length === 0 && <p className="text-sm text-slate-400">Nobody</p>}
+          {lists.team.onSite.length === 0 && <p className="text-sm text-slate-500">Nobody</p>}
           <ul className="space-y-1.5">
             {lists.team.onSite.map((p: Row) => (
               <li key={p.id} className="flex items-center gap-2 text-sm">
@@ -185,7 +185,7 @@ export function Dashboard() {
             <ul className="space-y-3">
               {lists.leaderboard.map((p: Row, i: number) => (
                 <li key={p.employee_id} className="flex items-center gap-3">
-                  <span className="w-4 text-center text-xs font-semibold text-slate-400">{i + 1}</span>
+                  <span className="w-4 text-center text-xs font-semibold text-slate-500">{i + 1}</span>
                   <Avatar name={p.name} size="sm" />
                   <div className="min-w-0 flex-1">
                     <div className="flex justify-between gap-2 text-sm">

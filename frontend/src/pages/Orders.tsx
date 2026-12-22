@@ -67,7 +67,7 @@ export function Orders() {
             sort: 'date',
             cell: (r) => (<div className="max-w-64"><p className="truncate font-medium text-slate-900">{r.order_no}</p><p className="truncate text-xs text-slate-500">{r.account_name}</p></div>),
           },
-          { header: 'PO', hide: 'lg', cell: (r) => r.po_number ? (<span>{r.po_number}<span className="block text-xs text-slate-400">{fmtDate(r.po_date)}</span></span>) : '—' },
+          { header: 'PO', hide: 'lg', cell: (r) => r.po_number ? (<span>{r.po_number}<span className="block text-xs text-slate-500">{fmtDate(r.po_date)}</span></span>) : '—' },
           { header: 'Delivery due', sort: 'delivery', hide: 'md', cell: (r) => r.delivery_due ? <DueMeta due={r.delivery_due} today={meta.today} done={['delivered', 'closed', 'cancelled'].includes(r.status)} /> : '—' },
           { header: 'Status', cell: (r) => <Status value={r.status} label={FLOW_LABEL[r.status] ?? r.status} /> },
           {
@@ -96,7 +96,7 @@ function DueMeta({ due, today, done }: { due: string; today: string; done?: bool
   return (
     <span className="whitespace-nowrap">
       <span className="block text-slate-700">{fmtDate(due)}</span>
-      {!done && <span className={days < 0 ? 'text-xs font-semibold text-accent-600' : days === 0 ? 'text-xs font-semibold text-amber-600' : 'text-xs text-slate-400'}>{relDays(days)}</span>}
+      {!done && <span className={days < 0 ? 'text-xs font-semibold text-accent-600' : days === 0 ? 'text-xs font-semibold text-amber-600' : 'text-xs text-slate-500'}>{relDays(days)}</span>}
     </span>
   );
 }
@@ -104,7 +104,7 @@ function DueMeta({ due, today, done }: { due: string; today: string; done?: bool
 function BatchCell({ order, item, editable }: { order: Row; item: Row; editable: boolean }) {
   const { data } = useGet<Row>('/batches', { product_id: item.product_id, usable: 1, pageSize: 100 });
   const allocate = useAction((batch_id: number | null) => api(`/orders/${order.id}/items/${item.id}`, { method: 'PATCH', body: { batch_id } }), { success: 'Lot allocation updated', silent: true });
-  if (!item.batch_tracked) return <span className="text-xs text-slate-400">Stock item</span>;
+  if (!item.batch_tracked) return <span className="text-xs text-slate-500">Stock item</span>;
   const batches: Row[] = data?.items ?? [];
   return (
     <div className="flex items-center gap-2">
@@ -189,12 +189,12 @@ export function OrderDetail() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[720px] text-sm">
                   <thead className="bg-slate-50 text-left text-xs text-slate-500 uppercase"><tr><th className="th">Item</th><th className="th">Qty × rate</th><th className="th">Lot</th><th className="th text-right">Amount</th></tr></thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-200/60">
                     {items.map((i) => (
                       <tr key={i.id}>
                         <td className="td"><span className="block font-medium text-slate-900">{i.description}</span><span className="text-xs text-slate-500">{[i.sku, i.hsn_code && `HSN ${i.hsn_code}`, i.unit].filter(Boolean).join(' · ')}{i.discount_percent ? ` · ${i.discount_percent}% off` : ''}</span></td>
                         <td className="td whitespace-nowrap">{num(i.qty)} × {money(i.rate, order.currency)}</td>
-                        <td className="td">{i.is_service ? <span className="text-xs text-slate-400">Service</span> : <BatchCell order={order} item={i} editable={can('orders', 'u') && beforeDispatch} />}</td>
+                        <td className="td">{i.is_service ? <span className="text-xs text-slate-500">Service</span> : <BatchCell order={order} item={i} editable={can('orders', 'u') && beforeDispatch} />}</td>
                         <td className="td text-right font-medium whitespace-nowrap">{money(i.amount, order.currency)}</td>
                       </tr>
                     ))}
@@ -210,7 +210,7 @@ export function OrderDetail() {
               <Progress value={receivedPct} tone={order.balance <= 0.5 ? 'green' : 'amber'} className="mt-1.5" />
             </div>
             {(order.payments ?? []).length === 0 ? <Empty icon={Banknote} title="No payments yet" /> : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-slate-200/60">
                 {(order.payments ?? []).map((p: Row) => (
                   <li key={p.id} className="flex flex-wrap items-center gap-3 py-2.5">
                     <span className="min-w-0 flex-1">
@@ -269,7 +269,7 @@ export function OrderDetail() {
           )}
 
           <Card title="History" flush>
-            {(order.history ?? []).length === 0 ? <p className="px-4 py-5 text-sm text-slate-400">No history yet.</p> : (
+            {(order.history ?? []).length === 0 ? <p className="px-4 py-5 text-sm text-slate-500">No history yet.</p> : (
               <ul className="divide-y divide-slate-50 px-4">
                 {(order.history ?? []).map((h: Row, i: number) => (
                   <li key={i} className="py-2 text-xs text-slate-500">

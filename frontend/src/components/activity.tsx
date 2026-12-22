@@ -121,7 +121,7 @@ export function ActivityPanel({ type, id }: { type: string; id: number }) {
       ) : list.data.items.length === 0 ? (
         <Empty icon={ListTodo} title="No follow-ups yet" />
       ) : (
-        <ul className="mt-1 divide-y divide-slate-100">
+        <ul className="mt-1 divide-y divide-slate-200/60">
           {list.data.items.map((a) => (
             <ActivityItem key={a.id} activity={a} today={meta.today} onDone={can('activities', 'u') ? setCompleting : undefined} />
           ))}

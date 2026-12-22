@@ -40,7 +40,7 @@ function LeaveDrawer({ id, onClose }: { id: number | null; onClose: () => void }
       subtitle={leave && (<>{fmtDate(leave.from_date)} – {fmtDate(leave.to_date)} · <Status value={leave.status} /></>)}
       footer={leave && (
         <>
-          {own && <span className="mr-auto text-xs text-slate-400">You cannot approve your own request.</span>}
+          {own && <span className="mr-auto text-xs text-slate-500">You cannot approve your own request.</span>}
           {leave.status === 'pending' && canDecide && (
             <>
               <Button variant="danger" icon={X} loading={decide.isPending} onClick={() => decide.mutate({ id: leave.id, status: 'rejected' })}>Reject</Button>
@@ -119,7 +119,7 @@ export function Leave() {
             ),
           },
           { header: 'Type', hide: 'lg', cell: (r) => r.type },
-          { header: 'Dates', sort: 'from', cell: (r) => <span className="whitespace-nowrap">{fmtDate(r.from_date)} – {fmtDate(r.to_date)}<span className="block text-xs text-slate-400">{r.days} working day(s)</span></span> },
+          { header: 'Dates', sort: 'from', cell: (r) => <span className="whitespace-nowrap">{fmtDate(r.from_date)} – {fmtDate(r.to_date)}<span className="block text-xs text-slate-500">{r.days} working day(s)</span></span> },
           { header: 'Reason', hide: 'xl', cell: (r) => <span className="line-clamp-2 max-w-56 text-xs text-slate-600">{r.reason || '—'}</span> },
           { header: 'Status', cell: (r) => <Status value={r.status} /> },
           { header: 'Decided by', hide: 'md', cell: (r) => r.decided_by_name || '—' },
@@ -140,7 +140,7 @@ export function Leave() {
           onCancel={() => url.set({ new: null })}
           submitLabel="Submit request"
         />
-        <p className="mt-3 flex items-start gap-1.5 text-xs text-slate-400"><CalendarDays className="mt-0.5 size-3.5 shrink-0" /> Weekly offs are excluded automatically. Requests over 60 working days go through HR directly.</p>
+        <p className="mt-3 flex items-start gap-1.5 text-xs text-slate-500"><CalendarDays className="mt-0.5 size-3.5 shrink-0" /> Weekly offs are excluded automatically. Requests over 60 working days go through HR directly.</p>
               </Modal>
     </>
   );

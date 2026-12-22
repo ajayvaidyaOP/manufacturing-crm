@@ -60,10 +60,12 @@ export function Enquiry() {
         <header className="border-b border-slate-200 bg-white">
           <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
             <span className="flex items-center gap-2.5">
-              <img src="/brand/mark.svg" alt="" className="w-9" />
-              <span className="font-display text-lg font-semibold text-brand-950">{config.company.name}</span>
+              <span className="grid size-10 place-items-center rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+                <img src="/brand/mark.svg" alt="" className="w-7" />
+              </span>
+              <span className="font-display text-lg font-extrabold tracking-tight text-slate-900">{config.company.name}</span>
             </span>
-            <Link to="/" className="text-sm font-medium text-brand-600 hover:underline">
+            <Link to="/" className="text-sm font-semibold text-brand-700 hover:underline">
               Staff sign in
             </Link>
           </div>
@@ -72,17 +74,17 @@ export function Enquiry() {
       <main className={cx('mx-auto max-w-3xl px-4', embedded ? 'py-3' : 'py-10')}>
         {!embedded && (
           <div className="mb-6 text-center">
-            <h1 className="text-3xl font-semibold text-brand-950">Tell us what you need</h1>
+            <h1 className="font-display text-[32px] leading-tight font-extrabold tracking-tight text-slate-900">Tell us what you need</h1>
             <span className="rule-accent mx-auto" />
-            <p className="mt-3 text-slate-500">Our team will call you back on the next working day.</p>
+            <p className="mt-3 text-[15px] text-slate-600">Our team will call you back on the next working day.</p>
           </div>
         )}
 
-        <div className="card p-5 sm:p-7">
+        <div className="card p-6 shadow-md sm:p-8">
           {reference ? (
             <div className="py-8 text-center">
               <CircleCheck className="mx-auto size-14 text-emerald-500" />
-              <h2 className="mt-4 text-2xl font-semibold text-brand-950">Thank you, {form.contact_name.split(' ')[0]}!</h2>
+              <h2 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-slate-900">Thank you, {form.contact_name.split(' ')[0]}!</h2>
               <p className="mt-2 text-slate-600">
                 Your enquiry is registered as <b className="text-brand-700">{reference}</b>.
               </p>
@@ -96,7 +98,7 @@ export function Enquiry() {
                 {STEPS.map((label, i) => (
                   <li key={label} className="flex-1">
                     <span className={cx('block h-1 rounded-full', i <= step ? 'bg-accent-500' : 'bg-slate-200')} />
-                    <span className={cx('mt-1.5 block text-xs font-medium', i === step ? 'text-brand-800' : 'text-slate-400')}>
+                    <span className={cx('mt-1.5 block text-xs font-medium', i === step ? 'text-brand-800' : 'text-slate-500')}>
                       {i + 1}. {label}
                     </span>
                   </li>
@@ -120,8 +122,10 @@ export function Enquiry() {
                           type === t ? 'border-brand-600 bg-brand-50' : 'border-slate-200',
                         )}
                       >
-                        <Icon className="size-9 text-brand-600 group-hover:text-white" />
-                        <span className="font-display text-lg font-medium">{t}</span>
+                        <span className={cx('grid size-13 place-items-center rounded-2xl transition', type === t ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-600 group-hover:bg-white/15 group-hover:text-white')}>
+                          <Icon className="size-6" />
+                        </span>
+                        <span className="font-display text-lg font-bold tracking-tight">{t}</span>
                       </button>
                     );
                   })}
@@ -135,13 +139,13 @@ export function Enquiry() {
                     ['Products', config.enquiry.products],
                   ].map(([label, options]) => (
                     <div key={label as string}>
-                      <p className="mb-2 font-display font-semibold text-brand-950">{label as string}</p>
+                      <p className="mb-2.5 font-display text-base font-bold tracking-tight text-slate-900">{label as string}</p>
                       <div className="grid gap-2 sm:grid-cols-2">
                         {(options as string[]).map((option) => (
                           <label
                             key={option}
                             className={cx(
-                              'flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-sm transition',
+                              'flex cursor-pointer items-center gap-2.5 rounded-[10px] border px-3 py-2.5 text-sm font-medium transition',
                               interests.includes(option) ? 'border-brand-600 bg-brand-50 text-brand-900' : 'border-slate-200 hover:border-brand-300',
                             )}
                           >
@@ -187,7 +191,7 @@ export function Enquiry() {
                     {/* Honeypot for bots; real visitors never see it. */}
                     <input type="text" name="website_url" tabIndex={-1} autoComplete="off" className="hidden" value={form.website_url} onChange={(e) => setForm({ ...form, website_url: e.target.value })} />
                   </div>
-                  {error && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+                  {error && <p className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-700">{error}</p>}
                   <div className="mt-5 flex justify-between">
                     <Button icon={ArrowLeft} onClick={() => setStep(1)}>
                       Back

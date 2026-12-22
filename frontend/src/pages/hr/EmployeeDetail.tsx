@@ -101,7 +101,7 @@ export function EmployeeDetail() {
 
           <Card title="Assigned field jobs" flush>
             {query.data.jobs.length === 0 ? <Empty icon={Briefcase} title="No open jobs" /> : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-slate-200/60">
                 {query.data.jobs.map((j) => (
                   <li key={j.id}>
                     <Link to={`/service?open=${j.id}`} className="block px-4 py-2.5 hover:bg-slate-50">
@@ -120,7 +120,7 @@ export function EmployeeDetail() {
             {query.data.certifications.length === 0 ? (
               <Empty icon={BadgeCheck} title="No certificates recorded" hint="Welders need a valid Welding Certification and testers NDT Level-II before they can be assigned." />
             ) : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-slate-200/60">
                 {query.data.certifications.map((c) => (
                   <li key={c.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
                     <span className="grid size-9 place-items-center rounded-lg bg-brand-50 text-brand-600"><BadgeCheck className="size-4.5" /></span>
@@ -130,7 +130,7 @@ export function EmployeeDetail() {
                     </span>
                     <span className="text-right">
                       <Status value={c.state} />
-                      {c.valid_till && <span className="mt-0.5 flex items-center justify-end gap-1 text-xs text-slate-400">till {fmtDate(c.valid_till)} ({relDays(c.days_left)})</span>}
+                      {c.valid_till && <span className="mt-0.5 flex items-center justify-end gap-1 text-xs text-slate-500">till {fmtDate(c.valid_till)} ({relDays(c.days_left)})</span>}
                     </span>
                   </li>
                 ))}
@@ -144,7 +144,7 @@ export function EmployeeDetail() {
           <div className="grid gap-4 lg:grid-cols-2">
             <Card title="Leave history" flush>
               {query.data.leaves.length === 0 ? <Empty icon={CalendarDays} title="No leave requests" /> : (
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-slate-200/60">
                   {query.data.leaves.map((l) => (
                     <li key={l.id} className="flex items-center gap-3 px-4 py-2.5 text-sm">
                       <span className="flex-1"><span className="block font-medium text-slate-800">{l.type} · {l.days} day(s)</span><span className="block text-xs text-slate-500">{fmtDate(l.from_date)} – {fmtDate(l.to_date)}{l.reason ? ` · ${l.reason}` : ''}</span></span>
@@ -156,12 +156,12 @@ export function EmployeeDetail() {
             </Card>
             <Card title="Attendance — last 30 days" flush>
               {query.data.attendance.length === 0 ? <Empty icon={ClipboardList} title="No attendance marked" /> : (
-                <ul className="max-h-64 divide-y divide-slate-100 overflow-y-auto">
+                <ul className="max-h-64 divide-y divide-slate-200/60 overflow-y-auto">
                   {query.data.attendance.map((a) => (
                     <li key={a.id} className="flex items-center gap-3 px-4 py-2 text-sm">
                       <span className="w-24 shrink-0 text-slate-500">{fmtDate(a.date)}</span>
                       <Status value={a.status} />
-                      <span className="ml-auto text-xs text-slate-400">{a.check_in || ''}{a.check_out ? ` – ${a.check_out}` : ''}{a.location ? ` · ${a.location}` : ''}</span>
+                      <span className="ml-auto text-xs text-slate-500">{a.check_in || ''}{a.check_out ? ` – ${a.check_out}` : ''}{a.location ? ` · ${a.location}` : ''}</span>
                     </li>
                   ))}
                 </ul>
@@ -171,7 +171,7 @@ export function EmployeeDetail() {
 
           {query.data.expenses.length > 0 && (
             <Card title="Recent expenses" flush actions={<Link to="/hr/expenses" className="inline-flex items-center gap-1 text-xs font-medium text-brand-600 hover:underline"><Wallet className="size-3.5" /> All expenses</Link>}>
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-slate-200/60">
                 {query.data.expenses.map((x) => (
                   <li key={x.id} className="flex items-center gap-3 px-4 py-2.5 text-sm">
                     <span className="flex-1"><span className="block font-medium text-slate-800">{x.description}</span><span className="block text-xs text-slate-500">{x.claim_no} · {fmtDate(x.spent_on)} · {x.category}</span></span>

@@ -80,8 +80,8 @@ function ProductDrawer({ id, onClose }: { id: number | null; onClose: () => void
           {product.batch_tracked && (
             <div>
               <h3 className="mb-2 font-semibold text-brand-950">Production lots</h3>
-              {!lots?.items.length ? <p className="text-sm text-slate-400">No lots yet.</p> : (
-                <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+              {!lots?.items.length ? <p className="text-sm text-slate-500">No lots yet.</p> : (
+                <ul className="divide-y divide-slate-200/60 rounded-lg border border-slate-200">
                   {lots.items.map((b) => (
                     <li key={b.id} className="px-3 py-2 text-sm">
                       <span className="flex flex-wrap items-center gap-2">
@@ -157,7 +157,7 @@ export function Products() {
               const low = r.reorder_level > 0 && Number(r.available ?? 0) <= Number(r.reorder_level);
               return (
                 <span className="whitespace-nowrap">
-                  <span className="font-medium text-slate-900">{num(r.available)}</span> <span className="text-xs text-slate-400">{r.unit}</span>
+                  <span className="font-medium text-slate-900">{num(r.available)}</span> <span className="text-xs text-slate-500">{r.unit}</span>
                   {low && <span className="block text-xs font-medium text-amber-700">Reorder at {num(r.reorder_level)}</span>}
                 </span>
               );

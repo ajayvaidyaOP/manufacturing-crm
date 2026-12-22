@@ -107,7 +107,7 @@ const LABELS: Record<string, string> = {
 export const statusLabel = (value: string | null | undefined) => (value ? (LABELS[value] ?? titleCase(value)) : '—');
 
 export function Status({ value, label }: { value: string | null | undefined; label?: ReactNode }) {
-  if (!value) return <span className="text-slate-400">—</span>;
+  if (!value) return <span className="text-slate-500">—</span>;
   return (
     <Badge tone={STATUS_TONES[value] ?? 'slate'} dot>
       {label ?? statusLabel(value)}
@@ -134,7 +134,7 @@ export function Card({ title, subtitle, actions, children, className, flush }: {
   return (
     <section className={cx('card min-w-0', className)}>
       {(title || actions) && (
-        <header className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+        <header className="flex items-center justify-between gap-3 border-b border-slate-200/70 px-5 py-4">
           <div className="min-w-0">
             <h3 className="truncate text-[15px] font-bold tracking-tight text-slate-900">{title}</h3>
             {subtitle && <p className="mt-0.5 truncate text-[13px] text-slate-500">{subtitle}</p>}
@@ -147,6 +147,15 @@ export function Card({ title, subtitle, actions, children, className, flush }: {
   );
 }
 
+const STAT_BARS = {
+  brand: 'border-l-brand-500',
+  red: 'border-l-accent-500',
+  green: 'border-l-emerald-500',
+  amber: 'border-l-amber-500',
+  violet: 'border-l-violet-500',
+  blue: 'border-l-sky-500',
+} as const;
+
 const STAT_TONES = {
   brand: 'bg-brand-50 text-brand-600',
   red: 'bg-red-50 text-accent-500',
@@ -158,7 +167,7 @@ const STAT_TONES = {
 
 export function Stat({ label, value, sub, icon: Icon, tone = 'brand', to }: { label: string; value: ReactNode; sub?: ReactNode; icon: LucideIcon; tone?: keyof typeof STAT_TONES; to?: string }) {
   const body = (
-    <div className={cx('card flex h-full items-start gap-3.5 p-5', to && 'transition duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md')}>
+    <div className={cx('card flex h-full items-start gap-3.5 border-l-4 p-5', STAT_BARS[tone], to && 'transition duration-200 hover:-translate-y-0.5 hover:shadow-md')}>
       <span className={cx('grid size-11 shrink-0 place-items-center rounded-xl shadow-xs', STAT_TONES[tone])}>
         <Icon className="size-5" />
       </span>
@@ -191,7 +200,7 @@ export function Avatar({ name, size = 'md' }: { name: string | null | undefined;
 }
 
 export function Person({ name, sub }: { name: string | null | undefined; sub?: ReactNode }) {
-  if (!name) return <span className="text-slate-400">Unassigned</span>;
+  if (!name) return <span className="text-slate-500">Unassigned</span>;
   return (
     <span className="inline-flex items-center gap-2 whitespace-nowrap">
       <Avatar name={name} size="sm" />

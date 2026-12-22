@@ -76,7 +76,7 @@ export const Brand = ({ dark, name }: { dark?: boolean; name?: string }) => (
     </span>
     <span className="min-w-0 leading-tight">
       <span className={cx('block max-w-44 font-display text-base leading-snug font-extrabold tracking-tight line-clamp-2', dark ? 'text-white' : 'text-slate-900')}>{name?.trim() || 'CRM'}</span>
-      <span className={cx('block text-[10px] font-bold tracking-[0.24em] uppercase', dark ? 'text-slate-400' : 'text-slate-500')}>CRM · HR</span>
+      <span className={cx('block text-[10px] font-bold tracking-[0.24em] uppercase', dark ? 'text-slate-500' : 'text-slate-500')}>CRM · HR</span>
     </span>
   </span>
 );
@@ -178,7 +178,7 @@ function GlobalSearch() {
 
   return (
     <div ref={ref} className="relative w-full max-w-md">
-      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
+      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-500" />
       <input
         ref={input}
         className="input rounded-full border-slate-200 bg-slate-100 pl-10 focus:border-brand-400 focus:bg-white"
@@ -195,17 +195,17 @@ function GlobalSearch() {
           if (e.key === 'Enter' && first) go(first.link);
         }}
       />
-      <kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border border-slate-200 bg-white px-1.5 text-[10px] text-slate-400 max-sm:hidden">Ctrl K</kbd>
+      <kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border border-slate-200 bg-white px-1.5 text-[10px] text-slate-500 max-sm:hidden">Ctrl K</kbd>
       {open && debounced.length >= 2 && data && (
         <div className="absolute top-full right-0 left-0 z-30 mt-1.5 max-h-[70vh] animate-in overflow-y-auto rounded-xl border border-slate-200 bg-white py-2 shadow-xl max-sm:fixed max-sm:top-14 max-sm:right-3 max-sm:left-3">
           {data.groups.length === 0 && <p className="px-4 py-3 text-sm text-slate-500">No results for “{debounced}”</p>}
           {data.groups.map((group) => (
             <div key={group.label}>
-              <p className="px-4 pt-2 pb-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">{group.label}</p>
+              <p className="px-4 pt-2 pb-1 text-[10px] font-semibold tracking-wider text-slate-500 uppercase">{group.label}</p>
               {group.items.map((item) => (
                 <button key={item.id} type="button" onClick={() => go(item.link)} className="flex w-full items-baseline justify-between gap-3 px-4 py-1.5 text-left hover:bg-brand-50">
                   <span className="truncate text-sm text-slate-800">{item.title}</span>
-                  <span className="shrink-0 truncate text-xs text-slate-400">{item.sub}</span>
+                  <span className="shrink-0 truncate text-xs text-slate-500">{item.sub}</span>
                 </button>
               ))}
             </div>
@@ -234,7 +234,7 @@ function Notifications() {
       </button>
       {open && (
         <div className="absolute right-0 z-30 mt-2 w-[360px] animate-in overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl max-sm:fixed max-sm:top-14 max-sm:right-3 max-sm:left-3 max-sm:w-auto">
-          <p className="border-b border-slate-100 px-4 py-2.5 font-display text-sm font-semibold text-brand-950">Needs your attention</p>
+          <p className="border-b border-slate-200/70 px-4 py-2.5 font-display text-sm font-semibold text-brand-950">Needs your attention</p>
           <ul className="max-h-[65vh] divide-y divide-slate-50 overflow-y-auto">
             {data?.items.length === 0 && <li className="px-4 py-8 text-center text-sm text-slate-500">All clear 🎉</li>}
             {data?.items.map((item, i) => (
@@ -350,11 +350,11 @@ function UserMenu() {
           <span className="block text-[13px] font-semibold text-slate-800">{user.name}</span>
           <span className="block text-[11px] text-slate-500">{user.roleName}</span>
         </span>
-        <ChevronDown className="size-4 text-slate-400 max-sm:hidden" />
+        <ChevronDown className="size-4 text-slate-500 max-sm:hidden" />
       </button>
       {open && (
         <div className="absolute right-0 z-30 mt-2 w-60 animate-in overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl">
-          <div className="border-b border-slate-100 px-4 py-2.5">
+          <div className="border-b border-slate-200/70 px-4 py-2.5">
             <p className="font-semibold text-slate-800">{user.name}</p>
             <p className="truncate text-xs text-slate-500">{user.email}</p>
           </div>

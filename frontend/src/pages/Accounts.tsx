@@ -131,7 +131,7 @@ function SectionList({ title, empty, children }: { title: string; empty: string;
   const items = children ? true : false;
   return (
     <Card title={title} flush>
-      {items ? children : <p className="px-4 py-5 text-sm text-slate-400">{empty}</p>}
+      {items ? children : <p className="px-4 py-5 text-sm text-slate-500">{empty}</p>}
     </Card>
   );
 }
@@ -209,7 +209,7 @@ export function AccountDetail() {
         <div className="space-y-4 xl:col-span-2">
           <SectionList title="Contacts" empty="No contacts yet">
             {query.data.contacts?.length ? (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-slate-200/60">
                 {query.data.contacts.map((c) => (
                   <li key={c.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
                     <Avatar name={c.name} />
@@ -223,7 +223,7 @@ export function AccountDetail() {
               </ul>
             ) : undefined}
             {can('contacts', 'c') && (
-              <div className="border-t border-slate-100 px-4 py-3">
+              <div className="border-t border-slate-200/70 px-4 py-3">
                 <Button size="sm" icon={Plus} onClick={() => setContactOpen(true)}>Add contact</Button>
               </div>
             )}
@@ -231,7 +231,7 @@ export function AccountDetail() {
 
           <SectionList title="Deals" empty="No deals yet">
             {query.data.opportunities?.length ? (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-slate-200/60">
                 {query.data.opportunities.map((o) => (
                   <li key={o.id}>
                     <Link to={`/pipeline?open=${o.id}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-slate-50">
@@ -253,7 +253,7 @@ export function AccountDetail() {
           <div className="grid gap-4 lg:grid-cols-2">
             <SectionList title="Quotations" empty="No quotations yet">
               {query.data.quotations?.length ? (
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-slate-200/60">
                   {query.data.quotations.map((q) => (
                     <li key={q.id}>
                       <Link to={`/quotations/${q.id}`} className="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50">
@@ -267,7 +267,7 @@ export function AccountDetail() {
             </SectionList>
             <SectionList title="Orders" empty="No orders yet">
               {query.data.orders?.length ? (
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-slate-200/60">
                   {query.data.orders.map((o) => (
                     <li key={o.id}>
                       <Link to={`/orders/${o.id}`} className="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50">
@@ -284,11 +284,11 @@ export function AccountDetail() {
           <div className="grid gap-4 lg:grid-cols-2">
             <SectionList title="Service jobs" empty="No service jobs yet">
               {query.data.tickets?.length ? (
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-slate-200/60">
                   {query.data.tickets.map((t) => (
                     <li key={t.id}>
                       <Link to={`/service?open=${t.id}`} className="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50">
-                        <span className="min-w-0"><Wrench className="mr-1 inline size-3.5 text-slate-400" /><span className="text-sm font-medium">{t.title}</span><span className="block text-xs text-slate-500">{t.ticket_no} · {fmtDate(t.scheduled_date)}</span></span>
+                        <span className="min-w-0"><Wrench className="mr-1 inline size-3.5 text-slate-500" /><span className="text-sm font-medium">{t.title}</span><span className="block text-xs text-slate-500">{t.ticket_no} · {fmtDate(t.scheduled_date)}</span></span>
                         <Status value={t.status} />
                       </Link>
                     </li>
@@ -298,11 +298,11 @@ export function AccountDetail() {
             </SectionList>
             <SectionList title="AMC contracts" empty="No AMC contracts">
               {query.data.contracts?.length ? (
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-slate-200/60">
                   {query.data.contracts.map((c) => (
                     <li key={c.id}>
                       <Link to={`/amc?open=${c.id}`} className="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50">
-                        <span><ShieldCheck className="mr-1 inline size-3.5 text-slate-400" /><span className="text-sm font-medium">{c.title}</span><span className="block text-xs text-slate-500">{c.contract_no} · {fmtDate(c.start_date)} – {fmtDate(c.end_date)}</span></span>
+                        <span><ShieldCheck className="mr-1 inline size-3.5 text-slate-500" /><span className="text-sm font-medium">{c.title}</span><span className="block text-xs text-slate-500">{c.contract_no} · {fmtDate(c.start_date)} – {fmtDate(c.end_date)}</span></span>
                         <span className="text-sm">{c.value ? compactInr(c.value) : '—'}</span>
                       </Link>
                     </li>
@@ -409,7 +409,7 @@ function ContactDrawer({ id, accounts, onClose }: { id: number | null; accounts?
             ]}
           />
           {contact.notes && <p className="rounded-lg bg-slate-50 px-3 py-2 text-sm whitespace-pre-wrap text-slate-700">{contact.notes}</p>}
-          <hr className="border-slate-100" />
+          <hr className="border-slate-200/70" />
           <ActivityPanel type="account" id={contact.account_id} />
           <History entity="contact" id={contact.id} />
         </div>

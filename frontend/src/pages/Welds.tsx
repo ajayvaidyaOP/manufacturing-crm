@@ -152,7 +152,7 @@ function WeldDrawer({ id, onClose }: { id: number | null; onClose: () => void })
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-lg bg-slate-50 p-3 text-center"><p className="text-xs text-slate-500">NDT</p><div className="mt-1"><Status value={weld.usfd_status} /></div></div>
             <div className="rounded-lg bg-slate-50 p-3 text-center"><p className="text-xs text-slate-500">Joint</p><div className="mt-1"><Status value={weld.joint_status} /></div></div>
-            <div className="rounded-lg bg-slate-50 p-3 text-center"><p className="text-xs text-slate-500">Warranty till</p><p className="mt-1 font-medium text-slate-800">{fmtDate(weld.warranty_till)}</p><p className="text-[11px] text-slate-400">{weld.under_warranty ? 'covered' : 'expired'}</p></div>
+            <div className="rounded-lg bg-slate-50 p-3 text-center"><p className="text-xs text-slate-500">Warranty till</p><p className="mt-1 font-medium text-slate-800">{fmtDate(weld.warranty_till)}</p><p className="text-[11px] text-slate-500">{weld.under_warranty ? 'covered' : 'expired'}</p></div>
           </div>
           <DefList
             items={[
@@ -244,7 +244,7 @@ export function Welds() {
           { header: 'Lot', hide: 'xl', cell: (r) => r.batch_no || '—' },
           { header: 'Welder', hide: 'md', cell: (r) => <Person name={r.welder_name} sub={r.supervisor_name} /> },
           { header: 'NDT', cell: (r) => <Status value={r.usfd_status} /> },
-          { header: 'Warranty', hide: 'lg', cell: (r) => <span className={r.under_warranty ? 'text-emerald-700' : 'text-slate-400'}>{fmtDate(r.warranty_till)}</span> },
+          { header: 'Warranty', hide: 'lg', cell: (r) => <span className={r.under_warranty ? 'text-emerald-700' : 'text-slate-500'}>{fmtDate(r.warranty_till)}</span> },
         ]}
       />
       <WeldDrawer id={drawer.id} onClose={drawer.close} />

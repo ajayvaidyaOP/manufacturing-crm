@@ -110,7 +110,7 @@ function TenderDrawer({ id, onClose }: { id: number | null; onClose: () => void 
               ]}
             />
             {tender.notes && <p className="rounded-lg bg-slate-50 px-3 py-2 text-sm whitespace-pre-wrap text-slate-700">{tender.notes}</p>}
-            <hr className="border-slate-100" />
+            <hr className="border-slate-200/70" />
             <ActivityPanel type="tender" id={tender.id} />
             <History entity="tender" id={tender.id} />
           </div>
@@ -196,7 +196,7 @@ export function Tenders() {
                 <span className="block">{compactInr(r.emd_amount)}</span>
                 <Status value={r.emd_status} label={r.emd_status?.replaceAll('_', ' ')} />
               </span>
-            ) : <span className="text-slate-400">—</span>,
+            ) : <span className="text-slate-500">—</span>,
           },
           { header: 'Stage', cell: (r) => <Status value={r.status} /> },
           { header: 'Owner', hide: 'xl', cell: (r) => <Person name={r.owner_name} /> },

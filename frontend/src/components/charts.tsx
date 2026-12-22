@@ -28,7 +28,7 @@ export function MonthlySalesChart({ data, height = 240 }: { data: { month: strin
 /** Ranked horizontal bars — readable labels beat axis ticks for long category names. */
 export function RankBars({ data, format = compactInr, colour = '#2f47c6' }: { data: { label: string; value: number; sub?: string }[]; format?: (v: number) => string; colour?: string }) {
   const max = Math.max(1, ...data.map((d) => d.value));
-  if (!data.length) return <p className="py-6 text-center text-sm text-slate-400">No data yet</p>;
+  if (!data.length) return <p className="py-6 text-center text-sm text-slate-500">No data yet</p>;
   return (
     <ul className="space-y-3">
       {data.map((d) => (
@@ -36,7 +36,7 @@ export function RankBars({ data, format = compactInr, colour = '#2f47c6' }: { da
           <div className="flex items-baseline justify-between gap-3 text-sm">
             <span className="truncate text-slate-700">
               {d.label}
-              {d.sub && <span className="ml-1.5 text-xs text-slate-400">{d.sub}</span>}
+              {d.sub && <span className="ml-1.5 text-xs text-slate-500">{d.sub}</span>}
             </span>
             <span className="shrink-0 font-medium text-slate-900 tabular-nums">{format(d.value)}</span>
           </div>
@@ -51,7 +51,7 @@ export function RankBars({ data, format = compactInr, colour = '#2f47c6' }: { da
 
 export function Donut({ data, format = compactInr }: { data: { label: string; value: number }[]; format?: (v: number) => string }) {
   const total = data.reduce((s, d) => s + d.value, 0);
-  if (!total) return <p className="py-6 text-center text-sm text-slate-400">No data yet</p>;
+  if (!total) return <p className="py-6 text-center text-sm text-slate-500">No data yet</p>;
   const slices = data.map((d, i) => ({ ...d, fill: PALETTE[i % PALETTE.length] }));
   return (
     <div className="flex flex-col items-center gap-4 sm:flex-row">

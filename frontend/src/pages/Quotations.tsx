@@ -148,7 +148,7 @@ function QuoteForm({ initial, items: initialItems, submitLabel, onSubmit, onCanc
                 <th className="w-10 px-2 py-2" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-200/60">
               {items.map((item, i) => {
                 const gross = (Number(item.qty) || 0) * (Number(item.rate) || 0);
                 const amount = round2(gross - (gross * (Number(item.discount_percent) || 0)) / 100);
@@ -168,7 +168,7 @@ function QuoteForm({ initial, items: initialItems, submitLabel, onSubmit, onCanc
                     <td className="px-2 py-2"><input className="input" type="number" min="0" max="100" step="any" value={item.discount_percent} onChange={(e) => patchItem(i, { discount_percent: e.target.value })} /></td>
                     <td className="px-2 py-2"><input className="input" type="number" min="0" max="100" step="any" disabled={isExport} value={isExport ? '0' : item.gst_rate} onChange={(e) => patchItem(i, { gst_rate: e.target.value })} /></td>
                     <td className="px-2 py-2 text-right font-medium whitespace-nowrap">{money(amount, currency)}</td>
-                    <td className="px-2 py-2"><button type="button" aria-label="Remove item" disabled={items.length === 1} className="grid size-8 place-items-center rounded-lg text-slate-400 hover:bg-red-50 hover:text-accent-600 disabled:opacity-30" onClick={() => setItems((list) => list.filter((_, x) => x !== i))}><Trash2 className="size-4" /></button></td>
+                    <td className="px-2 py-2"><button type="button" aria-label="Remove item" disabled={items.length === 1} className="grid size-8 place-items-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-accent-600 disabled:opacity-30" onClick={() => setItems((list) => list.filter((_, x) => x !== i))}><Trash2 className="size-4" /></button></td>
                   </tr>
                 );
               })}
@@ -180,7 +180,7 @@ function QuoteForm({ initial, items: initialItems, submitLabel, onSubmit, onCanc
           <Row label="Freight" value={money(totals.freight, currency)} />
           {totals.intra ? (<><Row label="CGST" value={money(totals.cgst, currency)} /><Row label="SGST" value={money(totals.sgst, currency)} /></>) : totals.igst > 0 && <Row label="IGST" value={money(totals.igst, currency)} />}
           <div className="flex justify-between border-t border-slate-200 pt-1.5 font-display text-base font-semibold text-brand-950"><span>Total</span><span>{money(totals.total, currency)}</span></div>
-          <p className="text-xs text-slate-400">Indicative — server computes GST by place of supply. Discount above {meta.policy.maxDiscountPercent}% needs manager approval.</p>
+          <p className="text-xs text-slate-500">Indicative — server computes GST by place of supply. Discount above {meta.policy.maxDiscountPercent}% needs manager approval.</p>
         </div>
       </div>
       {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
@@ -347,7 +347,7 @@ export function QuotationDetail() {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[640px] text-sm">
                     <thead className="bg-slate-50 text-left text-xs text-slate-500 uppercase"><tr><th className="th">Item</th><th className="th">Qty</th><th className="th">Rate</th><th className="th">Disc</th><th className="th">GST</th><th className="th text-right">Amount</th></tr></thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-200/60">
                       {items.map((i) => (
                         <tr key={i.id}>
                           <td className="td"><span className="block font-medium text-slate-900">{i.description}</span><span className="text-xs text-slate-500">{[i.hsn_code && `HSN ${i.hsn_code}`, i.unit].filter(Boolean).join(' · ')}</span></td>

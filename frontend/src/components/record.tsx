@@ -49,7 +49,7 @@ export function History({ entity, id }: { entity: string; id: number }) {
   return (
     <details className="group rounded-lg border border-slate-200">
       <summary className="cursor-pointer px-3.5 py-2.5 text-sm font-semibold text-slate-700 select-none">Change history ({data.items.length})</summary>
-      <ul className="space-y-2 border-t border-slate-100 px-3 py-2">
+      <ul className="space-y-2 border-t border-slate-200/70 px-3 py-2">
         {data.items.map((h) => (
           <li key={h.id} className="text-xs text-slate-600">
             <span className="font-medium text-slate-700">{h.user_name}</span> {h.action}d · {fmtDateTime(h.created_at)}
