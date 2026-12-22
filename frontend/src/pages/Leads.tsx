@@ -192,7 +192,7 @@ function LeadDrawer({ id, onClose }: { id: number | null; onClose: () => void })
               current.disqualify_reason && ['Disqualified because', current.disqualify_reason],
             ]}
           />
-          <hr className="border-slate-100" />
+          <hr className="border-slate-200/70" />
           <ActivityPanel type="lead" id={current.id} />
           <History entity="lead" id={current.id} />
           <ConvertModal lead={current} open={converting} onClose={() => setConverting(false)} />
@@ -275,7 +275,7 @@ export function Leads() {
             sort: 'follow_up',
             hide: 'sm',
             cell: (r) => {
-              if (!r.next_follow_up || r.status === 'converted' || r.status === 'disqualified') return <span className="text-slate-400">—</span>;
+              if (!r.next_follow_up || r.status === 'converted' || r.status === 'disqualified') return <span className="text-slate-500">—</span>;
               const days = daysFrom(meta.today, r.next_follow_up);
               return <span className={cx('text-xs', days < 0 ? 'font-semibold text-accent-600' : days === 0 ? 'font-semibold text-amber-600' : 'text-slate-600')}>{relDays(days)}</span>;
             },

@@ -43,7 +43,7 @@ export function Dashboard() {
         subtitle={`${new Date(`${today}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · FY ${fy}`}
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.won && <Stat icon={IndianRupee} tone="green" label={`Sales booked FY ${fy} (ex-GST)`} value={compactInr(kpis.won.value)} sub={`${kpis.won.orders} order(s)`} to="/orders" />}
         {kpis.pipeline && <Stat icon={SquareKanban} label="Open pipeline" value={compactInr(kpis.pipeline.value)} sub={`${kpis.pipeline.count} deals · weighted ${compactInr(kpis.pipeline.weighted)}`} to="/pipeline" />}
         {kpis.receivables !== undefined && <Stat icon={HandCoins} tone="amber" label="Receivables outstanding" value={compactInr(kpis.receivables)} sub={`${kpis.openOrders} order(s) in execution`} to="/orders?tab=due" />}
@@ -58,7 +58,7 @@ export function Dashboard() {
         {kpis.certsExpiring !== undefined && <Stat icon={BadgeCheck} tone="red" label="Certificates expiring / expired" value={kpis.certsExpiring} sub="Within 60 days" to="/hr/certifications?tab=expiring" />}
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+      <div className="mt-5 grid gap-5 xl:grid-cols-3">
         {charts.monthlySales && (
           <Card title="Sales trend" subtitle="Order value booked per month, ex-GST" className="xl:col-span-2">
             <MonthlySalesChart data={charts.monthlySales} />
@@ -71,12 +71,12 @@ export function Dashboard() {
         )}
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-5 grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
         <Card title="My follow-ups" subtitle="Due today or overdue" flush actions={<Link to="/activities" className="text-xs font-medium text-brand-600 hover:underline">All</Link>}>
           {lists.followUps.length === 0 ? (
             <Empty icon={AlarmClock} title="You're all caught up" />
           ) : (
-            <ul className="divide-y divide-slate-100 px-4">
+            <ul className="divide-y divide-slate-200/60 px-4">
               {lists.followUps.map((a: Row) => (
                 <ActivityItem
                   key={a.id}
@@ -95,11 +95,11 @@ export function Dashboard() {
             {lists.tenders.length === 0 ? (
               <Empty icon={Gavel} title="No open tenders" />
             ) : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-slate-200/60">
                 {lists.tenders.map((t: Row) => (
                   <li key={t.id}>
-                    <Link to={`/tenders?open=${t.id}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50">
-                      <span className={`grid w-12 shrink-0 place-items-center rounded-lg py-1 leading-tight ${t.days_left <= 3 ? 'bg-red-50 text-accent-600' : 'bg-brand-50 text-brand-700'}`}>
+                    <Link to={`/tenders?open=${t.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-brand-50/60">
+                      <span className={`grid w-12 shrink-0 place-items-center rounded-xl py-1.5 leading-tight ${t.days_left <= 3 ? 'bg-red-50 text-accent-600' : 'bg-brand-50 text-brand-700'}`}>
                         <span className="font-display text-lg font-semibold">{t.days_left}</span>
                         <span className="text-[10px]">days</span>
                       </span>
@@ -120,10 +120,10 @@ export function Dashboard() {
 
         {lists.myJobs && lists.myJobs.length > 0 && (
           <Card title="My field jobs" flush>
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-slate-200/60">
               {lists.myJobs.map((j: Row) => (
                 <li key={j.id}>
-                  <Link to={`/service?open=${j.id}`} className="block px-4 py-2.5 hover:bg-slate-50">
+                  <Link to={`/service?open=${j.id}`} className="block px-4 py-3 transition-colors hover:bg-brand-50/60">
                     <span className="flex items-center justify-between gap-2">
                       <span className="truncate text-sm font-medium text-slate-800">{j.title}</span>
                       <Status value={j.priority} />
@@ -141,7 +141,7 @@ export function Dashboard() {
         <Card title="Team today" subtitle={`${lists.team.present} of ${lists.team.headcount} marked present`} actions={<Badge tone="brand">HR</Badge>}>
           <Progress value={(lists.team.present / Math.max(lists.team.headcount, 1)) * 100} tone="green" />
           <p className="mt-4 mb-1.5 text-xs font-semibold text-slate-500 uppercase">On leave ({lists.team.onLeave.length})</p>
-          {lists.team.onLeave.length === 0 && <p className="text-sm text-slate-400">Nobody</p>}
+          {lists.team.onLeave.length === 0 && <p className="text-sm text-slate-500">Nobody</p>}
           <ul className="space-y-1.5">
             {lists.team.onLeave.map((p: Row) => (
               <li key={p.id} className="flex items-center gap-2 text-sm">
@@ -153,7 +153,7 @@ export function Dashboard() {
             ))}
           </ul>
           <p className="mt-4 mb-1.5 text-xs font-semibold text-slate-500 uppercase">On site ({lists.team.onSite.length})</p>
-          {lists.team.onSite.length === 0 && <p className="text-sm text-slate-400">Nobody</p>}
+          {lists.team.onSite.length === 0 && <p className="text-sm text-slate-500">Nobody</p>}
           <ul className="space-y-1.5">
             {lists.team.onSite.map((p: Row) => (
               <li key={p.id} className="flex items-center gap-2 text-sm">
@@ -168,7 +168,7 @@ export function Dashboard() {
 
         {myPerformance && myPerformance.target > 0 && (
           <Card title="My target" subtitle={`FY ${fy}`} actions={<Trophy className="size-4 text-amber-500" />}>
-            <p className="font-display text-3xl font-semibold text-brand-950">{compactInr(myPerformance.achieved)}</p>
+            <p className="font-display text-[32px] leading-none font-extrabold tracking-tight text-slate-900 tabular-nums">{compactInr(myPerformance.achieved)}</p>
             <p className="text-sm text-slate-500">of {compactInr(myPerformance.target)} target</p>
             <Progress className="mt-3" value={myPerformance.percent ?? 0} tone={(myPerformance.percent ?? 0) >= meta.policy.incentiveThresholdPercent ? 'green' : 'brand'} />
             <p className="mt-2 text-xs text-slate-500">
@@ -185,7 +185,7 @@ export function Dashboard() {
             <ul className="space-y-3">
               {lists.leaderboard.map((p: Row, i: number) => (
                 <li key={p.employee_id} className="flex items-center gap-3">
-                  <span className="w-4 text-center text-xs font-semibold text-slate-400">{i + 1}</span>
+                  <span className="w-4 text-center text-xs font-semibold text-slate-500">{i + 1}</span>
                   <Avatar name={p.name} size="sm" />
                   <div className="min-w-0 flex-1">
                     <div className="flex justify-between gap-2 text-sm">
@@ -210,12 +210,12 @@ export function Dashboard() {
         )}
         {charts.segments && (
           <Card title="Sales by customer segment" subtitle={`FY ${fy}`}>
-            <RankBars data={charts.segments.map((s: Row) => ({ label: s.segment, value: s.value }))} colour="#e31b23" />
+            <RankBars data={charts.segments.map((s: Row) => ({ label: s.segment, value: s.value }))} colour="#2f47c6" />
           </Card>
         )}
         {charts.leadSources && (
           <Card title="Where enquiries come from">
-            <RankBars data={charts.leadSources.map((s: Row) => ({ label: s.source, value: s.count }))} format={(v) => String(v)} colour="#6c7bcb" />
+            <RankBars data={charts.leadSources.map((s: Row) => ({ label: s.source, value: s.count }))} format={(v) => String(v)} colour="#4863df" />
           </Card>
         )}
         {can('orders') && !charts.pipeline && !charts.monthlySales && (

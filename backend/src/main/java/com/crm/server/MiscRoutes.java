@@ -66,11 +66,6 @@ public final class MiscRoutes {
             Map<String, Object> user = s.firstWhere("users", u -> email.equalsIgnoreCase(Vals.str(u.get("email")))
                     && Vals.truthy(u.get("active")));
             boolean valid = Auth.verifyPassword(password, user == null ? DUMMY_HASH : Vals.str(user.get("password_hash")));
-            // TEMP DIAGNOSTIC (remove after login issue is resolved): no password
-            // material is logged, only length + equality flags.
-            System.err.println("[login-diag] email=" + email + " pwLen=" + password.length()
-                    + " equalsDemoPw=" + DEMO_PASSWORD.equals(password)
-                    + " userFound=" + (user != null) + " valid=" + valid);
             if (user == null || !valid) {
                 if (!config.demoMode) loginLimiter.recordFailure(key);
                 throw HttpError.unauthorized("Wrong email or password");
@@ -84,18 +79,19 @@ public final class MiscRoutes {
             Map<String, Object> out = new LinkedHashMap<>();
             out.put("token", token);
             out.putAll(Auth.profile(s, userId));
-            return MiniHttp.Reply.ok(out);
+            MiniHttp.Reply reply = MiniHttp.Reply.ok(out);
+            reply.headers.put("Set-Cookie", "crm_token=" + token + "; Path=/; HttpOnly; SameSite=None; Secure; Max-Age=" + (config.sessionHours * 3600));
+            return reply;
         });
 
         r.postAuth("/auth/logout", ctx -> {
             Auth.destroySession(ctx.store, ctx.bearerToken());
-            return MiniHttp.Reply.noContent();
+            MiniHttp.Reply reply = MiniHttp.Reply.noContent();
+            reply.headers.put("Set-Cookie", "crm_token=; Path=/; HttpOnly; SameSite=None; Secure; Max-Age=0");
+            return reply;
         });
 
-        r.getAuth("/auth/me", ctx -> {
-            System.err.println("[me-diag] OK userId=" + ctx.user.id());
-            return MiniHttp.Reply.ok(Auth.profile(ctx.store, ctx.user.id()));
-        });
+        r.getAuth("/auth/me", ctx -> MiniHttp.Reply.ok(Auth.profile(ctx.store, ctx.user.id())));
 
         r.postAuth("/auth/password", ctx -> {
             Store s = ctx.store;

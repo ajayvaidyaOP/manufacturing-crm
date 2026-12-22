@@ -73,7 +73,7 @@ export function Incentives() {
               <thead className="bg-slate-50 text-left text-xs text-slate-500 uppercase">
                 <tr><th className="th">Employee</th><th className="th">Target</th><th className="th">Achieved</th><th className="th w-52">Progress</th><th className="th">Incentive %</th><th className="th">Incentive payable</th><th className="th">Approved expenses</th></tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-200/60">
                 {items.map((r) => {
                   const pct = r.percent ?? 0;
                   const eligible = pct >= threshold && Number(r.target) > 0;
@@ -86,25 +86,25 @@ export function Incentives() {
                             <Link className="font-medium text-slate-900 hover:text-brand-600" to={`/hr/employees/${r.employee_id}`}>
                               {r.name}{r.employee_id === user.employeeId && <Badge tone="brand" className="ml-2">You</Badge>}
                             </Link>
-                            <span className="block text-xs text-slate-400">{r.emp_code} · {r.department}</span>
+                            <span className="block text-xs text-slate-500">{r.emp_code} · {r.department}</span>
                           </span>
                         </span>
                       </td>
                       <td className="td whitespace-nowrap">{r.target ? compactInr(r.target) : '—'}</td>
-                      <td className="td whitespace-nowrap font-medium">{compactInr(r.achieved)}<span className="block text-xs font-normal text-slate-400">{r.orders} order(s)</span></td>
+                      <td className="td whitespace-nowrap font-medium">{compactInr(r.achieved)}<span className="block text-xs font-normal text-slate-500">{r.orders} order(s)</span></td>
                       <td className="td">
                         <div className="flex items-center gap-2">
                           <Progress value={pct} tone={eligible ? 'green' : 'brand'} className="flex-1" />
                           <span className="w-12 text-right text-xs font-semibold text-slate-700">{Math.round(pct)}%</span>
                         </div>
-                        {!eligible && Number(r.target) > 0 && <span className="mt-0.5 block text-[11px] text-slate-400">{threshold - pct > 0 ? `${Math.round(threshold - pct)}% to threshold` : ''}</span>}
+                        {!eligible && Number(r.target) > 0 && <span className="mt-0.5 block text-[11px] text-slate-500">{threshold - pct > 0 ? `${Math.round(threshold - pct)}% to threshold` : ''}</span>}
                       </td>
                       <td className="td">{r.incentive_percent ? `${r.incentive_percent}%` : '—'}</td>
                       <td className="td whitespace-nowrap">
-                        {eligible ? <span className="font-semibold text-emerald-700">{compactInr(r.incentive)}</span> : <span className="text-slate-400">—</span>}
+                        {eligible ? <span className="font-semibold text-emerald-700">{compactInr(r.incentive)}</span> : <span className="text-slate-500">—</span>}
                       </td>
                       <td className="td whitespace-nowrap">
-                        {r.reimbursable ? <Link className="text-brand-600 hover:underline" to={`/hr/expenses?employee_id=${r.employee_id}`}>{compactInr(r.reimbursable)}</Link> : <span className="text-slate-400">—</span>}
+                        {r.reimbursable ? <Link className="text-brand-600 hover:underline" to={`/hr/expenses?employee_id=${r.employee_id}`}>{compactInr(r.reimbursable)}</Link> : <span className="text-slate-500">—</span>}
                       </td>
                     </tr>
                   );
@@ -114,7 +114,7 @@ export function Incentives() {
           </div>
         )}
       </Card>
-      <p className="mt-3 text-xs text-slate-400">Achievement counts non-cancelled orders of the financial year at ex-GST value in INR (export orders converted at the quotation exchange rate). Set targets in Team → Edit employee.</p>
+      <p className="mt-3 text-xs text-slate-500">Achievement counts non-cancelled orders of the financial year at ex-GST value in INR (export orders converted at the quotation exchange rate). Set targets in Team → Edit employee.</p>
     </>
   );
 }

@@ -13,6 +13,9 @@ export default defineConfig({
     // the Vite client reload the page mid-session. Set VITE_DISABLE_HMR=1 there.
     hmr: process.env.VITE_DISABLE_HMR ? false : undefined,
     proxy: { '/api': process.env.API_URL ?? 'http://127.0.0.1:4000' },
+    // Never let browsers/proxies cache dev modules: the preview must always
+    // serve the latest UI instead of a stale bundle from an earlier session.
+    headers: { 'Cache-Control': 'no-cache, no-store, must-revalidate' },
   },
   build: {
     outDir: 'dist',

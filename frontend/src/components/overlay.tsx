@@ -40,7 +40,7 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
   if (!open) return null;
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
-      <div className="absolute inset-0 bg-brand-950/45 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="absolute inset-0 bg-slate-950/45 backdrop-blur-[3px]" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"
@@ -49,15 +49,15 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
           size === 'sm' ? 'sm:max-w-md' : size === 'lg' ? 'sm:max-w-3xl' : 'sm:max-w-xl',
         )}
       >
-        <header className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-3.5">
+        <header className="flex items-start justify-between gap-3 border-b border-slate-200/70 px-5 py-3.5">
           <div className="min-w-0">
-            <h2 className="text-lg font-semibold text-brand-950">{title}</h2>
+            <h2 className="font-display text-lg font-extrabold tracking-tight text-slate-900">{title}</h2>
             {subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}
           </div>
           <IconButton icon={X} label="Close" onClick={onClose} />
         </header>
         <div className="overflow-y-auto px-5 py-4">{children}</div>
-        {footer && <footer className="flex flex-wrap justify-end gap-2 border-t border-slate-100 px-5 py-3">{footer}</footer>}
+        {footer && <footer className="flex flex-wrap justify-end gap-2 border-t border-slate-200/70 px-5 py-3">{footer}</footer>}
       </div>
     </div>,
     document.body,
@@ -69,11 +69,11 @@ export function Drawer({ open, onClose, title, subtitle, children, footer, wide 
   if (!open) return null;
   return createPortal(
     <div className="fixed inset-0 z-40 flex justify-end">
-      <div className="absolute inset-0 bg-brand-950/35" onClick={onClose} />
+      <div className="absolute inset-0 bg-slate-950/40 backdrop-blur-[3px]" onClick={onClose} />
       <aside role="dialog" aria-modal="true" className={cx('relative flex h-full w-full animate-slide flex-col bg-white shadow-2xl', wide ? 'max-w-2xl' : 'max-w-xl')}>
         <header className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4">
           <div className="min-w-0">
-            <h2 className="text-lg leading-snug font-semibold text-brand-950">{title}</h2>
+            <h2 className="font-display text-lg leading-snug font-extrabold tracking-tight text-slate-900">{title}</h2>
             {subtitle && <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">{subtitle}</div>}
           </div>
           <IconButton icon={X} label="Close" onClick={onClose} />

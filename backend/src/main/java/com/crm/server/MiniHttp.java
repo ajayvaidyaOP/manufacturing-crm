@@ -60,7 +60,19 @@ public final class MiniHttp {
 
         public String bearerToken() {
             String h = headers.get("authorization");
-            return h != null && h.startsWith("Bearer ") ? h.substring(7) : null;
+            if (h != null && h.startsWith("Bearer ")) return h.substring(7);
+            // Fallbacks for environments whose proxy strips Authorization headers
+            // (observed in cloud preview proxies): custom header, then cookie.
+            String x = headers.get("x-auth-token");
+            if (x != null && !x.isBlank()) return x.trim();
+            String cookie = headers.get("cookie");
+            if (cookie != null) {
+                for (String part : cookie.split(";")) {
+                    String kv = part.trim();
+                    if (kv.startsWith("crm_token=")) return kv.substring("crm_token=".length());
+                }
+            }
+            return null;
         }
 
         public long idParam(String name) {
@@ -186,9 +198,9 @@ public final class MiniHttp {
                 ctx.params = params;
                 if (route.auth()) {
                     String token = ctx.bearerToken();
-                    if (token == null) { System.err.println("[auth-diag] 401 no-token path=" + ctx.path); throw HttpError.unauthorized(); }
+                    if (token == null) throw HttpError.unauthorized();
                     Auth.AuthUser user = Auth.authenticate(ctx.store, token);
-                    if (user == null) { System.err.println("[auth-diag] 401 bad-token path=" + ctx.path); throw HttpError.unauthorized("Your session has expired. Please sign in again."); }
+                    if (user == null) throw HttpError.unauthorized("Your session has expired. Please sign in again.");
                     ctx.user = user;
                     if (route.module() != null && !Auth.can(user.role(), route.module(), route.action())) {
                         throw HttpError.forbidden();

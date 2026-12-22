@@ -70,10 +70,10 @@ export function Team() {
               </span>
             ),
           },
-          { header: 'Department', sort: 'department', hide: 'md', cell: (r) => <span>{r.department}<span className="block text-xs text-slate-400">{r.location}</span></span> },
+          { header: 'Department', sort: 'department', hide: 'md', cell: (r) => <span>{r.department}<span className="block text-xs text-slate-500">{r.location}</span></span> },
           { header: 'Manager', hide: 'lg', cell: (r) => <Person name={r.manager_name} /> },
-          { header: 'Login', hide: 'xl', cell: (r) => r.login_email ? <span>{r.login_email}<span className="block text-xs text-slate-400">{r.user_role}{r.login_active ? '' : ' · disabled'}</span></span> : <span className="text-slate-400">No login</span> },
-          { header: 'Target', hide: 'lg', cell: (r) => r.annual_target ? <span className="whitespace-nowrap">{compactInr(r.annual_target)}{r.incentive_percent ? <span className="block text-xs text-slate-400">{r.incentive_percent}% incentive</span> : null}</span> : '—' },
+          { header: 'Login', hide: 'xl', cell: (r) => r.login_email ? <span>{r.login_email}<span className="block text-xs text-slate-500">{r.user_role}{r.login_active ? '' : ' · disabled'}</span></span> : <span className="text-slate-500">No login</span> },
+          { header: 'Target', hide: 'lg', cell: (r) => r.annual_target ? <span className="whitespace-nowrap">{compactInr(r.annual_target)}{r.incentive_percent ? <span className="block text-xs text-slate-500">{r.incentive_percent}% incentive</span> : null}</span> : '—' },
           { header: 'Joined', sort: 'joined', hide: 'xl', cell: (r) => fmtDate(r.date_of_joining) },
           { header: 'Status', cell: (r) => <Status value={r.status} /> },
           {

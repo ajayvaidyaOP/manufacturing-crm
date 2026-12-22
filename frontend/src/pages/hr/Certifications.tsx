@@ -113,9 +113,9 @@ export function Certifications() {
               </span>
             ),
           },
-          { header: 'Certificate', cell: (r) => <span><span className="block font-medium text-slate-800">{r.type}</span><span className="block text-xs text-slate-400">{r.certificate_no || '—'}{r.issued_by ? ` · ${r.issued_by}` : ''}</span></span> },
+          { header: 'Certificate', cell: (r) => <span><span className="block font-medium text-slate-800">{r.type}</span><span className="block text-xs text-slate-500">{r.certificate_no || '—'}{r.issued_by ? ` · ${r.issued_by}` : ''}</span></span> },
           { header: 'Issued', hide: 'lg', cell: (r) => fmtDate(r.issued_on) },
-          { header: 'Valid till', sort: 'valid', hide: 'md', cell: (r) => r.valid_till ? <span className={r.state === 'expiring' ? 'font-semibold text-amber-700' : r.state === 'expired' ? 'font-semibold text-accent-600' : ''}>{fmtDate(r.valid_till)}<span className="block text-xs font-normal text-slate-400">{relDays(r.days_left)}</span></span> : 'No expiry' },
+          { header: 'Valid till', sort: 'valid', hide: 'md', cell: (r) => r.valid_till ? <span className={r.state === 'expiring' ? 'font-semibold text-amber-700' : r.state === 'expired' ? 'font-semibold text-accent-600' : ''}>{fmtDate(r.valid_till)}<span className="block text-xs font-normal text-slate-500">{relDays(r.days_left)}</span></span> : 'No expiry' },
           { header: 'State', cell: (r) => <span className="inline-flex items-center gap-1.5"><BadgeCheck className="size-4 text-slate-300" /><Status value={r.state} /></span> },
         ]}
       />

@@ -92,10 +92,10 @@ export function Attendance() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-sm">
               <thead className="bg-slate-50 text-left text-xs text-slate-500 uppercase"><tr><th className="th">Employee</th><th className="th">Department</th><th className="th">Status</th><th className="th">In / Out</th><th className="th">Location</th><th className="th" /></tr></thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-200/60">
                 {day.data.items.map((r) => (
                   <tr key={r.employee_id}>
-                    <td className="td"><span className="flex items-center gap-2.5"><Avatar name={r.name} size="sm" /><span><span className="block font-medium text-slate-900">{r.name}</span><span className="block text-xs text-slate-400">{r.emp_code} · {r.designation}</span></span></span></td>
+                    <td className="td"><span className="flex items-center gap-2.5"><Avatar name={r.name} size="sm" /><span><span className="block font-medium text-slate-900">{r.name}</span><span className="block text-xs text-slate-500">{r.emp_code} · {r.designation}</span></span></span></td>
                     <td className="td">{r.department}</td>
                     <td className="td">{r.leave_type ? <Badge tone="amber">Leave · {r.leave_type}</Badge> : r.status ? <Status value={r.status} label={r.status.replaceAll('_', ' ')} /> : <Badge>Not marked</Badge>}</td>
                     <td className="td whitespace-nowrap text-slate-600">{r.check_in || '—'}{r.check_out ? ` – ${r.check_out}` : ''}</td>

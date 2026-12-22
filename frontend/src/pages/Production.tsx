@@ -146,7 +146,7 @@ export function Production() {
             header: 'Available',
             cell: (r) => (
               <span className="block min-w-28">
-                <span className="font-medium">{num(r.qty_available)}</span> <span className="text-xs text-slate-400">of {num(r.qty_produced)}</span>
+                <span className="font-medium">{num(r.qty_available)}</span> <span className="text-xs text-slate-500">of {num(r.qty_produced)}</span>
                 <Progress value={Number(r.qty_produced) ? (Number(r.qty_available) / Number(r.qty_produced)) * 100 : 0} className="mt-1 h-1.5" tone={r.expires_in_days !== null && r.expires_in_days !== undefined && r.expires_in_days < 60 ? 'amber' : 'brand'} />
               </span>
             ),

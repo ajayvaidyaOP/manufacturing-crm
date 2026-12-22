@@ -100,7 +100,7 @@ export function Activities() {
           {
             header: 'Due',
             cell: (r) => {
-              if (!r.due_date) return <span className="text-slate-400">No date</span>;
+              if (!r.due_date) return <span className="text-slate-500">No date</span>;
               const days = daysFrom(meta.today, r.due_date);
               return <span className={cx('whitespace-nowrap text-xs', r.status !== 'done' && days < 0 ? 'font-semibold text-accent-600' : r.status !== 'done' && days === 0 ? 'font-semibold text-amber-600' : 'text-slate-600')}>{r.status === 'done' ? `Done · ${relDays(days)}` : relDays(days)}{r.due_time ? ` ${r.due_time}` : ''}</span>;
             },

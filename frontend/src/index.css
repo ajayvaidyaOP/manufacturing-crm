@@ -1,21 +1,23 @@
 @import 'tailwindcss';
 
-/* Brand palette (navy + red). Change these tokens to re-skin the whole app. */
+/* Brand palette (deep navy-indigo + signal red). Change these tokens to re-skin the whole app. */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Jost Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-display: 'Manrope Variable', 'Inter Variable', ui-sans-serif, sans-serif;
 
-  --color-brand-50: #f1f3fb;
-  --color-brand-100: #e3e7f7;
-  --color-brand-200: #c6ceee;
-  --color-brand-300: #9da9e0;
-  --color-brand-400: #6c7bcb;
-  --color-brand-500: #4558b4;
-  --color-brand-600: #2e459d;
-  --color-brand-700: #263a84;
-  --color-brand-800: #1f2e6a;
-  --color-brand-900: #182350;
-  --color-brand-950: #0e1433;
+  --color-app: #e9eef9;
+
+  --color-brand-50: #eef2fe;
+  --color-brand-100: #dfe8fd;
+  --color-brand-200: #c2d1fa;
+  --color-brand-300: #97aaf5;
+  --color-brand-400: #6d84ec;
+  --color-brand-500: #4863df;
+  --color-brand-600: #2f47c6;
+  --color-brand-700: #2639a3;
+  --color-brand-800: #1e2d7f;
+  --color-brand-900: #17225e;
+  --color-brand-950: #0a1030;
 
   --color-accent-50: #fef2f2;
   --color-accent-100: #fee2e2;
@@ -38,27 +40,31 @@
 
 @layer base {
   html { -webkit-tap-highlight-color: transparent; }
-  body { @apply bg-slate-50 font-sans text-sm text-slate-700 antialiased; }
+  body { @apply bg-app font-sans text-sm text-slate-700 antialiased; }
   h1, h2, h3, h4 { font-family: var(--font-display); }
   button:not(:disabled), select, [role='button'] { cursor: pointer; }
   ::selection { background: var(--color-brand-200); }
+  * { scrollbar-width: thin; scrollbar-color: rgb(148 163 184 / 0.45) transparent; }
+  *::-webkit-scrollbar { width: 6px; height: 6px; }
+  *::-webkit-scrollbar-thumb { background: rgb(148 163 184 / 0.45); border-radius: 999px; }
+  *::-webkit-scrollbar-track { background: transparent; }
 }
 
 @layer components {
-  .card { @apply rounded-xl border border-slate-200/80 bg-white shadow-xs; }
+  .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm; }
 
   .input {
-    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 shadow-2xs
-      outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-3 focus:ring-brand-500/15
+    @apply block w-full rounded-[10px] border border-slate-300/80 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-xs
+      outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15
       disabled:bg-slate-100 disabled:text-slate-500;
   }
   .input-error { @apply border-accent-500 focus:border-accent-500 focus:ring-accent-500/15; }
 
-  .th { @apply px-4 py-2.5 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase whitespace-nowrap; }
+  .th { @apply border-b border-slate-200 bg-brand-50 px-4 py-3 text-left text-[11px] font-bold tracking-wider text-slate-600 uppercase whitespace-nowrap; }
   .td { @apply px-4 py-3 align-middle; }
 
   /* Short accent rule under page headings. */
-  .rule-accent { @apply mt-1.5 block h-0.5 w-10 rounded-full bg-accent-500; }
+  .rule-accent { @apply mt-2 block h-[3px] w-11 rounded-full bg-accent-500; }
 }
 
 /* Faint sleeper-and-rail motif for brand panels. */

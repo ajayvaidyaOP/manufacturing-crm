@@ -105,7 +105,7 @@ function TicketFormModal({ open, onClose, ticket }: { open: boolean; onClose: ()
             value={assignee}
             onChange={(id) => { setAssignee(id); setPicked(true); }}
           />
-          <p className="mt-1 text-xs text-slate-400">Only engineers who are present (not on leave) and hold the required certificate can be picked. Server re-checks on save.</p>
+          <p className="mt-1 text-xs text-slate-500">Only engineers who are present (not on leave) and hold the required certificate can be picked. Server re-checks on save.</p>
         </div>
         {formError && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{formError}</p>}
         <div className="flex justify-end gap-2">
@@ -183,7 +183,7 @@ function TicketDrawer({ id, onClose }: { id: number | null; onClose: () => void 
                 ['Status', <Status key="s" value={ticket.status} />],
               ]}
             />
-            <hr className="border-slate-100" />
+            <hr className="border-slate-200/70" />
             <ActivityPanel type="ticket" id={ticket.id} />
             <History entity="ticket" id={ticket.id} />
           </div>
@@ -240,10 +240,10 @@ export function Service() {
             sort: 'scheduled',
             hide: 'md',
             cell: (r) => {
-              if (!r.scheduled_date) return <span className="text-slate-400">Not scheduled</span>;
+              if (!r.scheduled_date) return <span className="text-slate-500">Not scheduled</span>;
               const days = daysFrom(meta.today, r.scheduled_date);
               const done = ['resolved', 'closed'].includes(r.status);
-              return <span className={days < 0 && !done ? 'font-semibold text-accent-600' : ''}>{fmtDate(r.scheduled_date)}<span className="block text-xs text-slate-400">{done ? '' : relDays(days)}</span></span>;
+              return <span className={days < 0 && !done ? 'font-semibold text-accent-600' : ''}>{fmtDate(r.scheduled_date)}<span className="block text-xs text-slate-500">{done ? '' : relDays(days)}</span></span>;
             },
           },
           { header: 'Engineer', hide: 'sm', cell: (r) => <Person name={r.assignee_name} /> },

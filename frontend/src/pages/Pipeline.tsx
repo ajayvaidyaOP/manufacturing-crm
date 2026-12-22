@@ -21,8 +21,8 @@ export const STAGE_LABELS: Record<string, string> = {
 };
 
 const STAGE_COLOURS: Record<string, string> = {
-  enquiry: 'border-t-sky-400', technical: 'border-t-brand-300', quotation: 'border-t-brand-500', negotiation: 'border-t-amber-500',
-  won: 'border-t-emerald-500', lost: 'border-t-slate-300',
+  enquiry: 'border-t-sky-500', technical: 'border-t-brand-400', quotation: 'border-t-brand-500', negotiation: 'border-t-amber-500',
+  won: 'border-t-emerald-500', lost: 'border-t-slate-400',
 };
 
 export function oppFields(meta: Meta, lookups: { accounts?: Row[]; contacts?: Row[]; employees?: Row[] }, lockAccount = false): FieldDef[] {
@@ -73,14 +73,14 @@ export function NewOpportunityModal({ open, onClose, accountId }: { open: boolea
 function Card({ deal, today, overlay }: { deal: Row; today: string; overlay?: boolean }) {
   const late = deal.expected_close && deal.expected_close < today && deal.stage !== 'won' && deal.stage !== 'lost';
   return (
-    <div className={cx('rounded-lg border border-slate-200 bg-white p-3 shadow-2xs', overlay && 'rotate-2 shadow-lg')}>
+    <div className={cx('rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm', overlay && 'rotate-2 shadow-xl')}>
       <p className="line-clamp-2 text-[13px] leading-snug font-medium text-slate-900">{deal.title}</p>
       <p className="mt-0.5 truncate text-xs text-slate-500">{deal.account_name}</p>
       <div className="mt-2 flex items-center justify-between gap-2">
         <span className="font-display text-sm font-semibold text-brand-800">{deal.value ? compactInr(deal.value) : '—'}</span>
         <span className="flex items-center gap-1.5">
           {deal.expected_close && (
-            <span className={cx('inline-flex items-center gap-1 text-[11px]', late ? 'font-semibold text-accent-600' : 'text-slate-400')}>
+            <span className={cx('inline-flex items-center gap-1 text-[11px]', late ? 'font-semibold text-accent-600' : 'text-slate-500')}>
               <CalendarClock className="size-3" />
               {daysFrom(today, deal.expected_close) < -1 ? `${-daysFrom(today, deal.expected_close)}d late` : new Date(`${deal.expected_close}T00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
             </span>
@@ -111,10 +111,10 @@ function DraggableCard({ deal, today, onOpen }: { deal: Row; today: string; onOp
 function Column({ stage, items, value, today, onOpen }: { stage: string; items: Row[]; value: number; today: string; onOpen: (id: number) => void }) {
   const { setNodeRef, isOver } = useDroppable({ id: stage });
   return (
-    <section ref={setNodeRef} className={cx('flex w-64 shrink-0 flex-col rounded-xl border-t-4 bg-slate-100/80 transition xl:w-auto xl:min-w-0 xl:flex-1', STAGE_COLOURS[stage], isOver && 'bg-brand-100/70 ring-2 ring-brand-400')}>
+    <section ref={setNodeRef} className={cx('flex w-64 shrink-0 flex-col rounded-xl border-t-4 bg-slate-100 ring-1 ring-slate-200 transition xl:w-auto xl:min-w-0 xl:flex-1', STAGE_COLOURS[stage], isOver && 'bg-brand-100 ring-2 ring-brand-400')}>
       <header className="flex items-baseline justify-between gap-2 px-3 pt-2.5 pb-2">
         <h3 className="text-sm font-semibold text-brand-950">
-          {STAGE_LABELS[stage]} <span className="font-normal text-slate-400">{items.length}</span>
+          {STAGE_LABELS[stage]} <span className="font-normal text-slate-500">{items.length}</span>
         </h3>
         <span className="text-xs font-medium text-slate-500">{compactInr(value)}</span>
       </header>
@@ -122,7 +122,7 @@ function Column({ stage, items, value, today, onOpen }: { stage: string; items: 
         {items.map((deal) => (
           <DraggableCard key={deal.id} deal={deal} today={today} onOpen={() => onOpen(deal.id)} />
         ))}
-        {!items.length && <p className="rounded-lg border border-dashed border-slate-300 py-6 text-center text-xs text-slate-400">Drop deals here</p>}
+        {!items.length && <p className="rounded-lg border border-dashed border-slate-300 py-6 text-center text-xs font-medium text-slate-500">Drop deals here</p>}
       </div>
     </section>
   );
@@ -198,7 +198,7 @@ function OppDrawer({ id, onClose }: { id: number | null; onClose: () => void }) 
             ]}
           />
           {deal.notes && <p className="rounded-lg bg-slate-50 px-3 py-2 text-sm whitespace-pre-wrap text-slate-700">{deal.notes}</p>}
-          <hr className="border-slate-100" />
+          <hr className="border-slate-200/70" />
           <ActivityPanel type="opportunity" id={deal.id} />
           <History entity="opportunity" id={deal.id} />
         </div>
@@ -273,7 +273,7 @@ export function Pipeline() {
         </div>
         <DragOverlay>{dragging && <Card deal={dragging} today={meta.today} overlay />}</DragOverlay>
       </DndContext>
-      <p className="mt-1 text-xs text-slate-400">Won and lost columns show deals closed in the last 90 days.</p>
+      <p className="mt-1 text-xs text-slate-500">Won and lost columns show deals closed in the last 90 days.</p>
 
       <OppDrawer id={drawer.id} onClose={drawer.close} />
       <NewOpportunityModal open={url.get('new') === '1'} onClose={() => url.set({ new: null })} />

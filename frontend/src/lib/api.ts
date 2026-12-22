@@ -68,7 +68,11 @@ async function send(path: string, init: RequestInit) {
   try {
     res = await fetch(`/api${path}`, {
       ...init,
-      headers: { ...(tokenAtSend && !path.startsWith('/auth/login') ? { Authorization: `Bearer ${tokenAtSend}` } : {}), ...init.headers },
+      credentials: 'same-origin',
+      // Send the token via Authorization AND X-Auth-Token (plus the crm_token
+      // cookie set at login): some cloud preview proxies strip Authorization
+      // headers, which silently broke every authenticated call from the preview.
+      headers: { ...(tokenAtSend && !path.startsWith('/auth/login') ? { Authorization: `Bearer ${tokenAtSend}`, 'X-Auth-Token': tokenAtSend } : {}), ...init.headers },
     });
   } catch {
     throw new ApiError(0, 'Cannot reach the server. Check your connection.');

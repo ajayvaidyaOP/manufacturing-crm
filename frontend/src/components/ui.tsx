@@ -8,12 +8,12 @@ export const cx = (...classes: (string | false | null | undefined)[]) => classes
 /* ------------------------------ buttons ------------------------------ */
 
 const BUTTON = {
-  primary: 'bg-brand-600 text-white hover:bg-brand-700 shadow-xs',
-  accent: 'bg-accent-500 text-white hover:bg-accent-600 shadow-xs',
-  secondary: 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-400 shadow-2xs',
+  primary: 'bg-linear-to-b from-brand-500 to-brand-600 text-white shadow-sm hover:from-brand-600 hover:to-brand-700',
+  accent: 'bg-linear-to-b from-accent-500 to-accent-600 text-white shadow-sm hover:brightness-105',
+  secondary: 'border border-slate-300/80 bg-white text-slate-700 shadow-xs hover:bg-slate-50 hover:border-slate-400',
   ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
-  danger: 'border border-red-200 bg-white text-red-700 hover:bg-red-50',
-  success: 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs',
+  danger: 'border border-red-200 bg-white font-semibold text-red-700 shadow-xs hover:bg-red-50',
+  success: 'bg-linear-to-b from-emerald-500 to-emerald-600 text-white shadow-sm hover:from-emerald-600 hover:to-emerald-700',
 } as const;
 
 export function Button({
@@ -32,8 +32,8 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       className={cx(
-        'inline-flex items-center justify-center gap-1.5 rounded-lg font-medium whitespace-nowrap transition disabled:cursor-not-allowed disabled:opacity-60',
-        size === 'sm' ? 'px-2.5 py-1.5 text-xs' : 'px-3.5 py-2 text-sm',
+        'inline-flex items-center justify-center gap-1.5 rounded-[10px] font-semibold whitespace-nowrap transition active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-brand-500/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60',
+        size === 'sm' ? 'px-3 py-1.5 text-xs' : 'px-4 py-2 text-sm',
         BUTTON[variant],
         className,
       )}
@@ -51,7 +51,7 @@ export function IconButton({ icon: Icon, label, className, ...props }: ButtonHTM
       type="button"
       title={label}
       aria-label={label}
-      className={cx('inline-grid size-8 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800', className)}
+      className={cx('inline-grid size-9 place-items-center rounded-full text-slate-600 transition hover:bg-slate-100 hover:text-slate-900', className)}
       {...props}
     >
       <Icon className="size-4" />
@@ -74,7 +74,7 @@ export type Tone = keyof typeof TONES;
 
 export function Badge({ tone = 'slate', dot, children, className }: { tone?: Tone; dot?: boolean; children: ReactNode; className?: string }) {
   return (
-    <span className={cx('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset', TONES[tone], className)}>
+    <span className={cx('inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-[11px] font-semibold whitespace-nowrap ring-1 ring-inset', TONES[tone], className)}>
       {dot && <span className="size-1.5 rounded-full bg-current" />}
       {children}
     </span>
@@ -107,7 +107,7 @@ const LABELS: Record<string, string> = {
 export const statusLabel = (value: string | null | undefined) => (value ? (LABELS[value] ?? titleCase(value)) : '—');
 
 export function Status({ value, label }: { value: string | null | undefined; label?: ReactNode }) {
-  if (!value) return <span className="text-slate-400">—</span>;
+  if (!value) return <span className="text-slate-500">—</span>;
   return (
     <Badge tone={STATUS_TONES[value] ?? 'slate'} dot>
       {label ?? statusLabel(value)}
@@ -119,11 +119,11 @@ export function Status({ value, label }: { value: string | null | undefined; lab
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold text-brand-950">{title}</h1>
+        <h1 className="text-[26px] leading-tight font-extrabold tracking-tight text-slate-900">{title}</h1>
         <span className="rule-accent" />
-        {subtitle && <p className="mt-2 text-sm text-slate-500">{subtitle}</p>}
+        {subtitle && <p className="mt-2 text-sm text-slate-600">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -134,18 +134,27 @@ export function Card({ title, subtitle, actions, children, className, flush }: {
   return (
     <section className={cx('card min-w-0', className)}>
       {(title || actions) && (
-        <header className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-3">
+        <header className="flex items-center justify-between gap-3 border-b border-slate-200/70 px-5 py-4">
           <div className="min-w-0">
-            <h3 className="truncate text-[15px] font-semibold text-brand-950">{title}</h3>
-            {subtitle && <p className="truncate text-xs text-slate-500">{subtitle}</p>}
+            <h3 className="truncate text-[15px] font-bold tracking-tight text-slate-900">{title}</h3>
+            {subtitle && <p className="mt-0.5 truncate text-[13px] text-slate-500">{subtitle}</p>}
           </div>
           {actions}
         </header>
       )}
-      <div className={flush ? '' : 'p-4'}>{children}</div>
+      <div className={flush ? '' : 'p-5'}>{children}</div>
     </section>
   );
 }
+
+const STAT_BARS = {
+  brand: 'border-l-brand-500',
+  red: 'border-l-accent-500',
+  green: 'border-l-emerald-500',
+  amber: 'border-l-amber-500',
+  violet: 'border-l-violet-500',
+  blue: 'border-l-sky-500',
+} as const;
 
 const STAT_TONES = {
   brand: 'bg-brand-50 text-brand-600',
@@ -158,14 +167,14 @@ const STAT_TONES = {
 
 export function Stat({ label, value, sub, icon: Icon, tone = 'brand', to }: { label: string; value: ReactNode; sub?: ReactNode; icon: LucideIcon; tone?: keyof typeof STAT_TONES; to?: string }) {
   const body = (
-    <div className={cx('card flex h-full items-start gap-3 p-4', to && 'transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md')}>
-      <span className={cx('grid size-10 shrink-0 place-items-center rounded-lg', STAT_TONES[tone])}>
+    <div className={cx('card flex h-full items-start gap-3.5 border-l-4 p-5', STAT_BARS[tone], to && 'transition duration-200 hover:-translate-y-0.5 hover:shadow-md')}>
+      <span className={cx('grid size-11 shrink-0 place-items-center rounded-xl shadow-xs', STAT_TONES[tone])}>
         <Icon className="size-5" />
       </span>
       <div className="min-w-0">
-        <p className="truncate text-xs font-medium text-slate-500">{label}</p>
-        <p className="font-display text-[22px] leading-tight font-semibold text-brand-950">{value}</p>
-        {sub && <p className="mt-0.5 truncate text-xs text-slate-500">{sub}</p>}
+        <p className="truncate text-[13px] font-medium text-slate-500">{label}</p>
+        <p className="mt-1 font-display text-[26px] leading-none font-extrabold tracking-tight text-slate-900 tabular-nums">{value}</p>
+        {sub && <p className="mt-1.5 truncate text-xs font-medium text-slate-500">{sub}</p>}
       </div>
     </div>
   );
@@ -180,7 +189,7 @@ export function Avatar({ name, size = 'md' }: { name: string | null | undefined;
     <span
       title={name ?? undefined}
       className={cx(
-        'inline-grid shrink-0 place-items-center rounded-full font-semibold text-white',
+        'inline-grid shrink-0 place-items-center rounded-full font-bold text-white ring-2 ring-white shadow-sm',
         AVATAR_COLOURS[hash % AVATAR_COLOURS.length],
         size === 'sm' ? 'size-6 text-[10px]' : size === 'lg' ? 'size-14 text-lg' : 'size-8 text-xs',
       )}
@@ -191,12 +200,12 @@ export function Avatar({ name, size = 'md' }: { name: string | null | undefined;
 }
 
 export function Person({ name, sub }: { name: string | null | undefined; sub?: ReactNode }) {
-  if (!name) return <span className="text-slate-400">Unassigned</span>;
+  if (!name) return <span className="text-slate-500">Unassigned</span>;
   return (
     <span className="inline-flex items-center gap-2 whitespace-nowrap">
       <Avatar name={name} size="sm" />
       <span>
-        <span className="block text-slate-700">{name}</span>
+        <span className="block font-medium text-slate-800">{name}</span>
         {sub && <span className="block text-xs text-slate-500">{sub}</span>}
       </span>
     </span>
@@ -204,7 +213,7 @@ export function Person({ name, sub }: { name: string | null | undefined; sub?: R
 }
 
 export function Progress({ value, tone = 'brand', className }: { value: number; tone?: 'brand' | 'green' | 'red' | 'amber'; className?: string }) {
-  const colour = { brand: 'bg-brand-600', green: 'bg-emerald-500', red: 'bg-accent-500', amber: 'bg-amber-500' }[tone];
+  const colour = { brand: 'bg-linear-to-r from-brand-400 to-brand-600', green: 'bg-linear-to-r from-emerald-400 to-emerald-600', red: 'bg-linear-to-r from-red-400 to-accent-600', amber: 'bg-linear-to-r from-amber-400 to-amber-600' }[tone];
   return (
     <div className={cx('h-2 w-full overflow-hidden rounded-full bg-slate-100', className)}>
       <div className={cx('h-full rounded-full transition-all', colour)} style={{ width: `${Math.min(Math.max(value, 0), 100)}%` }} />
@@ -215,7 +224,7 @@ export function Progress({ value, tone = 'brand', className }: { value: number; 
 /* ------------------------------- states ------------------------------ */
 
 export const Loading = ({ label = 'Loading…' }: { label?: string }) => (
-  <div className="flex items-center justify-center gap-2 py-16 text-slate-400">
+  <div className="flex items-center justify-center gap-2 py-16 text-slate-500">
     <LoaderCircle className="size-5 animate-spin" /> {label}
   </div>
 );
@@ -224,11 +233,11 @@ export function Empty({ icon: Icon, title, hint, action }: { icon?: LucideIcon; 
   return (
     <div className="flex flex-col items-center px-6 py-10 text-center">
       {Icon && (
-        <span className="mb-3 grid size-11 place-items-center rounded-full bg-slate-100 text-slate-400">
+        <span className="mb-3 grid size-11 place-items-center rounded-full bg-brand-50 text-brand-500">
           <Icon className="size-5" />
         </span>
       )}
-      <p className="font-medium text-slate-700">{title}</p>
+      <p className="font-semibold text-slate-800">{title}</p>
       {hint && <p className="mt-1 max-w-sm text-sm text-slate-500">{hint}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -241,21 +250,26 @@ export const ErrorNote = ({ error }: { error: unknown }) => (
 
 export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: T; label: string; count?: number }[]; value: T; onChange: (id: T) => void }) {
   return (
-    <div className="flex max-w-full gap-1 overflow-x-auto border-b border-slate-200">
-      {tabs.map((tab) => (
-        <button
-          key={tab.id}
-          type="button"
-          onClick={() => onChange(tab.id)}
-          className={cx(
-            '-mb-px border-b-2 px-3 py-2 text-sm font-medium whitespace-nowrap transition',
-            value === tab.id ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 hover:text-slate-800',
-          )}
-        >
-          {tab.label}
-          {tab.count !== undefined && <span className="ml-1.5 rounded-full bg-slate-100 px-1.5 text-xs text-slate-600">{tab.count}</span>}
-        </button>
-      ))}
+    <div className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-brand-100/80 p-1">
+      {tabs.map((tab) => {
+        const active = value === tab.id;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => onChange(tab.id)}
+            className={cx(
+              'rounded-full px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap transition',
+              active ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900',
+            )}
+          >
+            {tab.label}
+            {tab.count !== undefined && (
+              <span className={cx('ml-1.5 rounded-full px-1.5 text-[11px] font-bold', active ? 'bg-brand-50 text-brand-700' : 'bg-white/80 text-slate-500')}>{tab.count}</span>
+            )}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -263,7 +277,7 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: 
 export function Pagination({ page, pageSize, total, onPage }: { page: number; pageSize: number; total: number; onPage: (page: number) => void }) {
   const pages = Math.max(1, Math.ceil(total / pageSize));
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-slate-100 px-4 py-2.5 text-xs text-slate-500">
+    <div className="flex items-center justify-between gap-3 border-t border-slate-200/70 px-4 py-2.5 text-xs font-medium text-slate-500">
       <span>{total ? `${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, total)} of ${total}` : 'No records'}</span>
       {pages > 1 && (
         <span className="flex items-center gap-1">
@@ -283,7 +297,7 @@ export function DefList({ items, columns = 2 }: { items: ([string, ReactNode] | 
         const [label, value] = item as [string, ReactNode];
         return (
           <div key={label} className="min-w-0">
-            <dt className="text-xs font-medium text-slate-500">{label}</dt>
+            <dt className="text-xs font-semibold text-slate-600">{label}</dt>
             <dd className="mt-0.5 break-words text-slate-800">{value === null || value === undefined || value === '' ? '—' : value}</dd>
           </div>
         );

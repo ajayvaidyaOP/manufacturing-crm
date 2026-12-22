@@ -69,7 +69,7 @@ export function Reports() {
               <div className="absolute right-0 z-20 mt-1 hidden w-56 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl group-hover:block">
                 {EXPORTS.map((x) => (
                   <button key={x.entity} type="button" className="flex w-full items-center gap-2 px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50" onClick={() => download(`/exports/${x.entity}.csv`, `${x.entity}.csv`).catch((e) => toast.error(e.message))}>
-                    <Download className="size-3.5 text-slate-400" /> {x.label}
+                    <Download className="size-3.5 text-slate-500" /> {x.label}
                   </button>
                 ))}
               </div>
@@ -93,7 +93,7 @@ export function Reports() {
             </Card>
             <Card title="Receivables ageing" subtitle="By days since order / dispatch">
               <RankBars data={d.receivables.buckets} colour="#d97706" />
-              <p className="mt-3 text-xs text-slate-400">Buckets use order date, or dispatch date once shipped. Chase 90+ first.</p>
+              <p className="mt-3 text-xs text-slate-500">Buckets use order date, or dispatch date once shipped. Chase 90+ first.</p>
             </Card>
           </div>
 
@@ -120,12 +120,12 @@ export function Reports() {
           <div className="mt-4 grid gap-4 xl:grid-cols-2">
             <Card title="Top customers" subtitle={`FY ${fy}`} flush>
               {d.topAccounts.length === 0 ? <Empty title="No orders yet" /> : (
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-slate-200/60">
                   {d.topAccounts.map((a, i) => (
                     <li key={a.id}>
                       <Link to={`/accounts/${a.id}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50">
-                        <span className="w-5 shrink-0 text-center text-xs font-bold text-slate-400">{i + 1}</span>
-                        <span className="min-w-0 flex-1"><span className="block truncate font-medium text-slate-800">{a.name}</span><span className="block text-xs text-slate-400">{a.type} · {a.orders} order(s)</span></span>
+                        <span className="w-5 shrink-0 text-center text-xs font-bold text-slate-500">{i + 1}</span>
+                        <span className="min-w-0 flex-1"><span className="block truncate font-medium text-slate-800">{a.name}</span><span className="block text-xs text-slate-500">{a.type} · {a.orders} order(s)</span></span>
                         <span className="shrink-0 font-medium">{compactInr(a.value)}</span>
                       </Link>
                     </li>
@@ -136,12 +136,12 @@ export function Reports() {
 
             <Card title="Oldest receivables" flush actions={<Link to="/orders?tab=due" className="text-xs font-medium text-brand-600 hover:underline">All dues</Link>}>
               {d.receivables.items.length === 0 ? <Empty title="Nothing outstanding 🎉" /> : (
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-slate-200/60">
                   {d.receivables.items.slice(0, 8).map((r) => (
                     <li key={r.id}>
                       <Link to={`/orders/${r.id}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50">
                         <Badge tone={r.days > 90 ? 'red' : r.days > 60 ? 'amber' : 'slate'}>{r.days}d</Badge>
-                        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium text-slate-800">{r.order_no} · {r.account_name}</span><span className="block text-xs text-slate-400">Since {fmtDate(r.since)}</span></span>
+                        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium text-slate-800">{r.order_no} · {r.account_name}</span><span className="block text-xs text-slate-500">Since {fmtDate(r.since)}</span></span>
                         <span className="shrink-0 font-medium">{compactInr(r.balance)}</span>
                       </Link>
                     </li>
@@ -157,7 +157,7 @@ export function Reports() {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[560px] text-sm">
                     <thead className="bg-slate-50 text-left text-xs text-slate-500 uppercase"><tr><th className="th">Person</th><th className="th">Target</th><th className="th">Achieved</th><th className="th w-40">%</th><th className="th">Incentive</th></tr></thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-200/60">
                       {d.salespeople.map((p) => (
                         <tr key={p.employee_id}>
                           <td className="td"><span className="flex items-center gap-2"><Avatar name={p.name} size="sm" /><Link className="font-medium hover:text-brand-600" to={`/hr/employees/${p.employee_id}`}>{p.name}</Link></span></td>
@@ -175,17 +175,17 @@ export function Reports() {
 
             <Card title="Why deals are lost" flush>
               {d.lostReasons.length === 0 ? <Empty icon={TrendingDown} title="No lost deals recorded" /> : (
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-slate-200/60">
                   {d.lostReasons.map((r, i) => (
                     <li key={i} className="flex items-center gap-3 px-4 py-2.5 text-sm">
                       <span className="min-w-0 flex-1 truncate text-slate-700">{r.reason}</span>
-                      <span className="text-xs text-slate-400">{num(r.count)} deal(s)</span>
+                      <span className="text-xs text-slate-500">{num(r.count)} deal(s)</span>
                       <span className="font-medium">{compactInr(r.value)}</span>
                     </li>
                   ))}
                 </ul>
               )}
-              <p className="border-t border-slate-100 px-4 py-2.5 text-xs text-slate-400">Tenders this year: {d.tenders.total} total · {d.tenders.won} won · {d.tenders.lost} lost{can('tenders') && <> · <Link className="text-brand-600 hover:underline" to="/tenders">open tender register</Link></>}</p>
+              <p className="border-t border-slate-200/70 px-4 py-2.5 text-xs text-slate-500">Tenders this year: {d.tenders.total} total · {d.tenders.won} won · {d.tenders.lost} lost{can('tenders') && <> · <Link className="text-brand-600 hover:underline" to="/tenders">open tender register</Link></>}</p>
             </Card>
           </div>
         </>

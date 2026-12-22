@@ -30,7 +30,7 @@ export function CandidatePicker({ type, date, value, onChange }: { type?: string
         )}
         . Checked live against HR leave and certificates.
       </p>
-      <ul className="max-h-64 divide-y divide-slate-100 overflow-y-auto rounded-lg border border-slate-200">
+      <ul className="max-h-64 divide-y divide-slate-200/60 overflow-y-auto rounded-lg border border-slate-200">
         {data.candidates.map((c) => (
           <li key={c.id}>
             <button

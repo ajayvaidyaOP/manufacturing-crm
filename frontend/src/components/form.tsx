@@ -57,7 +57,7 @@ export function useForm(fields: FieldDef[], initial: Values = {}) {
 export function Field({ label, error, hint, required, children, className }: { label: string; error?: string; hint?: ReactNode; required?: boolean; children: ReactNode; className?: string }) {
   return (
     <label className={cx('block min-w-0', className)}>
-      <span className="mb-1 block text-xs font-medium text-slate-600">
+      <span className="mb-1.5 block text-[13px] font-semibold text-slate-700">
         {label}
         {required && <span className="text-accent-500"> *</span>}
       </span>
@@ -80,7 +80,7 @@ export function FieldInput({ field, form }: { field: FieldDef; form: ReturnType<
     return (
       <label className={cx('flex items-center gap-2 pt-1', field.full && 'sm:col-span-2')}>
         <input type="checkbox" className="size-4 rounded border-slate-300 accent-brand-600" checked={value} disabled={field.disabled} onChange={(e) => form.set(field, e.target.checked)} />
-        <span className="text-sm text-slate-700">{field.label}</span>
+        <span className="text-sm font-medium text-slate-800">{field.label}</span>
       </label>
     );
   }
@@ -89,7 +89,7 @@ export function FieldInput({ field, form }: { field: FieldDef; form: ReturnType<
     const selected: string[] = value;
     return (
       <div className="sm:col-span-2">
-        <span className="mb-1 block text-xs font-medium text-slate-600">{field.label}</span>
+        <span className="mb-1.5 block text-[13px] font-semibold text-slate-700">{field.label}</span>
         <div className="flex flex-wrap gap-1.5">
           {options.map((o) => {
             const on = selected.includes(String(o.value));
@@ -98,7 +98,7 @@ export function FieldInput({ field, form }: { field: FieldDef; form: ReturnType<
                 key={o.value}
                 type="button"
                 onClick={() => form.set(field, on ? selected.filter((s) => s !== String(o.value)) : [...selected, String(o.value)])}
-                className={cx('rounded-full border px-2.5 py-1 text-xs transition', on ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 text-slate-600 hover:border-brand-400')}
+                className={cx('rounded-full border px-3 py-1.5 text-xs font-semibold transition', on ? 'border-brand-600 bg-brand-600 text-white shadow-xs' : 'border-slate-300 bg-white text-slate-700 hover:border-brand-400 hover:text-brand-700')}
               >
                 {o.label}
               </button>
@@ -141,7 +141,7 @@ export function FieldInput({ field, form }: { field: FieldDef; form: ReturnType<
 }
 
 export const FieldGrid = ({ fields, form }: { fields: FieldDef[]; form: ReturnType<typeof useForm> }) => (
-  <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
+  <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2">
     {fields.map((field) => (
       <FieldInput key={field.name} field={field} form={form} />
     ))}
@@ -192,7 +192,7 @@ export function RecordForm({
     <form onSubmit={submit} className="space-y-4">
       <FieldGrid fields={fields} form={form} />
       {children?.(form.values)}
-      {formError && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{formError}</p>}
+      {formError && <p className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-700">{formError}</p>}
       <div className="flex justify-end gap-2 pt-1">
         {onCancel && <Button onClick={onCancel}>Cancel</Button>}
         <Button type="submit" variant="primary" loading={busy}>

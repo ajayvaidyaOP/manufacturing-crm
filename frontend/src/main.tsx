@@ -4,7 +4,7 @@ import { BrowserRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'sonner';
 import '@fontsource-variable/inter';
-import '@fontsource-variable/jost';
+import '@fontsource-variable/manrope';
 import './index.css';
 import { AuthProvider } from './lib/auth';
 import { App } from './App';
