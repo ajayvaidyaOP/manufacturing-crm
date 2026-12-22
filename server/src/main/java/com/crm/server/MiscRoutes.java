@@ -50,8 +50,9 @@ public final class MiscRoutes {
             if (email.length() < 3) {
                 throw HttpError.badRequest("Enter your email", Map.of("email", "Enter your email"));
             }
-            String password = Vals.str(ctx.body().get("password"));
-            if (password == null || password.isEmpty()) {
+            String passwordRaw = Vals.str(ctx.body().get("password"));
+            String password = passwordRaw == null ? "" : passwordRaw.trim();
+            if (password.isEmpty()) {
                 throw HttpError.badRequest("Enter your password", Map.of("password", "Enter your password"));
             }
             // Only failed attempts count towards the limit, so legitimate sign-ins

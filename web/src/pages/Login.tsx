@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, BadgeCheck, Factory, Flame, Gavel, UsersRound } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Eye, EyeOff, Factory, Flame, Gavel, UsersRound } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { useGet } from '../lib/query';
 import { Field } from '../components/form';
@@ -29,12 +29,13 @@ export function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   async function signIn(address: string, secret: string, key: string) {
     setBusy(key);
     setError('');
     try {
-      await login(address, secret);
+      await login(address.trim(), secret.trim());
     } catch (e) {
       setError((e as Error).message);
       setBusy('');
@@ -88,10 +89,30 @@ export function Login() {
           <span className="rule-accent" />
           <form onSubmit={submit} className="mt-6 space-y-3">
             <Field label="Work email">
-              <input className="input" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+              <input className="input" type="email" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={email} onChange={(e) => setEmail(e.target.value)} />
             </Field>
             <Field label="Password">
-              <input className="input" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+              <div className="relative">
+                <input
+                  className="input pr-11"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 transition hover:text-slate-600"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff className="size-4.5" /> : <Eye className="size-4.5" />}
+                </button>
+              </div>
             </Field>
             {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
             <Button type="submit" variant="primary" className="w-full py-2.5" loading={busy === 'form'}>
