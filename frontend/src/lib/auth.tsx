@@ -61,6 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const logout = useCallback(async () => {
+    try { sessionStorage.setItem('crm-no-autologin', '1'); } catch { /* ignore */ }
     await api('/auth/logout', { method: 'POST' }).catch(() => {});
     setToken(null);
     setSession(null);

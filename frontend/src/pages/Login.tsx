@@ -23,7 +23,7 @@ const HIGHLIGHTS = [
 ];
 
 export function Login() {
-  const { login } = useAuth();
+  const { login, session } = useAuth();
   const config = useGet<PublicConfig>('/public/config').data;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -39,6 +39,20 @@ export function Login() {
     setEmail((v) => v || config.demoAccounts[0]?.email || 'admin@demo.local');
     setPassword((v) => v || config.demoPassword!);
   }, [config]);
+
+  // Demo mode auto sign-in: open the app and you are already on the dashboard —
+  // no typing, no button. Skipped after an explicit logout in this tab so the
+  // user can switch roles via the demo buttons below.
+  const autoTried = useRef(false);
+  useEffect(() => {
+    if (autoTried.current || !config?.demoMode || !config.demoPassword || session) return;
+    let optedOut = false;
+    try { optedOut = Boolean(sessionStorage.getItem('crm-no-autologin')); } catch { optedOut = false; }
+    if (optedOut) return;
+    autoTried.current = true;
+    const first = config.demoAccounts[0];
+    if (first) login(first.email, config.demoPassword).catch(() => {});
+  }, [config, session, login]);
 
   async function signIn(address: string, secret: string, key: string) {
     setBusy(key);
