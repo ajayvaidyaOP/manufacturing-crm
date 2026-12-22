@@ -95,13 +95,13 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <Brand dark name={companyName} />
         </Link>
       </div>
-      <nav className="flex-1 space-y-5 overflow-y-auto px-2.5 pb-4">
+      <nav className="flex-1 space-y-5 overflow-y-auto px-2.5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {NAV.map((section, i) => {
           const items = section.items.filter((item) => !item.module || can(item.module));
           if (!items.length) return null;
           return (
             <div key={i}>
-              {section.group && <p className="px-3 pb-1.5 text-[10.5px] font-bold tracking-[0.18em] text-slate-400/80 uppercase">{section.group}</p>}
+              {section.group && <p className="px-3 pb-1.5 text-[10.5px] font-bold tracking-[0.18em] text-slate-400 uppercase">{section.group}</p>}
               {items.map(({ to, label, icon: Icon }) => (
                 <NavLink
                   key={to}
@@ -111,7 +111,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   className={({ isActive }) =>
                     cx(
                       'relative flex items-center gap-3 rounded-[10px] px-3 py-2 text-[13.5px] transition',
-                      isActive ? 'bg-white/10 font-semibold text-white shadow-sm before:absolute before:top-2 before:bottom-2 before:left-0 before:w-[3px] before:rounded-full before:bg-accent-500' : 'text-slate-300/75 hover:bg-white/5 hover:text-white',
+                      isActive ? 'bg-white/10 font-semibold text-white shadow-sm before:absolute before:top-2 before:bottom-2 before:left-0 before:w-[3px] before:rounded-full before:bg-accent-500' : 'text-slate-200 hover:bg-white/6 hover:text-white',
                     )
                   }
                 >
@@ -181,7 +181,7 @@ function GlobalSearch() {
       <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
       <input
         ref={input}
-        className="input rounded-full border-transparent bg-slate-100/80 pl-10 shadow-none focus:bg-white"
+        className="input rounded-full border-slate-200 bg-slate-100 pl-10 focus:border-brand-400 focus:bg-white"
         placeholder="Search customers, tenders, orders…"
         value={q}
         onFocus={() => setOpen(true)}
@@ -399,7 +399,7 @@ export function Layout({ children }: { children?: ReactNode }) {
         </div>
       )}
       <div className="lg:pl-60">
-        <header className="no-print sticky top-0 z-10 flex h-16 items-center gap-2 border-b border-slate-200/70 bg-white/85 px-3 backdrop-blur-md sm:gap-3 sm:px-5">
+        <header className="no-print sticky top-0 z-10 flex h-16 items-center gap-2 border-b border-slate-200 bg-white px-3 shadow-[0_1px_2px_rgb(16_24_40/0.04)] sm:gap-3 sm:px-5">
           <IconButton icon={Menu} label="Menu" className="shrink-0 lg:hidden" onClick={() => setMenu(true)} />
           <div className="min-w-0 flex-1">
             <GlobalSearch />

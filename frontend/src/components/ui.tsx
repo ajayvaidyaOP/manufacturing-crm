@@ -51,7 +51,7 @@ export function IconButton({ icon: Icon, label, className, ...props }: ButtonHTM
       type="button"
       title={label}
       aria-label={label}
-      className={cx('inline-grid size-9 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-900', className)}
+      className={cx('inline-grid size-9 place-items-center rounded-full text-slate-600 transition hover:bg-slate-100 hover:text-slate-900', className)}
       {...props}
     >
       <Icon className="size-4" />
@@ -123,7 +123,7 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
       <div className="min-w-0">
         <h1 className="text-[26px] leading-tight font-extrabold tracking-tight text-slate-900">{title}</h1>
         <span className="rule-accent" />
-        {subtitle && <p className="mt-2 text-sm text-slate-500">{subtitle}</p>}
+        {subtitle && <p className="mt-2 text-sm text-slate-600">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -137,7 +137,7 @@ export function Card({ title, subtitle, actions, children, className, flush }: {
         <header className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
           <div className="min-w-0">
             <h3 className="truncate text-[15px] font-bold tracking-tight text-slate-900">{title}</h3>
-            {subtitle && <p className="mt-0.5 truncate text-xs text-slate-500">{subtitle}</p>}
+            {subtitle && <p className="mt-0.5 truncate text-[13px] text-slate-500">{subtitle}</p>}
           </div>
           {actions}
         </header>
@@ -165,7 +165,7 @@ export function Stat({ label, value, sub, icon: Icon, tone = 'brand', to }: { la
       <div className="min-w-0">
         <p className="truncate text-[13px] font-medium text-slate-500">{label}</p>
         <p className="mt-1 font-display text-[26px] leading-none font-extrabold tracking-tight text-slate-900 tabular-nums">{value}</p>
-        {sub && <p className="mt-1.5 truncate text-xs text-slate-400">{sub}</p>}
+        {sub && <p className="mt-1.5 truncate text-xs font-medium text-slate-500">{sub}</p>}
       </div>
     </div>
   );
@@ -196,7 +196,7 @@ export function Person({ name, sub }: { name: string | null | undefined; sub?: R
     <span className="inline-flex items-center gap-2 whitespace-nowrap">
       <Avatar name={name} size="sm" />
       <span>
-        <span className="block text-slate-700">{name}</span>
+        <span className="block font-medium text-slate-800">{name}</span>
         {sub && <span className="block text-xs text-slate-500">{sub}</span>}
       </span>
     </span>
@@ -215,7 +215,7 @@ export function Progress({ value, tone = 'brand', className }: { value: number; 
 /* ------------------------------- states ------------------------------ */
 
 export const Loading = ({ label = 'Loading…' }: { label?: string }) => (
-  <div className="flex items-center justify-center gap-2 py-16 text-slate-400">
+  <div className="flex items-center justify-center gap-2 py-16 text-slate-500">
     <LoaderCircle className="size-5 animate-spin" /> {label}
   </div>
 );
@@ -224,11 +224,11 @@ export function Empty({ icon: Icon, title, hint, action }: { icon?: LucideIcon; 
   return (
     <div className="flex flex-col items-center px-6 py-10 text-center">
       {Icon && (
-        <span className="mb-3 grid size-11 place-items-center rounded-full bg-slate-100 text-slate-400">
+        <span className="mb-3 grid size-11 place-items-center rounded-full bg-brand-50 text-brand-500">
           <Icon className="size-5" />
         </span>
       )}
-      <p className="font-medium text-slate-700">{title}</p>
+      <p className="font-semibold text-slate-800">{title}</p>
       {hint && <p className="mt-1 max-w-sm text-sm text-slate-500">{hint}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -251,7 +251,7 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: 
             onClick={() => onChange(tab.id)}
             className={cx(
               'rounded-full px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap transition',
-              active ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800',
+              active ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900',
             )}
           >
             {tab.label}
@@ -268,7 +268,7 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: 
 export function Pagination({ page, pageSize, total, onPage }: { page: number; pageSize: number; total: number; onPage: (page: number) => void }) {
   const pages = Math.max(1, Math.ceil(total / pageSize));
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-slate-100 px-4 py-2.5 text-xs text-slate-500">
+    <div className="flex items-center justify-between gap-3 border-t border-slate-200/70 px-4 py-2.5 text-xs font-medium text-slate-500">
       <span>{total ? `${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, total)} of ${total}` : 'No records'}</span>
       {pages > 1 && (
         <span className="flex items-center gap-1">
@@ -288,7 +288,7 @@ export function DefList({ items, columns = 2 }: { items: ([string, ReactNode] | 
         const [label, value] = item as [string, ReactNode];
         return (
           <div key={label} className="min-w-0">
-            <dt className="text-xs font-medium text-slate-500">{label}</dt>
+            <dt className="text-xs font-semibold text-slate-600">{label}</dt>
             <dd className="mt-0.5 break-words text-slate-800">{value === null || value === undefined || value === '' ? '—' : value}</dd>
           </div>
         );

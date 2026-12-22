@@ -98,7 +98,7 @@ export function Dashboard() {
               <ul className="divide-y divide-slate-100">
                 {lists.tenders.map((t: Row) => (
                   <li key={t.id}>
-                    <Link to={`/tenders?open=${t.id}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-50">
+                    <Link to={`/tenders?open=${t.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-brand-50/60">
                       <span className={`grid w-12 shrink-0 place-items-center rounded-xl py-1.5 leading-tight ${t.days_left <= 3 ? 'bg-red-50 text-accent-600' : 'bg-brand-50 text-brand-700'}`}>
                         <span className="font-display text-lg font-semibold">{t.days_left}</span>
                         <span className="text-[10px]">days</span>
@@ -123,7 +123,7 @@ export function Dashboard() {
             <ul className="divide-y divide-slate-100">
               {lists.myJobs.map((j: Row) => (
                 <li key={j.id}>
-                  <Link to={`/service?open=${j.id}`} className="block px-4 py-2.5 hover:bg-slate-50">
+                  <Link to={`/service?open=${j.id}`} className="block px-4 py-3 transition-colors hover:bg-brand-50/60">
                     <span className="flex items-center justify-between gap-2">
                       <span className="truncate text-sm font-medium text-slate-800">{j.title}</span>
                       <Status value={j.priority} />

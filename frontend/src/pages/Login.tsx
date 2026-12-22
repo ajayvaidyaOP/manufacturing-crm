@@ -73,8 +73,8 @@ export function Login() {
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
       <section className="relative hidden overflow-hidden bg-linear-to-br from-[#1b2a6b] via-brand-950 to-[#070d24] p-12 text-white lg:flex lg:flex-col">
         <div className="rail-pattern absolute inset-0 opacity-70" />
-        <div className="absolute -top-32 -right-32 size-96 rounded-full bg-accent-500/20 blur-3xl" />
-        <div className="absolute -bottom-40 -left-24 size-96 rounded-full bg-brand-500/25 blur-3xl" />
+        <div className="absolute -top-32 -right-32 size-96 rounded-full bg-accent-500/15 blur-3xl" />
+        <div className="absolute -bottom-40 -left-24 size-96 rounded-full bg-brand-500/15 blur-3xl" />
         <div className="relative">
           <Brand dark name={config?.company.name} />
         </div>

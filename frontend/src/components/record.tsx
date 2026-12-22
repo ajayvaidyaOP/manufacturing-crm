@@ -8,7 +8,7 @@ import { useUrlState } from './list';
 
 export function ContactActions({ phone, email, size = 'md' }: { phone?: string | null; email?: string | null; size?: 'sm' | 'md' }) {
   const cls = cx(
-    'inline-flex items-center gap-1.5 rounded-lg border border-slate-200 font-medium text-slate-700 hover:border-brand-400 hover:text-brand-700',
+    'inline-flex items-center gap-1.5 rounded-[10px] border border-slate-300 bg-white font-semibold text-slate-700 shadow-xs transition hover:border-brand-400 hover:text-brand-700',
     size === 'sm' ? 'px-2 py-1 text-xs' : 'px-3 py-1.5 text-sm',
   );
   if (!phone && !email) return null;
@@ -36,7 +36,7 @@ export function ContactActions({ phone, email, size = 'md' }: { phone?: string |
 export const OwnerToggle = ({ label = 'Mine only' }: { label?: string }) => {
   const url = useUrlState();
   return (
-    <label className="flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-600">
+    <label className="flex items-center gap-2 rounded-[10px] border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-xs">
       <input type="checkbox" className="accent-brand-600" checked={url.get('mine') === '1'} onChange={(e) => url.set({ mine: e.target.checked ? 1 : null, page: null })} />
       {label}
     </label>
@@ -48,12 +48,12 @@ export function History({ entity, id }: { entity: string; id: number }) {
   if (!data?.items.length) return null;
   return (
     <details className="group rounded-lg border border-slate-200">
-      <summary className="cursor-pointer px-3 py-2 text-sm font-medium text-slate-600 select-none">Change history ({data.items.length})</summary>
+      <summary className="cursor-pointer px-3.5 py-2.5 text-sm font-semibold text-slate-700 select-none">Change history ({data.items.length})</summary>
       <ul className="space-y-2 border-t border-slate-100 px-3 py-2">
         {data.items.map((h) => (
-          <li key={h.id} className="text-xs text-slate-500">
+          <li key={h.id} className="text-xs text-slate-600">
             <span className="font-medium text-slate-700">{h.user_name}</span> {h.action}d · {fmtDateTime(h.created_at)}
-            {h.summary && <span className="block text-slate-500">{h.summary}</span>}
+            {h.summary && <span className="block text-slate-600">{h.summary}</span>}
           </li>
         ))}
       </ul>
