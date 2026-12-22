@@ -2,23 +2,23 @@
   "name": "manufacturing-crm",
   "private": true,
   "version": "1.0.0",
-  "description": "White-label manufacturing CRM with built-in HR (Java server + React web app)",
+  "description": "White-label manufacturing CRM with built-in HR (Java/Gradle backend + React/Vite frontend)",
   "type": "module",
   "workspaces": [
-    "web"
+    "frontend"
   ],
   "engines": {
     "node": ">=20.19.0"
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "dev:web": "npm run dev -w web",
-    "build": "npm run build -w web && cd server && ./gradlew build",
-    "build:web": "npm run build -w web",
-    "server": "cd server && ./gradlew run",
-    "server:build": "cd server && ./gradlew build",
-    "server:run": "cd server && ./gradlew run",
-    "start": "cd server && ./gradlew run",
-    "typecheck": "npm run typecheck -w web"
+    "dev:frontend": "npm run dev -w frontend",
+    "build": "npm run build -w frontend && cd backend && ./gradlew build",
+    "build:frontend": "npm run build -w frontend",
+    "backend": "cd backend && ./gradlew run",
+    "backend:build": "cd backend && ./gradlew build",
+    "backend:run": "cd backend && ./gradlew run",
+    "start": "cd backend && ./gradlew run",
+    "typecheck": "npm run typecheck -w frontend"
   }
 }
