@@ -146,7 +146,7 @@ export function ResourceList<T extends Row = Row>({
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-full text-sm">
-            <thead className="bg-[#f8fafc]">
+            <thead className="bg-brand-50">
               <tr>
                 {columns.map((c) => (
                   <th key={c.header} className={cx('th', c.hide && HIDE[c.hide], c.className)}>

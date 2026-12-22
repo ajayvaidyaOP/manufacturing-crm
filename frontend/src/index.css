@@ -5,7 +5,7 @@
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Manrope Variable', 'Inter Variable', ui-sans-serif, sans-serif;
 
-  --color-app: #f4f6fb;
+  --color-app: #e9eef9;
 
   --color-brand-50: #eef2fe;
   --color-brand-100: #dfe8fd;
@@ -60,7 +60,7 @@
   }
   .input-error { @apply border-accent-500 focus:border-accent-500 focus:ring-accent-500/15; }
 
-  .th { @apply border-b border-slate-200 bg-[#f8fafc] px-4 py-3 text-left text-[11px] font-bold tracking-wider text-slate-600 uppercase whitespace-nowrap; }
+  .th { @apply border-b border-slate-200 bg-brand-50 px-4 py-3 text-left text-[11px] font-bold tracking-wider text-slate-600 uppercase whitespace-nowrap; }
   .td { @apply px-4 py-3 align-middle; }
 
   /* Short accent rule under page headings. */
