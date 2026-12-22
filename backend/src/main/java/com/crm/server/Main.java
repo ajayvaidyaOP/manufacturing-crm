@@ -135,6 +135,8 @@ public final class Main {
                     sendJson(exchange, 200, Map.of("ok", Boolean.TRUE));
                     return;
                 }
+                // TEMP request log to trace the preview login flow end-to-end.
+                System.err.println("[req] " + java.time.Instant.now() + " " + method + " " + apiPath + " auth=" + (ctx.bearerToken() != null));
                 MiniHttp.Reply reply = router.dispatch(ctx);
                 if (reply == null) {
                     String token = ctx.bearerToken();
@@ -146,7 +148,9 @@ public final class Main {
                     return;
                 }
                 writeReply(exchange, reply);
+                System.err.println("[req] -> OK " + method + " " + apiPath);
             } catch (HttpError e) {
+                System.err.println("[req] -> " + e.status + " " + method + " " + apiPath);
                 Map<String, Object> body = new LinkedHashMap<>();
                 body.put("error", e.getMessage());
                 if (e.details != null && !e.details.isEmpty()) body.put("details", e.details);
