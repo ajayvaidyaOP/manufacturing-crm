@@ -441,6 +441,25 @@ public final class SalesRoutes {
             return MiniHttp.Reply.bytes(pdf, "application/pdf", Vals.str(quote.get("quote_no"), "quotation") + ".pdf");
         });
 
+        r.get("/orders/:id/invoice", "orders", 'r', ctx -> {
+            Store s = ctx.store;
+            Map<String, Object> order = fullOrder(s, ctx.idParam());
+            Map<String, Object> account = s.find("accounts", Vals.lng(order.get("account_id"), -1));
+            byte[] pdf = Pdf.invoicePdf(order, account, s.company());
+            return MiniHttp.Reply.bytes(pdf, "application/pdf", Vals.str(order.get("order_no"), "order") + "-invoice.pdf");
+        });
+
+        r.get("/orders/:id/payments/:paymentId/receipt", "payments", 'r', ctx -> {
+            Store s = ctx.store;
+            long id = ctx.idParam();
+            Map<String, Object> order = fullOrder(s, id);
+            long paymentId = ctx.idParam("paymentId");
+            Map<String, Object> payment = s.find("payments", paymentId);
+            if (payment == null || Vals.lng(payment.get("order_id"), -1) != id) throw HttpError.notFound("Payment");
+            byte[] pdf = Pdf.receiptPdf(order, payment, s.company());
+            return MiniHttp.Reply.bytes(pdf, "application/pdf", "receipt-" + paymentId + ".pdf");
+        });
+
         /* ---------- orders ---------- */
         LinkedHashMap<String, Resource.FilterFn> orderFilters = new LinkedHashMap<>();
         orderFilters.put("status", Resource.eq("status"));

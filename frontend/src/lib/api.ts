@@ -112,3 +112,11 @@ export async function download(path: string, fallbackName: string) {
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5_000);
 }
+
+/** Opens a generated PDF in a new tab. Fetched with the auth header — a plain link would not carry it. */
+export async function viewPdf(path: string) {
+  const res = await send(path, {});
+  const url = URL.createObjectURL(await res.blob());
+  window.open(url, '_blank');
+  setTimeout(() => URL.revokeObjectURL(url), 30_000);
+}

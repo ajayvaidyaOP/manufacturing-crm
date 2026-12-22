@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { ArrowLeft, BadgeCheck, Banknote, Pencil, ShieldAlert, Trash2, Truck } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, Banknote, Download, Eye, Pencil, ShieldAlert, Trash2, Truck } from 'lucide-react';
 import { toast } from 'sonner';
-import { api } from '../lib/api';
+import { api, download, viewPdf } from '../lib/api';
 import { useSession } from '../lib/auth';
 import { fmtDate, money, num, relDays, daysFrom } from '../lib/format';
 import { useAction, useGet, useLookup, useMeta } from '../lib/query';
@@ -125,7 +125,7 @@ const PAYMENT_MODES = ['NEFT/RTGS', 'Cheque', 'LC', 'Wire (SWIFT)', 'UPI', 'Cash
 export function OrderDetail() {
   const { id } = useParams();
   const orderId = Number(id);
-  const { can } = useSession();
+  const { can, user } = useSession();
   const meta = useMeta().data;
   const navigate = useNavigate();
   const { data: order, isLoading, isError, error } = useGet<Row>(orderId ? `/orders/${orderId}` : null);
@@ -154,6 +154,8 @@ export function OrderDetail() {
         actions={
           <>
             <Button icon={ArrowLeft} onClick={() => navigate('/orders')}>All orders</Button>
+            <Button icon={Eye} onClick={() => viewPdf(`/orders/${order.id}/invoice`).catch((e) => toast.error(e.message))}>View invoice</Button>
+            <Button icon={Download} onClick={() => download(`/orders/${order.id}/invoice`, `${order.order_no}-invoice.pdf`).catch((e) => toast.error(e.message))}>Invoice PDF</Button>
             {can('orders', 'u') && beforeDispatch && <Button icon={Pencil} onClick={() => setEditing(true)}>Edit / move</Button>}
           </>
         }
@@ -217,7 +219,13 @@ export function OrderDetail() {
                       <span className="block font-medium text-slate-800">{money(p.amount, order.currency)}</span>
                       <span className="block text-xs text-slate-500">{fmtDate(p.paid_on)} · {p.mode || '—'}{p.reference ? ` · ${p.reference}` : ''}</span>
                     </span>
-                    {can('payments', 'd') && (
+                    {can('payments', 'r') && (
+                      <>
+                        <Button size="sm" variant="secondary" icon={Eye} onClick={() => viewPdf(`/orders/${order.id}/payments/${p.id}/receipt`).catch((e) => toast.error(e.message))}>Receipt</Button>
+                        <Button size="sm" variant="secondary" icon={Download} onClick={() => download(`/orders/${order.id}/payments/${p.id}/receipt`, `receipt-${p.id}.pdf`).catch((e) => toast.error(e.message))}>PDF</Button>
+                      </>
+                    )}
+                    {user.role === 'admin' && (
                       <Button size="sm" variant="danger" icon={Trash2} onClick={() => confirm({ title: 'Remove payment?', message: 'The received amount and balance will be recalculated.', confirmLabel: 'Remove', danger: true, onConfirm: () => removePay.mutate(p.id) })}>Remove</Button>
                     )}
                   </li>

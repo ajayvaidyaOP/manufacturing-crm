@@ -136,7 +136,7 @@ function ResolveModal({ ticket, onClose }: { ticket: Row | null; onClose: () => 
 }
 
 function TicketDrawer({ id, onClose }: { id: number | null; onClose: () => void }) {
-  const { can } = useSession();
+  const { can, user } = useSession();
   const meta = useMeta().data;
   const { data } = useGet<Row>(id ? `/tickets/${id}` : null);
   const [editing, setEditing] = useState(false);
@@ -156,7 +156,7 @@ function TicketDrawer({ id, onClose }: { id: number | null; onClose: () => void 
         subtitle={ticket && (<>{ticket.ticket_no} · <Status value={ticket.status} /> <Status value={ticket.priority} /></>)}
         footer={ticket && !editing && (
           <>
-            {can('tickets', 'd') && <Button variant="danger" icon={Trash2} onClick={() => confirm({ title: 'Delete job?', message: 'This removes the service job record.', confirmLabel: 'Delete', danger: true, onConfirm: () => remove.mutate() })}>Delete</Button>}
+            {user.role === 'admin' && <Button variant="danger" icon={Trash2} onClick={() => confirm({ title: 'Delete job?', message: 'This removes the service job record.', confirmLabel: 'Delete', danger: true, onConfirm: () => remove.mutate() })}>Delete</Button>}
             {can('tickets', 'u') && !done && <Button icon={Check} onClick={() => setResolving(ticket)}>Resolve</Button>}
             {can('tickets', 'u') && ticket.status === 'resolved' && <Button variant="primary" icon={Check} onClick={() => patch.mutate({ status: 'closed' })}>Close job</Button>}
             {can('tickets', 'u') && <Button icon={Pencil} onClick={() => setEditing(true)}>Edit / reassign</Button>}

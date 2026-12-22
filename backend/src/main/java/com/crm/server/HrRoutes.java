@@ -564,7 +564,7 @@ public final class HrRoutes {
             return MiniHttp.Reply.ok(Presenters.expense(s, s.find("expenses", id)));
         });
 
-        r.deleteAuth("/expenses/:id", ctx -> {
+        r.delete("/expenses/:id", "expenses", 'd', ctx -> {
             Store s = ctx.store;
             long id = ctx.idParam();
             Map<String, Object> claim = mustFindPresented(s, ctx, "expenses", id,

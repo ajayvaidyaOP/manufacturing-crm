@@ -24,7 +24,7 @@ function certFields(meta: Meta, employees: Row[] | undefined): FieldDef[] {
 }
 
 function CertDrawer({ id, employees, onClose }: { id: number | null; employees?: Row[]; onClose: () => void }) {
-  const { can } = useSession();
+  const { can, user } = useSession();
   const meta = useMeta().data;
   const { data } = useGet<Row>(id ? `/certifications/${id}` : null);
   const [editing, setEditing] = useState(false);
@@ -42,7 +42,7 @@ function CertDrawer({ id, employees, onClose }: { id: number | null; employees?:
         subtitle={cert && (<><Status value={cert.state} /> {cert.days_left !== null && cert.days_left !== undefined ? relDays(cert.days_left) : ''}</>)}
         footer={cert && !editing && (
           <>
-            {can('certifications', 'd') && <Button variant="danger" icon={Trash2} onClick={() => confirm({ title: 'Delete certificate?', message: 'The employee will immediately stop being eligible for jobs needing this certificate.', confirmLabel: 'Delete', danger: true, onConfirm: () => remove.mutate() })}>Delete</Button>}
+            {user.role === 'admin' && <Button variant="danger" icon={Trash2} onClick={() => confirm({ title: 'Delete certificate?', message: 'The employee will immediately stop being eligible for jobs needing this certificate.', confirmLabel: 'Delete', danger: true, onConfirm: () => remove.mutate() })}>Delete</Button>}
             {can('certifications', 'u') && <Button icon={Pencil} onClick={() => setEditing(true)}>Edit</Button>}
           </>
         )}

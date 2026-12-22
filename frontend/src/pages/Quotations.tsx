@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import { ArrowLeft, Check, Copy, Download, FileText, Pencil, Plus, Send, Trash2, Truck, X } from 'lucide-react';
+import { ArrowLeft, Check, Copy, Download, Eye, FileText, Pencil, Plus, Send, Trash2, Truck, X } from 'lucide-react';
 import { toast } from 'sonner';
-import { api, download } from '../lib/api';
+import { api, download, viewPdf } from '../lib/api';
 import { useSession } from '../lib/auth';
 import { fmtDate, money, num } from '../lib/format';
 import { useAction, useGet, useLookup, useMeta } from '../lib/query';
@@ -304,6 +304,7 @@ export function QuotationDetail() {
         actions={
           <>
             <Button icon={ArrowLeft} onClick={() => navigate('/quotations')}>All quotations</Button>
+            <Button icon={Eye} onClick={() => viewPdf(`/quotations/${quote.id}/pdf`).catch((e) => toast.error(e.message))}>View</Button>
             <Button icon={Download} onClick={() => download(`/quotations/${quote.id}/pdf`, `${quote.quote_no}.pdf`).catch((e) => toast.error(e.message))}>PDF</Button>
             {can('quotations', 'u') && quote.status === 'draft' && !editing && <Button icon={Pencil} onClick={() => setEditing(true)}>Edit</Button>}
           </>

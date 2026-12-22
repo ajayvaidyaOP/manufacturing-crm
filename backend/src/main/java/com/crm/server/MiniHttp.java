@@ -205,6 +205,12 @@ public final class MiniHttp {
                     if (route.module() != null && !Auth.can(user.role(), route.module(), route.action())) {
                         throw HttpError.forbidden();
                     }
+                    // Deletes are admin-only whatever the module matrix says (the delete
+                    // buttons are hidden for other roles too). Module-less routes such as
+                    // DELETE /sessions are exempt — that is session management, not records.
+                    if (route.module() != null && route.action() == 'd' && !"admin".equals(user.role())) {
+                        throw HttpError.forbidden("Only an admin can delete records");
+                    }
                 }
                 return route.handler().handle(ctx);
             }
