@@ -103,7 +103,7 @@ function ExpenseDrawer({ id, onClose }: { id: number | null; onClose: () => void
             </>
           )}
           {canPay && <Button variant="primary" icon={HandCoins} loading={pay.isPending} onClick={() => pay.mutate(expense.id)}>Mark paid</Button>}
-          {expense.status === 'submitted' && (own || user.role === 'admin') && <Button variant="danger" icon={Trash2} onClick={() => withdraw.mutate(expense.id)}>Withdraw</Button>}
+          {expense.status === 'submitted' && user.role === 'admin' && <Button variant="danger" icon={Trash2} onClick={() => withdraw.mutate(expense.id)}>Withdraw</Button>}
         </>
       )}
     >

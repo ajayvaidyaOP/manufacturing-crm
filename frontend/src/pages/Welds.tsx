@@ -120,7 +120,7 @@ function CreateWeldModal({ open, onClose }: { open: boolean; onClose: () => void
 }
 
 function WeldDrawer({ id, onClose }: { id: number | null; onClose: () => void }) {
-  const { can } = useSession();
+  const { can, user } = useSession();
   const meta = useMeta().data;
   const employees = useLookup('employees').data;
   const { data } = useGet<Row>(id ? `/welds/${id}` : null);
@@ -139,7 +139,7 @@ function WeldDrawer({ id, onClose }: { id: number | null; onClose: () => void })
       subtitle={weld && (<>{fmtDate(weld.welded_on)} · {weld.account_name}{weld.under_warranty && <span className="inline-flex items-center gap-1 text-emerald-700"><BadgeCheck className="size-3.5" /> In warranty</span>}</>)}
       footer={weld && !editing && can('welds', 'u') && (
         <>
-          {can('welds', 'd') && <Button variant="danger" onClick={() => remove.mutate()}>Delete</Button>}
+          {user.role === 'admin' && <Button variant="danger" onClick={() => remove.mutate()}>Delete</Button>}
           <Button icon={Pencil} onClick={() => setEditing(true)}>Update NDT / joint</Button>
         </>
       )}

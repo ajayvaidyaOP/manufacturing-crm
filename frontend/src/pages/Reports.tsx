@@ -79,8 +79,8 @@ export function Reports() {
       />
 
       {!d ? <Loading /> : (
-        <>
-          <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pr-1">
+          <div className="grid shrink-0 gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <Stat icon={IndianRupee} tone="green" label={`Sales booked FY ${fy}`} value={compactInr(totalSales)} sub={`${d.monthly.reduce((s, m) => s + Number(m.orders), 0)} orders (ex-GST)`} />
             <Stat icon={HandCoins} tone="amber" label="Receivables outstanding" value={compactInr(receivableTotal)} sub="All open balances, INR" to="/orders?tab=due" />
             <Stat icon={Trophy} tone="violet" label="Tender win rate" value={d.tenders.winRate !== null && d.tenders.winRate !== undefined ? `${d.tenders.winRate}%` : '—'} sub={`${d.tenders.won} won of ${d.tenders.won + d.tenders.lost} decided · ${compactInr(d.tenders.won_value)} won`} to="/tenders?tab=awarded" />
@@ -89,7 +89,7 @@ export function Reports() {
 
           <div className="grid gap-4 xl:grid-cols-3">
             <Card title="Monthly sales" subtitle="Order value booked per month (ex-GST, INR)" className="xl:col-span-2">
-              <MonthlySalesChart data={d.monthly} height={260} />
+              <MonthlySalesChart data={d.monthly} height={200} />
             </Card>
             <Card title="Receivables ageing" subtitle="By days since order / dispatch">
               <RankBars data={d.receivables.buckets} colour="#d97706" />
@@ -97,7 +97,7 @@ export function Reports() {
             </Card>
           </div>
 
-          <div className="mt-4 grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
             <Card title="Sales by product line"><Donut data={d.categories.map((c) => ({ label: c.category, value: c.value }))} /></Card>
             <Card title="Sales by customer segment"><RankBars data={d.segments.map((s) => ({ label: s.segment, value: s.value }))} colour="#e31b23" /></Card>
             <Card title="Where enquiries come from" subtitle="Leads and conversion by source">
@@ -117,7 +117,7 @@ export function Reports() {
             </Card>
           </div>
 
-          <div className="mt-4 grid gap-4 xl:grid-cols-2">
+          <div className="grid gap-4 xl:grid-cols-2">
             <Card title="Top customers" subtitle={`FY ${fy}`} flush>
               {d.topAccounts.length === 0 ? <Empty title="No orders yet" /> : (
                 <ul className="divide-y divide-slate-200/60">
@@ -151,7 +151,7 @@ export function Reports() {
             </Card>
           </div>
 
-          <div className="mt-4 grid gap-4 xl:grid-cols-2">
+          <div className="grid gap-4 xl:grid-cols-2">
             <Card title="Sales team performance" subtitle={`FY ${fy} · targets from HR`} flush>
               {d.salespeople.length === 0 ? <Empty icon={Trophy} title="No sales targets yet" /> : (
                 <div className="overflow-x-auto">
@@ -188,7 +188,7 @@ export function Reports() {
               <p className="border-t border-slate-200/70 px-4 py-2.5 text-xs text-slate-500">Tenders this year: {d.tenders.total} total · {d.tenders.won} won · {d.tenders.lost} lost{can('tenders') && <> · <Link className="text-brand-600 hover:underline" to="/tenders">open tender register</Link></>}</p>
             </Card>
           </div>
-        </>
+        </div>
       )}
     </>
   );

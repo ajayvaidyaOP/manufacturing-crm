@@ -118,7 +118,7 @@ function Column({ stage, items, value, today, onOpen }: { stage: string; items: 
         </h3>
         <span className="text-xs font-medium text-slate-500">{compactInr(value)}</span>
       </header>
-      <div className="flex min-h-40 flex-1 flex-col gap-2 overflow-y-auto px-2 pb-3">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-2 pb-3">
         {items.map((deal) => (
           <DraggableCard key={deal.id} deal={deal} today={today} onOpen={() => onOpen(deal.id)} />
         ))}
@@ -266,14 +266,14 @@ export function Pipeline() {
         onDragEnd={onDragEnd}
         onDragCancel={() => setDragging(null)}
       >
-        <div className="-mx-3 flex gap-3 overflow-x-auto px-3 pb-3 sm:-mx-6 sm:px-6 xl:mx-0 xl:px-0">
+        <div className="-mx-3 flex min-h-0 flex-1 gap-3 overflow-x-auto px-3 pb-1 sm:-mx-6 sm:px-6 xl:mx-0 xl:px-0">
           {query.data.stages.map((s) => (
             <Column key={s.stage} {...s} today={meta.today} onOpen={drawer.open} />
           ))}
         </div>
         <DragOverlay>{dragging && <Card deal={dragging} today={meta.today} overlay />}</DragOverlay>
       </DndContext>
-      <p className="mt-1 text-xs text-slate-500">Won and lost columns show deals closed in the last 90 days.</p>
+      <p className="mt-2 shrink-0 text-xs text-slate-500">Won and lost columns show deals closed in the last 90 days.</p>
 
       <OppDrawer id={drawer.id} onClose={drawer.close} />
       <NewOpportunityModal open={url.get('new') === '1'} onClose={() => url.set({ new: null })} />

@@ -40,7 +40,7 @@ function tenderFields(meta: Meta, lookups: { accounts?: Row[]; employees?: Row[]
 }
 
 function TenderDrawer({ id, onClose }: { id: number | null; onClose: () => void }) {
-  const { can } = useSession();
+  const { can, user } = useSession();
   const meta = useMeta().data;
   const lookups = { accounts: useLookup('accounts').data, employees: useLookup('employees').data, opportunities: useLookup('opportunities').data };
   const { data } = useGet<Row>(id ? `/tenders/${id}` : null);
@@ -65,7 +65,7 @@ function TenderDrawer({ id, onClose }: { id: number | null; onClose: () => void 
         footer={
           tender && !editing && (
             <>
-              {can('tenders', 'd') && (
+              {user.role === 'admin' && (
                 <Button variant="danger" icon={Trash2} onClick={() => confirm({ title: 'Delete tender?', message: 'This removes the tender record. EMD tracking history goes with it.', confirmLabel: 'Delete', danger: true, onConfirm: () => remove.mutate() })}>
                   Delete
                 </Button>

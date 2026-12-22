@@ -184,7 +184,7 @@ public final class Resource {
         }
         rows.sort(cmp);
 
-        int pageSize = clampInt(ctx.q("pageSize"), 25, 1, 500);
+        int pageSize = clampInt(ctx.q("pageSize"), 20, 1, 500);
         int page = Math.max(clampInt(ctx.q("page"), 1, 1, Integer.MAX_VALUE), 1);
         int total = rows.size();
         int from = Math.min((page - 1) * pageSize, total);

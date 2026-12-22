@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import { ArrowLeft, Check, Copy, Download, FileText, Pencil, Plus, Send, Trash2, Truck, X } from 'lucide-react';
+import { ArrowLeft, Check, Copy, Download, Eye, FileText, Pencil, Plus, Send, Trash2, Truck, X } from 'lucide-react';
 import { toast } from 'sonner';
-import { api, download } from '../lib/api';
+import { api, download, viewPdf } from '../lib/api';
 import { useSession } from '../lib/auth';
 import { fmtDate, money, num } from '../lib/format';
 import { useAction, useGet, useLookup, useMeta } from '../lib/query';
@@ -262,7 +262,7 @@ export function QuotationEditor() {
   return (
     <>
       <PageHeader title="New quotation" subtitle="Server applies GST, discount approval rules and quote numbering on save." actions={<Button icon={ArrowLeft} onClick={() => navigate('/quotations')}>Back to quotations</Button>} />
-      <div className="card p-5">
+      <div className="card min-h-0 flex-1 overflow-y-auto p-5">
         <QuoteForm
           initial={{ account_id: search.get('account_id') ?? '', opportunity_id: search.get('opportunity_id') ?? '', quote_date: meta.today, currency: 'INR', gst_rate_note: '' }}
           items={[]}
@@ -304,6 +304,7 @@ export function QuotationDetail() {
         actions={
           <>
             <Button icon={ArrowLeft} onClick={() => navigate('/quotations')}>All quotations</Button>
+            <Button icon={Eye} onClick={() => viewPdf(`/quotations/${quote.id}/pdf`).catch((e) => toast.error(e.message))}>View</Button>
             <Button icon={Download} onClick={() => download(`/quotations/${quote.id}/pdf`, `${quote.quote_no}.pdf`).catch((e) => toast.error(e.message))}>PDF</Button>
             {can('quotations', 'u') && quote.status === 'draft' && !editing && <Button icon={Pencil} onClick={() => setEditing(true)}>Edit</Button>}
           </>
@@ -330,7 +331,7 @@ export function QuotationDetail() {
       </div>
 
       {editing ? (
-        <div className="card p-5">
+        <div className="card min-h-0 flex-1 overflow-y-auto p-5">
           <QuoteForm
             initial={quote}
             items={items.map((i) => ({ product_id: i.product_id ? String(i.product_id) : '', description: i.description ?? '', hsn_code: i.hsn_code ?? '', unit: i.unit ?? '', qty: String(i.qty ?? ''), rate: String(i.rate ?? ''), discount_percent: i.discount_percent ? String(i.discount_percent) : '', gst_rate: i.gst_rate !== undefined && i.gst_rate !== null ? String(i.gst_rate) : '' }))}
@@ -340,7 +341,7 @@ export function QuotationDetail() {
           />
         </div>
       ) : (
-        <div className="grid gap-4 xl:grid-cols-3">
+        <div className="grid min-h-0 flex-1 gap-4 overflow-y-auto pr-1 xl:grid-cols-3">
           <div className="space-y-4 xl:col-span-2">
             <Card title="Items" flush>
               {items.length === 0 ? <Empty icon={FileText} title="No items" /> : (

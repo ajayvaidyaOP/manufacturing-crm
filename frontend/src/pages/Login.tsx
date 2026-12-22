@@ -207,7 +207,6 @@ export function Login() {
             )}
 
             <p className="mt-8 text-center text-sm text-slate-600">
-              <span className="mb-2 block text-[11px] font-bold tracking-[0.2em] text-slate-500 uppercase">UI v2 · New design</span>
               Customer?{' '}
               <Link to="/enquiry" className="font-semibold text-brand-700 hover:underline">
                 Send us an enquiry
