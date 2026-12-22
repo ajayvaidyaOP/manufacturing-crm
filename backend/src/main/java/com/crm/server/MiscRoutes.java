@@ -92,7 +92,10 @@ public final class MiscRoutes {
             return MiniHttp.Reply.noContent();
         });
 
-        r.getAuth("/auth/me", ctx -> MiniHttp.Reply.ok(Auth.profile(ctx.store, ctx.user.id())));
+        r.getAuth("/auth/me", ctx -> {
+            System.err.println("[me-diag] OK userId=" + ctx.user.id());
+            return MiniHttp.Reply.ok(Auth.profile(ctx.store, ctx.user.id()));
+        });
 
         r.postAuth("/auth/password", ctx -> {
             Store s = ctx.store;
