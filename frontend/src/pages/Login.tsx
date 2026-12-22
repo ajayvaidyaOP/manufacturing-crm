@@ -71,15 +71,17 @@ export function Login() {
 
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
-      <section className="relative hidden overflow-hidden bg-linear-to-br from-brand-800 via-brand-900 to-brand-950 p-12 text-white lg:flex lg:flex-col">
+      <section className="relative hidden overflow-hidden bg-linear-to-br from-[#1b2a6b] via-brand-950 to-[#070d24] p-12 text-white lg:flex lg:flex-col">
         <div className="rail-pattern absolute inset-0 opacity-70" />
+        <div className="absolute -top-32 -right-32 size-96 rounded-full bg-accent-500/20 blur-3xl" />
+        <div className="absolute -bottom-40 -left-24 size-96 rounded-full bg-brand-500/25 blur-3xl" />
         <div className="relative">
           <Brand dark name={config?.company.name} />
         </div>
         <div className="relative my-auto max-w-lg">
           <p className="font-display text-lg text-brand-200">{config?.company.name ?? 'Your Company'}</p>
           {config?.company.tagline ? <p className="mt-1 text-sm text-brand-300">{config.company.tagline}</p> : null}
-          <h1 className="mt-3 text-6xl leading-[1.05] font-bold">
+          <h1 className="mt-3 font-display text-6xl leading-[1.05] font-extrabold tracking-tight">
             All your sales,
             <br />
             <span className="text-accent-500">service &amp; HR</span>
@@ -108,7 +110,7 @@ export function Login() {
             <img src="/brand/mark.svg" alt="" className="w-16" />
             <p className="font-display text-lg font-semibold text-brand-950">{config?.company.name ?? 'CRM'}</p>
           </div>
-          <h2 className="text-2xl font-semibold text-brand-950">Sign in to your CRM</h2>
+          <h2 className="font-display text-[28px] leading-tight font-extrabold tracking-tight text-slate-900">Sign in to your CRM</h2>
           <span className="rule-accent" />
           <form onSubmit={submit} className="mt-6 space-y-3">
             <Field label="Work email">
@@ -157,7 +159,7 @@ export function Login() {
                     disabled={Boolean(busy)}
                     onClick={() => signIn(account.email, config.demoPassword!, account.email)}
                     className={cx(
-                      'flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-left transition hover:border-brand-400 hover:shadow-sm disabled:opacity-60',
+                      'flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-left shadow-xs transition hover:-translate-y-px hover:border-brand-300 hover:shadow-md disabled:opacity-60',
                       i === 0 && 'col-span-2',
                       busy === account.email && 'border-brand-500 ring-2 ring-brand-500/30',
                     )}

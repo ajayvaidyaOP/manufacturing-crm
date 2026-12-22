@@ -71,12 +71,12 @@ const NAV: { group?: string; items: NavItem[] }[] = [
 
 export const Brand = ({ dark, name }: { dark?: boolean; name?: string }) => (
   <span className="flex items-center gap-2.5">
-    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white shadow-sm">
+    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white shadow-md ring-1 ring-white/25">
       <img src="/brand/mark.svg" alt="" className="w-7" />
     </span>
     <span className="min-w-0 leading-tight">
-      <span className={cx('block max-w-44 font-display text-[15px] leading-snug font-semibold tracking-wide line-clamp-2', dark ? 'text-white' : 'text-brand-900')}>{name?.trim() || 'CRM'}</span>
-      <span className={cx('block text-[10px] font-medium tracking-[0.2em] uppercase', dark ? 'text-brand-200' : 'text-slate-500')}>CRM · HR</span>
+      <span className={cx('block max-w-44 font-display text-base leading-snug font-extrabold tracking-tight line-clamp-2', dark ? 'text-white' : 'text-slate-900')}>{name?.trim() || 'CRM'}</span>
+      <span className={cx('block text-[10px] font-bold tracking-[0.24em] uppercase', dark ? 'text-slate-400' : 'text-slate-500')}>CRM · HR</span>
     </span>
   </span>
 );
@@ -89,8 +89,10 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     if (companyName) document.title = `${companyName} \u00b7 CRM`;
   }, [companyName]);
   return (
-    <div className="flex h-full flex-col bg-linear-to-b from-brand-900 to-brand-950 text-brand-100">
-      <div className="flex h-16 shrink-0 items-center px-4">
+    <div className="relative flex h-full flex-col overflow-hidden bg-linear-to-b from-brand-950 via-[#0d1836] to-brand-950 text-slate-200">
+      <div className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full bg-brand-500/25 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-28 -left-20 size-52 rounded-full bg-accent-500/10 blur-3xl" />
+      <div className="relative flex h-[72px] shrink-0 items-center px-5">
         <Link to="/" onClick={onNavigate}>
           <Brand dark name={companyName} />
         </Link>
@@ -101,7 +103,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           if (!items.length) return null;
           return (
             <div key={i}>
-              {section.group && <p className="px-3 pb-1 text-[10px] font-semibold tracking-[0.16em] text-brand-300/70 uppercase">{section.group}</p>}
+              {section.group && <p className="px-3 pb-1.5 text-[10.5px] font-bold tracking-[0.18em] text-slate-400/80 uppercase">{section.group}</p>}
               {items.map(({ to, label, icon: Icon }) => (
                 <NavLink
                   key={to}
@@ -110,12 +112,12 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   onClick={onNavigate}
                   className={({ isActive }) =>
                     cx(
-                      'relative flex items-center gap-3 rounded-lg px-3 py-[7px] text-[13px] font-medium transition',
-                      isActive ? 'bg-white/12 text-white before:absolute before:top-1.5 before:bottom-1.5 before:left-0 before:w-[3px] before:rounded-full before:bg-accent-500' : 'text-brand-100/75 hover:bg-white/6 hover:text-white',
+                      'relative flex items-center gap-3 rounded-[10px] px-3 py-2 text-[13.5px] transition',
+                      isActive ? 'bg-white/10 font-semibold text-white shadow-sm before:absolute before:top-2 before:bottom-2 before:left-0 before:w-[3px] before:rounded-full before:bg-accent-500' : 'text-slate-300/75 hover:bg-white/5 hover:text-white',
                     )
                   }
                 >
-                  <Icon className="size-4 shrink-0" />
+                  <Icon className="size-[18px] shrink-0" />
                   {label}
                 </NavLink>
               ))}
@@ -123,10 +125,12 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           );
         })}
       </nav>
-      <p className="border-t border-white/10 px-4 py-3 text-[11px] text-brand-300/80">
-        <span className="mr-1.5 inline-block size-1.5 rounded-full bg-accent-500 align-middle" />
-        GST invoicing · Reports · Audit trail ready
-      </p>
+      <div className="relative mx-3 mb-3 rounded-xl border border-white/10 bg-white/5 p-3.5">
+        <p className="flex items-center gap-2 text-[11px] leading-relaxed text-slate-300">
+          <span className="size-1.5 shrink-0 rounded-full bg-emerald-400" />
+          GST invoicing · Reports · Audit trail ready
+        </p>
+      </div>
     </div>
   );
 }
@@ -179,7 +183,7 @@ function GlobalSearch() {
       <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
       <input
         ref={input}
-        className="input rounded-full bg-slate-50 pl-9"
+        className="input rounded-full border-transparent bg-slate-100/80 pl-10 shadow-none focus:bg-white"
         placeholder="Search customers, tenders, orders…"
         value={q}
         onFocus={() => setOpen(true)}
@@ -224,7 +228,7 @@ function Notifications() {
 
   return (
     <div ref={ref} className="relative">
-      <button type="button" aria-label="Notifications" onClick={() => setOpen(!open)} className="relative grid size-9 place-items-center rounded-full text-slate-600 hover:bg-slate-100">
+      <button type="button" aria-label="Notifications" onClick={() => setOpen(!open)} className="relative grid size-10 place-items-center rounded-full border border-slate-200/80 bg-white text-slate-600 shadow-xs transition hover:bg-slate-50 hover:text-slate-900">
         <Bell className="size-[18px]" />
         {urgent > 0 && (
           <span className="absolute top-0.5 right-0.5 grid min-w-4 place-items-center rounded-full bg-accent-500 px-1 text-[10px] leading-4 font-semibold text-white">{urgent}</span>
@@ -342,7 +346,7 @@ function UserMenu() {
   const item = 'flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50';
   return (
     <div ref={ref} className="relative">
-      <button type="button" onClick={() => setOpen(!open)} className="flex items-center gap-2 rounded-full py-1 pr-1 pl-1 hover:bg-slate-100 sm:pr-2">
+      <button type="button" onClick={() => setOpen(!open)} className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-white py-1 pr-1 pl-1 shadow-xs transition hover:bg-slate-50 sm:pr-2.5">
         <Avatar name={user.name} />
         <span className="text-left leading-tight max-lg:hidden">
           <span className="block text-[13px] font-semibold text-slate-800">{user.name}</span>
@@ -389,7 +393,7 @@ export function Layout({ children }: { children?: ReactNode }) {
       </aside>
       {menu && (
         <div className="fixed inset-0 z-40 lg:hidden">
-          <div className="absolute inset-0 bg-brand-950/50" onClick={() => setMenu(false)} />
+          <div className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm" onClick={() => setMenu(false)} />
           <div className="relative h-full w-64 animate-in">
             <Sidebar onNavigate={() => setMenu(false)} />
             <IconButton icon={X} label="Close menu" onClick={() => setMenu(false)} className="absolute top-4 right-2 text-brand-100 hover:bg-white/10 hover:text-white" />
@@ -397,7 +401,7 @@ export function Layout({ children }: { children?: ReactNode }) {
         </div>
       )}
       <div className="lg:pl-60">
-        <header className="no-print sticky top-0 z-10 flex h-14 items-center gap-2 border-b border-slate-200 bg-white/90 px-3 backdrop-blur sm:gap-3 sm:px-5">
+        <header className="no-print sticky top-0 z-10 flex h-16 items-center gap-2 border-b border-slate-200/70 bg-white/85 px-3 backdrop-blur-md sm:gap-3 sm:px-5">
           <IconButton icon={Menu} label="Menu" className="shrink-0 lg:hidden" onClick={() => setMenu(true)} />
           <div className="min-w-0 flex-1">
             <GlobalSearch />
@@ -406,7 +410,7 @@ export function Layout({ children }: { children?: ReactNode }) {
           <Notifications />
           <UserMenu />
         </header>
-        <main className="mx-auto max-w-[1400px] px-3 py-5 sm:px-6">{children ?? <Outlet />}</main>
+        <main className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">{children ?? <Outlet />}</main>
       </div>
     </div>
   );
