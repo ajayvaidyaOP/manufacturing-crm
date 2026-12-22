@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+/* Brand palette (navy + red). Change these tokens to re-skin the whole app. */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Jost Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+
+  --color-brand-50: #f1f3fb;
+  --color-brand-100: #e3e7f7;
+  --color-brand-200: #c6ceee;
+  --color-brand-300: #9da9e0;
+  --color-brand-400: #6c7bcb;
+  --color-brand-500: #4558b4;
+  --color-brand-600: #2e459d;
+  --color-brand-700: #263a84;
+  --color-brand-800: #1f2e6a;
+  --color-brand-900: #182350;
+  --color-brand-950: #0e1433;
+
+  --color-accent-50: #fef2f2;
+  --color-accent-100: #fee2e2;
+  --color-accent-500: #e31b23;
+  --color-accent-600: #c8131b;
+  --color-accent-700: #a50f16;
+
+  --animate-in: in 0.18s ease-out;
+  --animate-slide: slide 0.22s ease-out;
+
+  @keyframes in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide {
+    from { transform: translateX(24px); opacity: 0.4; }
+    to { transform: none; opacity: 1; }
+  }
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-slate-50 font-sans text-sm text-slate-700 antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-display); }
+  button:not(:disabled), select, [role='button'] { cursor: pointer; }
+  ::selection { background: var(--color-brand-200); }
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-slate-200/80 bg-white shadow-xs; }
+
+  .input {
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 shadow-2xs
+      outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-3 focus:ring-brand-500/15
+      disabled:bg-slate-100 disabled:text-slate-500;
+  }
+  .input-error { @apply border-accent-500 focus:border-accent-500 focus:ring-accent-500/15; }
+
+  .th { @apply px-4 py-2.5 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase whitespace-nowrap; }
+  .td { @apply px-4 py-3 align-middle; }
+
+  /* Short accent rule under page headings. */
+  .rule-accent { @apply mt-1.5 block h-0.5 w-10 rounded-full bg-accent-500; }
+}
+
+/* Faint sleeper-and-rail motif for brand panels. */
+.rail-pattern {
+  background-image:
+    linear-gradient(90deg, transparent 0 46px, rgb(255 255 255 / 0.07) 46px 50px, transparent 50px 90px, rgb(255 255 255 / 0.07) 90px 94px, transparent 94px),
+    repeating-linear-gradient(0deg, transparent 0 18px, rgb(255 255 255 / 0.045) 18px 26px);
+  background-size: 140px 100%, 140px 26px;
+}
+
+@media print {
+  .no-print { display: none !important; }
+}
