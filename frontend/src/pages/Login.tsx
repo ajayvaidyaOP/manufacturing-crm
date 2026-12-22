@@ -50,13 +50,9 @@ export function Login() {
       setBusy('');
     }
   }
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = (e: FormEvent) => {
     e.preventDefault();
-    // Read the values from the DOM, not React state: browser autofill can
-    // desync controlled inputs (dots on screen, different value in state),
-    // which sent a password the user never saw. What you see is what is sent.
-    const data = new FormData(e.currentTarget);
-    signIn(String(data.get('email') ?? email), String(data.get('password') ?? password), 'form');
+    signIn(email, password, 'form');
   };
 
   return (
