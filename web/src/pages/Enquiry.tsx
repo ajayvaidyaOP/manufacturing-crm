@@ -59,7 +59,10 @@ export function Enquiry() {
       {!embedded && (
         <header className="border-b border-slate-200 bg-white">
           <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-            <img src="/brand/logo.png" alt={config.company.name} className="w-52" />
+            <span className="flex items-center gap-2.5">
+              <img src="/brand/mark.svg" alt="" className="w-9" />
+              <span className="font-display text-lg font-semibold text-brand-950">{config.company.name}</span>
+            </span>
             <Link to="/" className="text-sm font-medium text-brand-600 hover:underline">
               Staff sign in
             </Link>
@@ -69,7 +72,7 @@ export function Enquiry() {
       <main className={cx('mx-auto max-w-3xl px-4', embedded ? 'py-3' : 'py-10')}>
         {!embedded && (
           <div className="mb-6 text-center">
-            <h1 className="text-3xl font-semibold text-brand-950">Tell us what your track needs</h1>
+            <h1 className="text-3xl font-semibold text-brand-950">Tell us what you need</h1>
             <span className="rule-accent mx-auto" />
             <p className="mt-3 text-slate-500">Our team will call you back on the next working day.</p>
           </div>

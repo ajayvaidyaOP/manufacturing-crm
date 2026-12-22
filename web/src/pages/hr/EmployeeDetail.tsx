@@ -116,9 +116,9 @@ export function EmployeeDetail() {
         </div>
 
         <div className="space-y-4 xl:col-span-2">
-          <Card title="Certificates" subtitle="Used to check eligibility for welding, USFD and other field jobs" flush actions={can('certifications', 'c') && <Button size="sm" icon={Plus} onClick={() => navigate(`/hr/certifications?employee_id=${e.id}&new=1`)}>Add</Button>}>
+          <Card title="Certificates" subtitle="Used to check eligibility for welding, NDT and other field jobs" flush actions={can('certifications', 'c') && <Button size="sm" icon={Plus} onClick={() => navigate(`/hr/certifications?employee_id=${e.id}&new=1`)}>Add</Button>}>
             {query.data.certifications.length === 0 ? (
-              <Empty icon={BadgeCheck} title="No certificates recorded" hint="Welders need IRS T-19 and testers USFD Level-II before they can be assigned." />
+              <Empty icon={BadgeCheck} title="No certificates recorded" hint="Welders need a valid Welding Certification and testers NDT Level-II before they can be assigned." />
             ) : (
               <ul className="divide-y divide-slate-100">
                 {query.data.certifications.map((c) => (

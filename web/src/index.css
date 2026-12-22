@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Brand palette taken from the Chakradhar logo and website. */
+/* Brand palette (navy + red). Change these tokens to re-skin the whole app. */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Jost Variable', 'Inter Variable', ui-sans-serif, sans-serif;
@@ -57,7 +57,7 @@
   .th { @apply px-4 py-2.5 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase whitespace-nowrap; }
   .td { @apply px-4 py-3 align-middle; }
 
-  /* The short rule under headings used throughout chakradharindustries.com */
+  /* Short accent rule under page headings. */
   .rule-accent { @apply mt-1.5 block h-0.5 w-10 rounded-full bg-accent-500; }
 }
 

@@ -50,7 +50,7 @@ export function Dashboard() {
         {kpis.leads && <Stat icon={Inbox} tone="blue" label="Open leads" value={kpis.leads.open} sub={`${kpis.leads.fresh} new, not yet contacted`} to="/leads" />}
         {kpis.tenders && <Stat icon={Gavel} tone="red" label="Tenders closing in 7 days" value={kpis.tenders.dueSoon} sub={`EMD blocked ${compactInr(kpis.tenders.emdBlocked)}`} to="/tenders" />}
         {kpis.tickets && <Stat icon={Wrench} tone="violet" label="Open service jobs" value={kpis.tickets.open} sub={`${kpis.tickets.critical} high priority · ${kpis.tickets.mine} mine`} to="/service" />}
-        {kpis.welds && <Stat icon={Flame} tone="red" label="Welds awaiting USFD" value={kpis.welds.pending} sub={`${kpis.welds.total} joints recorded · ${kpis.welds.defective} defective`} to="/welds" />}
+        {kpis.welds && <Stat icon={Flame} tone="red" label="Welds awaiting NDT" value={kpis.welds.pending} sub={`${kpis.welds.total} joints recorded · ${kpis.welds.defective} defective`} to="/welds" />}
         {kpis.lots && <Stat icon={FlaskConical} tone="amber" label="Lots awaiting QC" value={kpis.lots.awaitingQc} sub={`${kpis.lots.awaitingInspection} awaiting inspection · ${kpis.lots.expiring} expiring`} to="/production" />}
         {kpis.lowStock !== undefined && can('batches') && <Stat icon={Boxes} tone="amber" label="Low-stock products" value={kpis.lowStock} sub="Below reorder level" to="/products?low=1" />}
         {kpis.amcRenewals !== undefined && !kpis.lots && <Stat icon={ShieldCheck} tone="green" label="AMC renewals in 60 days" value={kpis.amcRenewals} to="/amc" />}

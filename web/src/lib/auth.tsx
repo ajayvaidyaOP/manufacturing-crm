@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { api, getToken, setToken } from './api';
+import { ApiError, api, getToken, setToken } from './api';
 
 export interface SessionUser {
   id: number;
@@ -36,7 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!getToken()) return;
     api<Session>('/auth/me')
       .then(setSession)
-      .catch(() => setToken(null))
+      .catch((e) => { if (e instanceof ApiError && e.status === 401) setToken(null); })
       .finally(() => setLoading(false));
   }, []);
 

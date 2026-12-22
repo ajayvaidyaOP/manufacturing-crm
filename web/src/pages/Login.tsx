@@ -16,9 +16,9 @@ export interface PublicConfig {
 }
 
 const HIGHLIGHTS = [
-  { icon: Gavel, text: 'Tenders, EMD, quotations and orders in one pipeline' },
-  { icon: Flame, text: 'AT weld traceability: portion lot · welder · USFD · warranty' },
-  { icon: Factory, text: 'Lot QC and RDSO / RITES inspection before dispatch' },
+  { icon: Gavel, text: 'Leads, deals, quotations and orders in one pipeline' },
+  { icon: Flame, text: 'Production, quality checks and dispatch \u2014 fully traceable' },
+  { icon: Factory, text: 'Service jobs and maintenance visits, assigned by skill' },
   { icon: UsersRound, text: 'HR built in: attendance, leave, certificates, incentives' },
 ];
 
@@ -50,16 +50,17 @@ export function Login() {
       <section className="relative hidden overflow-hidden bg-linear-to-br from-brand-800 via-brand-900 to-brand-950 p-12 text-white lg:flex lg:flex-col">
         <div className="rail-pattern absolute inset-0 opacity-70" />
         <div className="relative">
-          <Brand dark />
+          <Brand dark name={config?.company.name} />
         </div>
         <div className="relative my-auto max-w-lg">
-          <p className="font-display text-lg text-brand-200">Chakradhar Industries LLP</p>
-          <h1 className="mt-2 text-6xl leading-[1.05] font-bold">
-            Keeping
+          <p className="font-display text-lg text-brand-200">{config?.company.name ?? 'Your Company'}</p>
+          {config?.company.tagline ? <p className="mt-1 text-sm text-brand-300">{config.company.tagline}</p> : null}
+          <h1 className="mt-3 text-6xl leading-[1.05] font-bold">
+            All your sales,
             <br />
-            <span className="text-accent-500">RAILWAY</span>
+            <span className="text-accent-500">service &amp; HR</span>
             <br />
-            On Track
+            in one place
           </h1>
           <ul className="mt-10 space-y-3">
             {HIGHLIGHTS.map(({ icon: Icon, text }) => (
@@ -73,13 +74,16 @@ export function Login() {
           </ul>
         </div>
         <p className="relative flex items-center gap-2 text-sm text-brand-200">
-          <BadgeCheck className="size-4 text-accent-500" /> RDSO &amp; DRDO approved · Indian Railways and 15+ countries
+          <BadgeCheck className="size-4 text-accent-500" /> GST invoicing · Reports · Audit trail — ready for your business
         </p>
       </section>
 
       <section className="flex flex-col items-center justify-center px-5 py-10">
         <div className="w-full max-w-sm">
-          <img src="/brand/logo.png" alt="Chakradhar Industries" className="mx-auto mb-8 w-64 lg:hidden" />
+          <div className="mb-8 flex flex-col items-center gap-3 lg:hidden">
+            <img src="/brand/mark.svg" alt="" className="w-16" />
+            <p className="font-display text-lg font-semibold text-brand-950">{config?.company.name ?? 'CRM'}</p>
+          </div>
           <h2 className="text-2xl font-semibold text-brand-950">Sign in to your CRM</h2>
           <span className="rule-accent" />
           <form onSubmit={submit} className="mt-6 space-y-3">

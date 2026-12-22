@@ -22,11 +22,11 @@ export function productFields(meta: Meta): FieldDef[] {
     { name: 'price', label: 'List price (₹)', type: 'number', min: 0 },
     { name: 'stock_qty', label: 'Stock (non-tracked)', type: 'number', min: 0 },
     { name: 'reorder_level', label: 'Reorder level', type: 'number', min: 0 },
-    { name: 'spec_ref', label: 'Specification ref.', placeholder: 'IRS T-19, RDSO…' },
+    { name: 'spec_ref', label: 'Specification ref.', placeholder: 'e.g. ISO / customer specification' },
     { name: 'image', label: 'Image path', placeholder: '/products/at-welding-kit.jpg', full: true },
     { name: 'batch_tracked', label: 'Lot / batch tracked', type: 'checkbox' },
     { name: 'is_service', label: 'Service (no stock)', type: 'checkbox' },
-    { name: 'rdso_approved', label: 'RDSO approved', type: 'checkbox' },
+    { name: 'rdso_approved', label: 'Third-party approved', type: 'checkbox' },
     { name: 'active', label: 'Active', type: 'checkbox' },
     { name: 'shelf_life_months', label: 'Shelf life (months, for lots)', type: 'number', min: 1 },
     { name: 'description', label: 'Description', type: 'textarea', full: true },
@@ -58,7 +58,7 @@ function ProductDrawer({ id, onClose }: { id: number | null; onClose: () => void
         <div className="space-y-5">
           {product.image && <img src={product.image} alt={product.name} className="max-h-64 w-full rounded-xl border border-slate-200 object-cover" />}
           <div className="flex flex-wrap gap-1.5">
-            {product.rdso_approved && <Badge tone="green">RDSO approved</Badge>}
+            {product.rdso_approved && <Badge tone="green">Approved</Badge>}
             {product.batch_tracked && <Badge tone="brand">Lot tracked</Badge>}
             {product.is_service && <Badge tone="violet">Service</Badge>}
             {!product.active && <Badge tone="red">Inactive</Badge>}
@@ -142,7 +142,7 @@ export function Products() {
               <span className="flex min-w-56 items-center gap-3">
                 {r.image ? <img src={r.image} alt="" className="size-11 shrink-0 rounded-lg border border-slate-200 object-cover" /> : <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-slate-100 text-xs font-semibold text-slate-500">{r.sku?.slice(0, 3) || '—'}</span>}
                 <span className="min-w-0">
-                  <span className="block max-w-72 truncate font-medium text-slate-900">{r.name} {r.rdso_approved && <Badge tone="green">RDSO</Badge>}</span>
+                  <span className="block max-w-72 truncate font-medium text-slate-900">{r.name} {r.rdso_approved && <Badge tone="green">Approved</Badge>}</span>
                   <span className="block truncate text-xs text-slate-500">{r.sku} · {r.category}</span>
                 </span>
               </span>

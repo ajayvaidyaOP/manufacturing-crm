@@ -15,7 +15,7 @@ export function employeeFields(meta: Meta, employees: Row[] | undefined): FieldD
   return [
     { name: 'emp_code', label: 'Employee code', required: true, placeholder: 'CDI-015' },
     { name: 'name', label: 'Full name', required: true },
-    { name: 'designation', label: 'Designation', placeholder: 'AT Welder' },
+    { name: 'designation', label: 'Designation', placeholder: 'Service Technician' },
     { name: 'department', label: 'Department', type: 'select', required: true, options: toOptions(meta.departments) },
     { name: 'email', label: 'Email', type: 'email' },
     { name: 'phone', label: 'Phone', type: 'tel' },
@@ -42,7 +42,7 @@ export function Team() {
     <>
       <PageHeader
         title="Team"
-        subtitle="One employee record drives CRM ownership, weld / USFD eligibility, leave and incentives."
+        subtitle="One employee record drives CRM ownership, weld / NDT eligibility, leave and incentives."
         actions={can('employees', 'c') && <Button variant="primary" icon={Plus} onClick={() => url.set({ new: 1 })}>Add employee</Button>}
       />
       <ResourceList

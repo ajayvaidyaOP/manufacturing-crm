@@ -115,7 +115,7 @@ export function Production() {
     <>
       <PageHeader
         title="Production & QC"
-        subtitle="AT portion lots: manufacture, in-house QC, then RDSO / RITES inspection. Nothing ships before both pass."
+        subtitle="Production lots: manufacture, in-house QC, then customer / third-party inspection. Nothing ships before both pass."
         actions={can('batches', 'c') && <Button variant="primary" icon={Plus} onClick={() => url.set({ new: 1 })}>New lot</Button>}
       />
       <ResourceList

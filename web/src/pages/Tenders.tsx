@@ -134,7 +134,7 @@ export function Tenders() {
     <>
       <PageHeader
         title="Tenders"
-        subtitle="IREPS, GeM and DFCCIL bids with a live countdown and EMD money that cannot be forgotten."
+        subtitle="Government and portal bids with a live countdown and EMD money that cannot be forgotten."
         actions={
           can('tenders', 'c') && (
             <Button variant="primary" icon={Plus} onClick={() => url.set({ new: 1 })}>

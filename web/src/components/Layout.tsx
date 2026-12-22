@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { useAuth, useSession } from '../lib/auth';
 import { api, setToken } from '../lib/api';
-import { useAction, useGet } from '../lib/query';
+import { useAction, useGet, useMeta } from '../lib/query';
 import type { Row } from '../lib/types';
 import { Modal } from './overlay';
 import { RecordForm } from './form';
@@ -69,13 +69,13 @@ const NAV: { group?: string; items: NavItem[] }[] = [
   },
 ];
 
-export const Brand = ({ dark }: { dark?: boolean }) => (
+export const Brand = ({ dark, name }: { dark?: boolean; name?: string }) => (
   <span className="flex items-center gap-2.5">
-    <span className="grid size-9 place-items-center rounded-lg bg-white shadow-sm">
+    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white shadow-sm">
       <img src="/brand/mark.svg" alt="" className="w-7" />
     </span>
-    <span className="leading-tight">
-      <span className={cx('block font-display text-[17px] font-semibold tracking-wide', dark ? 'text-white' : 'text-brand-900')}>CHAKRADHAR</span>
+    <span className="min-w-0 leading-tight">
+      <span className={cx('block max-w-44 font-display text-[15px] leading-snug font-semibold tracking-wide line-clamp-2', dark ? 'text-white' : 'text-brand-900')}>{name?.trim() || 'CRM'}</span>
       <span className={cx('block text-[10px] font-medium tracking-[0.2em] uppercase', dark ? 'text-brand-200' : 'text-slate-500')}>CRM · HR</span>
     </span>
   </span>
@@ -83,11 +83,16 @@ export const Brand = ({ dark }: { dark?: boolean }) => (
 
 function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const { can } = useSession();
+  const { data: meta } = useMeta();
+  const companyName = meta?.company?.name;
+  useEffect(() => {
+    if (companyName) document.title = `${companyName} \u00b7 CRM`;
+  }, [companyName]);
   return (
     <div className="flex h-full flex-col bg-linear-to-b from-brand-900 to-brand-950 text-brand-100">
       <div className="flex h-16 shrink-0 items-center px-4">
         <Link to="/" onClick={onNavigate}>
-          <Brand dark />
+          <Brand dark name={companyName} />
         </Link>
       </div>
       <nav className="flex-1 space-y-4 overflow-y-auto px-2.5 pb-4">
@@ -120,7 +125,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
       <p className="border-t border-white/10 px-4 py-3 text-[11px] text-brand-300/80">
         <span className="mr-1.5 inline-block size-1.5 rounded-full bg-accent-500 align-middle" />
-        RDSO &amp; DRDO approved
+        GST invoicing · Reports · Audit trail ready
       </p>
     </div>
   );

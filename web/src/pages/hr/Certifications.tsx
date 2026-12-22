@@ -16,7 +16,7 @@ function certFields(meta: Meta, employees: Row[] | undefined): FieldDef[] {
     { name: 'employee_id', label: 'Employee', type: 'select', required: true, options: idOptions(employees as any, (e: any) => `${e.name}${e.emp_code ? ` (${e.emp_code})` : ''}`) },
     { name: 'type', label: 'Certificate type', type: 'select', required: true, options: toOptions(meta.certTypes), full: true },
     { name: 'certificate_no', label: 'Certificate number' },
-    { name: 'issued_by', label: 'Issued by', placeholder: 'RDSO / training institute' },
+    { name: 'issued_by', label: 'Issued by', placeholder: 'Certifying body / training institute' },
     { name: 'issued_on', label: 'Issued on', type: 'date' },
     { name: 'valid_till', label: 'Valid till', type: 'date' },
     { name: 'notes', label: 'Notes', type: 'textarea', full: true },
@@ -63,7 +63,7 @@ function CertDrawer({ id, employees, onClose }: { id: number | null; employees?:
                 ['Notes', cert.notes],
               ]}
             />
-            <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-500">AT Welder (IRS T-19) is required to record welds; USFD Level-II is required to mark USFD results. Expired certificates block assignment automatically.</p>
+            <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-500">Welding Certification is required to record welds; NDT Level-II is required to mark NDT results. Expired certificates block assignment automatically.</p>
           </div>
         )}
       </Drawer>

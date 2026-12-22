@@ -1,132 +1,113 @@
-# Chakradhar CRM + HR
+# Manufacturing CRM + HR (white-label)
 
-A complete CRM and HR system built for **Chakradhar Industries LLP** (Pune) — a
-manufacturer and service provider for Indian Railways and metro networks
-(aluminothermic welding, USFD testing, track lubricators, small track machines).
+A complete CRM and HR system for small and mid-sized manufacturers: enquiries, deals,
+quotations with GST, orders, production lots with QC, service jobs, AMC contracts and a
+weld/NDT traceability register — with HR (employees, attendance, leave, expenses,
+certificates, incentives) built into the same app, so one employee record drives CRM
+ownership, field-job eligibility and payroll inputs.
 
-One employee record drives everything: CRM ownership, weld/USFD eligibility,
-leave, attendance and sales incentives all stay in sync.
+**This product is white-label.** Nothing is branded for a specific company. The name,
+logo, tagline and document numbering that appear in the app come from
+*Settings → Company profile* (and a replaceable logo file), so the same build can be
+renamed and resold to any manufacturer. The bundled sample data uses a fictional
+company, “Demo Industries Pvt Ltd”.
 
-## Modules
+## Stack
 
-**Sales**
-- Enquiries & Leads — scoring, source tracking, follow-up reminders, convert to deal
-- Deal Pipeline — drag-and-drop Kanban (Enquiry → Technical → Quotation → Negotiation → Won/Lost)
-- Tenders — EMD tracking, countdowns, result recording
-- Customers & Contacts — full account history across every module
-- Quotations — GST invoicing engine (CGST/SGST vs IGST auto-detected), discount
-  approvals above a configurable limit, revisions, one-click PDF
-- Orders & Payments — dispatch, payment ledger, receivables ageing
-
-**Operations**
-- Products & Stock — catalogue with photos, stock and reorder alerts
-- Production & QC — batches/portions with RDSO/RITES inspection before dispatch
-- Weld Register — every AT joint traced to portion lot, welder and USFD result;
-  welder scorecards; warranty dates tracked automatically
-- Service Jobs — assignment checks leave and certificates live from HR before
-  an engineer can be picked
-- AMC Contracts — planned visits auto-create service jobs
-
-**HR**
-- Team — employee records linked to logins
-- Attendance — check-in/out, weekly offs and holidays
-- Leave — bal­ances, approvals (with overlap-conflict warnings)
-- Expenses — claims with approval and payment flow
-- Targets & Incentives — FY targets, achievement and incentive calculation
-- Certifications — expiry tracking (USFD, welding, safety, …)
-
-**Insights**
-- Role-based dashboard, FY reports (sales, ageing, tender win-rate, lead sources,
-  lost reasons), CSV exports for every register, full audit log
-
-Plus: role-based permissions (7 roles), global search (Ctrl+K), notifications,
-a public enquiry form for the website (`/enquiry`, embeddable), and an
-integration API for external HR/payroll systems.
-
-## Tech stack
-
-| Layer | Tech |
+| Part | Technology |
 | --- | --- |
-| Web | React 19, Vite, Tailwind CSS 4, React Router, TanStack Query, Recharts |
-| Server | Express 5, TypeScript, Zod validation |
-| Database | SQLite (`node:sqlite`, FTS5 search) — zero-setup, single file |
-| PDF | pdf-lib (quotation PDFs with embedded fonts) |
+| Web app | React 19 + Vite + Tailwind CSS 4, TanStack Query, Recharts, dnd-kit |
+| Server | **Java 17**, zero third-party dependencies (JDK `HttpServer` only — router, JSON, CSV and the quotation PDF writer are all built in) |
+| Build | Gradle wrapper (`server/gradlew`) for the server; npm/Vite for the web app |
+| Database | A single JSON file (`data/crm.json`) with atomic writes — copy the file to back up |
+| Auth | PBKDF2 password hashing, bearer-token sessions, per-role module permissions, login rate limiting, full audit trail |
 
-## Quick start
+## Quick start (development)
 
-Requires Node.js 22+.
-
-```bash
-npm install
-npm run dev
-```
-
-- Web: http://127.0.0.1:5173 (proxies `/api` to the server)
-- API: http://127.0.0.1:4000
-
-Development runs in **demo mode** by default: a fresh database is seeded with
-fictional sample data and the sign-in page shows one-click demo logins for
-every role (password `demo1234`).
-
-## Production
+Prereqs: Node 20.19+ and a JDK 17+ (the Gradle wrapper downloads Gradle itself).
 
 ```bash
-cp .env.example .env   # set ADMIN_PASSWORD, DEMO_MODE=false, INTEGRATION_API_KEY, …
-npm run build
-npm start              # serves the API and the built web app on PORT
+npm install          # installs the web workspace
+npm run dev          # starts the Java API (Gradle) + Vite together
 ```
 
-The first administrator is created from `ADMIN_EMAIL` / `ADMIN_PASSWORD`
-(if the password is empty, a one-time password is printed to the server log).
-**Never run production with `DEMO_MODE=true`** — it enables demo logins and
-seeds fictional data.
+Open http://localhost:5173. With `DEMO_MODE=true` (the default for `npm run dev`) a
+fresh database is seeded with sample data and the sign-in page shows one-click demo
+logins (password `demo1234` for every role):
 
-## Demo accounts (demo mode only)
+- Administrator, Sales Manager, Sales Executive, Service Engineer,
+  Production & QC, Accounts, HR Manager — plus two more sales executives.
 
-| Role | Email |
-| --- | --- |
-| Administrator | admin@cdi.demo |
-| Sales Manager | manager@cdi.demo |
-| Sales Executive | sales@cdi.demo |
-| Service / Welding Engineer | engineer@cdi.demo |
-| Production & QC | qc@cdi.demo |
-| Accounts | accounts@cdi.demo |
-| HR Manager | hr@cdi.demo |
-
-Password for all: `demo1234`.
-
-## Scripts
+## Production build
 
 ```bash
-npm run dev         # API (watch) + web together
-npm run build       # build server and web
-npm run start       # run the production build
-npm run typecheck   # typecheck both workspaces
-npm test            # server API tests
-npm run seed        # (re)seed the database from the CLI — server workspace
+npm run build:web                 # web/dist
+cd server && ./gradlew build      # server/build/libs/manufacturing-crm-1.0.0.jar
+DEMO_MODE=false ADMIN_PASSWORD=... java -jar server/build/libs/manufacturing-crm-1.0.0.jar
 ```
 
-## Environment
+The Java server serves the API **and** the built web app from one port (4000 by
+default), so deployment is a single process. Put it behind your reverse proxy /
+TLS terminator of choice.
 
-See [`.env.example`](.env.example) for the full list. Key settings:
-`PORT`, `DB_FILE`, `DEMO_MODE`, `ADMIN_EMAIL` / `ADMIN_PASSWORD`,
-`APP_TIMEZONE` (default `Asia/Kolkata`), `SESSION_HOURS`,
-`INTEGRATION_API_KEY`, `FRAME_ANCESTORS` (who may embed the app/enquire form).
+## Configuration
+
+All settings come from environment variables (see `.env.example`). Highlights:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` / `HOST` | `4000` / `0.0.0.0` | Listen address |
+| `DB_FILE` | `data/crm.json` | Database file path |
+| `DEMO_MODE` | `false` | Seed fictional demo data + demo logins (**never in production**) |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | `admin@yourcompany.local` / generated | First administrator, created on first run |
+| `INTEGRATION_API_KEY` | empty = disabled | Enables the machine-to-machine HR/payroll API (`x-api-key` header) |
+| `APP_TIMEZONE` | `Asia/Kolkata` | “Today”, attendance times, due-date logic |
+| `SESSION_HOURS` | `12` | Login session length |
+| `FRAME_ANCESTORS` | `'self'` | CSP `frame-ancestors` (allow embedding the enquiry form on your website) |
+| `WEB_DIST` | `web/dist` | Built web app location (when run from the repo) |
+
+Company identity (name, tagline, address, GSTIN, bank details, quotation terms and the
+document-number prefix such as `CO/QT/2026-27/0001`) is managed in the app under
+**Settings → Company profile** — that is the white-labelling dial. Swap
+`web/public/brand/mark.svg`, `web/public/favicon.svg` and the PWA icons in
+`web/public/brand/` for your customer's logo, and adjust the brand colour tokens in
+`web/src/index.css` to re-skin the whole UI.
+
+## Roles & permissions
+
+Seven roles (Administrator, Sales Manager, Sales Executive, Service Engineer,
+Production & QC, Accounts, HR Manager) with per-module read/create/update/delete and
+approve/pay rights. Sales and service roles only see and edit their own records;
+managers approve discounts, leave and expenses; accounts marks expense claims paid.
+Every write lands in the audit trail (Settings → Audit log).
+
+## Integrations
+
+With `INTEGRATION_API_KEY` set, external HR/payroll tools (greytHR, Keka, Zoho People,
+an in-house tool…) can sync with the CRM over `/api/integrations/*`:
+
+- `GET / PUT /api/integrations/hr/employees` — employee sync by `emp_code`
+  (marking someone inactive disables their login immediately)
+- `POST /api/integrations/hr/leaves` — approved-leave sync
+- `GET /api/integrations/hr/payroll?fy=2026-27` — sales achievement, incentives and
+  approved expenses for payroll
 
 ## Project structure
 
 ```
-server/      Express API — routes (crm, sales, ops, hr, insights, admin,
-             public, integrations), SQLite schema + demo seed, PDF/CSV helpers
-web/         React SPA — pages mirror the modules above, shared components
-             (lists, forms, drawers, charts), public enquiry form
-scripts/     dev runner that starts API + web together
+web/                 React + Vite frontend (src/pages, src/components, src/lib)
+server/
+  build.gradle       Gradle build (application plugin, zero dependencies)
+  gradlew            Gradle wrapper
+  src/main/java/com/crm/server/   Java server (router, store, routes, PDF/CSV writers)
+  src/main/resources/demo-seed.json   fictional demo dataset
+scripts/dev.mjs      `npm run dev` — Gradle API + Vite together
 ```
 
 ## Notes
 
-- All amounts are stored in paise internally where precision matters and
-  displayed in Indian formatting (₹, lakh/crore).
-- Quotation numbers, order numbers, weld numbers etc. are generated server-side
-  per financial year with the company document prefix from Settings.
-- Every create/edit/delete/conversion is written to the audit log.
+- The database is a single JSON file written atomically on every change set. It is
+  ideal for a single-plant deployment; back it up by copying the file.
+- Quotation PDFs and CSV exports are generated by the server itself — no external
+  services, fonts or templates to install.
+- Demo data is entirely fictional (people, companies, documents).

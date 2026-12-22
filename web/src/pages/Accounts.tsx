@@ -74,7 +74,7 @@ export function Accounts() {
         tabs={[
           { id: 'all', label: 'All customers' },
           { id: 'a', label: 'A-rated', params: { rating: 'A' } },
-          { id: 'ir', label: 'Indian Railways', params: { type: 'Indian Railways' } },
+          { id: 'govt', label: 'Government / PSU', params: { type: 'Government / PSU' } },
           { id: 'export', label: 'Export', params: { type: 'Export Customer' } },
         ]}
         filters={[
@@ -180,7 +180,7 @@ export function AccountDetail() {
         <Stat icon={Building2} label="Lifetime order value" value={compactInr(account.lifetime_value)} sub="Excludes cancelled orders" />
         <Stat icon={FileText} tone="violet" label="Open deals" value={account.open_opps ?? 0} sub={compactInr((query.data.opportunities ?? []).filter((o) => o.stage !== 'won' && o.stage !== 'lost').reduce((s, o) => s + Number(o.value ?? 0), 0))} to="/pipeline" />
         <Stat icon={Truck} tone="amber" label="Balance receivable" value={compactInr(balance)} sub={`${query.data.orders?.length ?? 0} order(s)`} to={`/orders?account_id=${account.id}`} />
-        <Stat icon={Flame} tone="red" label="Welds" value={query.data.welds?.total ?? '—'} sub={query.data.welds ? `${query.data.welds.passed ?? 0} USFD passed · ${query.data.welds.defective ?? 0} defective` : undefined} to={`/welds?account_id=${account.id}`} />
+        <Stat icon={Flame} tone="red" label="Welds" value={query.data.welds?.total ?? '—'} sub={query.data.welds ? `${query.data.welds.passed ?? 0} NDT passed · ${query.data.welds.defective ?? 0} defective` : undefined} to={`/welds?account_id=${account.id}`} />
       </div>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-3">

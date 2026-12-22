@@ -19,7 +19,7 @@ function ticketFields(meta: Meta, lk: { accounts?: Row[]; contracts?: Row[]; pro
   return [
     { name: 'account_id', label: 'Customer', type: 'select', required: true, options: idOptions(lk.accounts as any, (a: any) => a.name), derive: () => ({ contract_id: '' }) },
     { name: 'type', label: 'Job type', type: 'select', required: true, options: toOptions(meta.ticketTypes) },
-    { name: 'title', label: 'Job title', required: true, full: true, placeholder: 'USFD testing — Pune–Daund section' },
+    { name: 'title', label: 'Job title', required: true, full: true, placeholder: 'NDT testing — Pune–Daund section' },
     { name: 'contract_id', label: 'AMC contract (if any)', type: 'select', options: idOptions(lk.contracts as any, (c: any) => `${c.contract_no} — ${c.title}`), placeholder: 'None' },
     { name: 'product_id', label: 'Related product', type: 'select', options: idOptions(lk.products as any, (p: any) => `${p.sku} — ${p.name}`), placeholder: 'None' },
     { name: 'priority', label: 'Priority', type: 'select', options: toOptions(meta.ticketPriorities) },
@@ -206,7 +206,7 @@ export function Service() {
     <>
       <PageHeader
         title="Service Jobs"
-        subtitle="Welding, USFD, installation and AMC visits. Assignment checks leave and certificates live from HR."
+        subtitle="Welding, NDT, installation and AMC visits. Assignment checks leave and certificates live from HR."
         actions={can('tickets', 'c') && <Button variant="primary" icon={Plus} onClick={() => url.set({ new: 1 })}>New job</Button>}
       />
       <ResourceList

@@ -53,7 +53,7 @@ function headerFields(meta: Meta, lk: ReturnType<typeof useQuoteLookups>): Field
     { name: 'account_id', label: 'Customer', type: 'select', required: true, options: idOptions(lk.accounts as any, (a: any) => a.name), derive: () => ({ contact_id: '', opportunity_id: '' }) },
     { name: 'contact_id', label: 'Contact person', type: 'select', options: idOptions(lk.contacts as any, (c: any) => `${c.name}${c.designation ? ` — ${c.designation}` : ''}`), placeholder: 'Optional' },
     { name: 'opportunity_id', label: 'Linked deal', type: 'select', options: idOptions(lk.opportunities as any, (o: any) => `${o.opp_no} — ${o.title}`), placeholder: 'None', full: true },
-    { name: 'subject', label: 'Subject', full: true, placeholder: 'Supply of AT welding kits and USFD services — Pune Division' },
+    { name: 'subject', label: 'Subject', full: true, placeholder: 'Supply and commissioning of equipment — Pune Division' },
     { name: 'quote_date', label: 'Quote date', type: 'date' },
     { name: 'valid_till', label: 'Valid till', type: 'date', hint: 'Defaults to 30 days from quote date' },
     { name: 'place_of_supply', label: 'Place of supply (for GST)', placeholder: 'Maharashtra' },

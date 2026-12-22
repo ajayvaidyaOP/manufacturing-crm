@@ -34,7 +34,7 @@ function weldFields(meta: Meta, accounts: Row[] | undefined, employees: Row[] | 
     { name: 'rail_grade', label: 'Rail grade', type: 'select', options: toOptions(meta.railGrades) },
     { name: 'weld_type', label: 'Weld type', type: 'select', options: toOptions(meta.weldTypes) },
     { name: 'batch_id', label: 'Portion lot used', type: 'select', options: idOptions(options?.batches as any, (b: any) => `${b.batch_no} · ${b.product_name} · ${num(b.qty_available)} left`), placeholder: 'Select lot (QC + inspection passed)' },
-    { name: 'welder_id', label: 'Welder (IRS T-19 certified)', type: 'select', required: true, options: idOptions((options?.welders ?? employees) as any, (e: any) => e.name) },
+    { name: 'welder_id', label: 'Welder (Welding Certification)', type: 'select', required: true, options: idOptions((options?.welders ?? employees) as any, (e: any) => e.name) },
     { name: 'supervisor_id', label: 'Supervisor', type: 'select', options: idOptions(employees as any, (e: any) => e.name), placeholder: 'Optional' },
     { name: 'remarks', label: 'Remarks', type: 'textarea', full: true },
   ];
@@ -51,9 +51,9 @@ function weldUpdateFields(meta: Meta, testers: Row[] | undefined): FieldDef[] {
     { name: 'section', label: 'Section' },
     { name: 'km_post', label: 'KM post' },
     { name: 'line', label: 'Line', type: 'select', options: toOptions(LINES) },
-    { name: 'usfd_status', label: 'USFD result', type: 'select', options: toOptions(meta.usfdStatuses) },
+    { name: 'usfd_status', label: 'NDT result', type: 'select', options: toOptions(meta.usfdStatuses) },
     { name: 'usfd_tested_on', label: 'Tested on', type: 'date', showIf: (v) => v.usfd_status && v.usfd_status !== 'pending' },
-    { name: 'usfd_by', label: 'Tested by (USFD Level-II)', type: 'select', options: idOptions(testers as any, (e: any) => e.name), showIf: (v) => v.usfd_status && v.usfd_status !== 'pending' },
+    { name: 'usfd_by', label: 'Tested by (NDT Level-II)', type: 'select', options: idOptions(testers as any, (e: any) => e.name), showIf: (v) => v.usfd_status && v.usfd_status !== 'pending' },
     { name: 'joint_status', label: 'Joint status', type: 'select', options: toOptions(meta.jointStatuses) },
     { name: 'remarks', label: 'Remarks', type: 'textarea', full: true },
   ];
@@ -107,7 +107,7 @@ function CreateWeldModal({ open, onClose }: { open: boolean; onClose: () => void
       <form onSubmit={submit} className="space-y-4">
         <FieldGrid fields={fields} form={form} />
         {date && options.data && options.data.welders.length === 0 && (
-          <p className="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"><CircleAlert className="mt-0.5 size-4 shrink-0" /> No welder holds a valid AT Welder (IRS T-19) certificate on {fmtDate(date)}. Add or renew certificates in HR first.</p>
+          <p className="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"><CircleAlert className="mt-0.5 size-4 shrink-0" /> No welder holds a valid Welding Certification certificate on {fmtDate(date)}. Add or renew certificates in HR first.</p>
         )}
         {formError && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{formError}</p>}
         <div className="flex justify-end gap-2">
@@ -140,7 +140,7 @@ function WeldDrawer({ id, onClose }: { id: number | null; onClose: () => void })
       footer={weld && !editing && can('welds', 'u') && (
         <>
           {can('welds', 'd') && <Button variant="danger" onClick={() => remove.mutate()}>Delete</Button>}
-          <Button icon={Pencil} onClick={() => setEditing(true)}>Update USFD / joint</Button>
+          <Button icon={Pencil} onClick={() => setEditing(true)}>Update NDT / joint</Button>
         </>
       )}
       wide
@@ -150,7 +150,7 @@ function WeldDrawer({ id, onClose }: { id: number | null; onClose: () => void })
       ) : (
         <div className="space-y-5">
           <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-lg bg-slate-50 p-3 text-center"><p className="text-xs text-slate-500">USFD</p><div className="mt-1"><Status value={weld.usfd_status} /></div></div>
+            <div className="rounded-lg bg-slate-50 p-3 text-center"><p className="text-xs text-slate-500">NDT</p><div className="mt-1"><Status value={weld.usfd_status} /></div></div>
             <div className="rounded-lg bg-slate-50 p-3 text-center"><p className="text-xs text-slate-500">Joint</p><div className="mt-1"><Status value={weld.joint_status} /></div></div>
             <div className="rounded-lg bg-slate-50 p-3 text-center"><p className="text-xs text-slate-500">Warranty till</p><p className="mt-1 font-medium text-slate-800">{fmtDate(weld.warranty_till)}</p><p className="text-[11px] text-slate-400">{weld.under_warranty ? 'covered' : 'expired'}</p></div>
           </div>
@@ -166,11 +166,11 @@ function WeldDrawer({ id, onClose }: { id: number | null; onClose: () => void })
               ['Portion lot', weld.batch_no],
               ['Welder', <Person key="w" name={weld.welder_name} />],
               ['Supervisor', <Person key="s" name={weld.supervisor_name} />],
-              ['USFD tested', weld.usfd_tested_on ? `${fmtDate(weld.usfd_tested_on)} by ${weld.tester_name ?? '—'}` : 'Not tested yet'],
+              ['NDT tested', weld.usfd_tested_on ? `${fmtDate(weld.usfd_tested_on)} by ${weld.tester_name ?? '—'}` : 'Not tested yet'],
               ['Remarks', weld.remarks],
             ]}
           />
-          {weld.usfd_status === 'defective' && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">This joint failed USFD. Update the joint status after rectification (cut &amp; re-weld).</p>}
+          {weld.usfd_status === 'defective' && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">This joint failed NDT. Update the joint status after rectification (cut &amp; re-weld).</p>}
           <History entity="weld" id={weld.id} />
         </div>
       )}
@@ -192,19 +192,19 @@ export function Welds() {
     <>
       <PageHeader
         title="Weld Register"
-        subtitle="Every AT joint traced to its portion lot, welder and USFD result — warranty tracked automatically."
+        subtitle="Every AT joint traced to its portion lot, welder and NDT result — warranty tracked automatically."
         actions={can('welds', 'c') && <Button variant="primary" icon={Plus} onClick={() => url.set({ new: 1 })}>Record weld</Button>}
       />
       {summary.data && (
         <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <Stat icon={Flame} tone="red" label="Total joints" value={num(t?.total)} />
-          <Stat icon={BadgeCheck} tone="green" label="USFD passed" value={num(t?.passed)} />
-          <Stat icon={Clock3} tone="amber" label="Awaiting USFD" value={num(t?.pending)} to="/welds?usfd_status=pending" />
+          <Stat icon={BadgeCheck} tone="green" label="NDT passed" value={num(t?.passed)} />
+          <Stat icon={Clock3} tone="amber" label="Awaiting NDT" value={num(t?.pending)} to="/welds?usfd_status=pending" />
           <Stat icon={CircleAlert} tone="red" label="Defective" value={num(t?.defective)} to="/welds?usfd_status=defective" />
         </div>
       )}
       {summary.data && summary.data.byWelder.length > 0 && (
-        <Card title="Welder scorecard" subtitle="USFD first-pass picture by welder" className="mb-4">
+        <Card title="Welder scorecard" subtitle="NDT first-pass picture by welder" className="mb-4">
           <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
             {summary.data.byWelder.map((w) => (
               <li key={w.id} className="rounded-lg bg-slate-50 px-3 py-2 text-sm">
@@ -220,13 +220,13 @@ export function Welds() {
         path="/welds"
         tabs={[
           { id: 'all', label: 'All joints' },
-          { id: 'pending', label: 'Awaiting USFD', params: { usfd_status: 'pending' } },
+          { id: 'pending', label: 'Awaiting NDT', params: { usfd_status: 'pending' } },
           { id: 'defective', label: 'Defective', params: { usfd_status: 'defective' } },
           { id: 'in-service', label: 'In service', params: { joint_status: 'in_service' } },
         ]}
         filters={[
           { name: 'account_id', label: 'Customer', options: idOptions(accounts, (a) => a.name) },
-          { name: 'usfd_status', label: 'USFD', options: toOptions(meta.usfdStatuses) },
+          { name: 'usfd_status', label: 'NDT', options: toOptions(meta.usfdStatuses) },
           { name: 'joint_status', label: 'Joint', options: toOptions(meta.jointStatuses) },
           { name: 'welder_id', label: 'Welder', options: idOptions(employees, (e) => e.name) },
         ]}
@@ -243,7 +243,7 @@ export function Welds() {
           { header: 'Rail', hide: 'lg', cell: (r) => <span className="whitespace-nowrap text-xs">{[r.rail_section, r.rail_grade, r.weld_type].filter(Boolean).join(' · ')}</span> },
           { header: 'Lot', hide: 'xl', cell: (r) => r.batch_no || '—' },
           { header: 'Welder', hide: 'md', cell: (r) => <Person name={r.welder_name} sub={r.supervisor_name} /> },
-          { header: 'USFD', cell: (r) => <Status value={r.usfd_status} /> },
+          { header: 'NDT', cell: (r) => <Status value={r.usfd_status} /> },
           { header: 'Warranty', hide: 'lg', cell: (r) => <span className={r.under_warranty ? 'text-emerald-700' : 'text-slate-400'}>{fmtDate(r.warranty_till)}</span> },
         ]}
       />
