@@ -1,20 +1,34 @@
 // Thin fetch wrapper. The API uses bearer tokens (not cookies), so there is no CSRF surface.
 const TOKEN_KEY = 'cdi-crm.token';
 
+// Preview iframes can block or partition localStorage, so fall back to
+// sessionStorage (survives reloads in the same tab) and finally to memory.
 const storage = {
-  get: () => {
+  get: (): string | null => {
     try {
       return localStorage.getItem(TOKEN_KEY);
     } catch {
-      return null; // storage blocked (e.g. third-party iframe): keep the session in memory only
+      try {
+        return sessionStorage.getItem(TOKEN_KEY);
+      } catch {
+        return null;
+      }
     }
   },
   set: (value: string | null) => {
     try {
       if (value) localStorage.setItem(TOKEN_KEY, value);
-      else localStorage.removeItem(TOKEN_KEY);
+      else {
+        localStorage.removeItem(TOKEN_KEY);
+        try { sessionStorage.removeItem(TOKEN_KEY); } catch { /* ignore */ }
+      }
     } catch {
-      /* ignore */
+      try {
+        if (value) sessionStorage.setItem(TOKEN_KEY, value);
+        else sessionStorage.removeItem(TOKEN_KEY);
+      } catch {
+        /* storage fully blocked: memory-only session */
+      }
     }
   },
 };
@@ -53,7 +67,7 @@ async function send(path: string, init: RequestInit) {
   try {
     res = await fetch(`/api${path}`, {
       ...init,
-      headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), ...init.headers },
+      headers: { ...(token && !path.startsWith('/auth/login') ? { Authorization: `Bearer ${token}` } : {}), ...init.headers },
     });
   } catch {
     throw new ApiError(0, 'Cannot reach the server. Check your connection.');
