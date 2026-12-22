@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, BadgeCheck, Eye, EyeOff, Factory, Flame, Gavel, UsersRound } from 'lucide-react';
 import { useAuth } from '../lib/auth';
@@ -30,6 +30,15 @@ export function Login() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const prefilled = useRef(false);
+  // Demo mode: prefill the first demo account so sign-in works with a single
+  // tap — no typing for mobile keyboards/autofill to mangle.
+  useEffect(() => {
+    if (prefilled.current || !config?.demoMode || !config.demoPassword) return;
+    prefilled.current = true;
+    setEmail((v) => v || config.demoAccounts[0]?.email || 'admin@demo.local');
+    setPassword((v) => v || config.demoPassword!);
+  }, [config]);
 
   async function signIn(address: string, secret: string, key: string) {
     setBusy(key);
@@ -41,9 +50,13 @@ export function Login() {
       setBusy('');
     }
   }
-  const submit = (e: FormEvent) => {
+  const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    signIn(email, password, 'form');
+    // Read the values from the DOM, not React state: browser autofill can
+    // desync controlled inputs (dots on screen, different value in state),
+    // which sent a password the user never saw. What you see is what is sent.
+    const data = new FormData(e.currentTarget);
+    signIn(String(data.get('email') ?? email), String(data.get('password') ?? password), 'form');
   };
 
   return (
@@ -89,12 +102,13 @@ export function Login() {
           <span className="rule-accent" />
           <form onSubmit={submit} className="mt-6 space-y-3">
             <Field label="Work email">
-              <input className="input" type="email" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={email} onChange={(e) => setEmail(e.target.value)} />
+              <input className="input" type="email" name="email" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={email} onChange={(e) => setEmail(e.target.value)} />
             </Field>
             <Field label="Password">
               <div className="relative">
                 <input
                   className="input pr-11"
+                  name="password"
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="current-password"
                   autoCapitalize="none"
